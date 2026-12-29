@@ -1,0 +1,30 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "RadiativeConductiveFiveLaws.master_lemma_primal",
+    "RadiativeConductiveFiveLaws.master_lemma_dual",
+    "RadiativeConductiveFiveLaws.thm1a_universal_3d_sandwich",
+    "RadiativeConductiveFiveLaws.thm1b_slab_enclosure",
+    "RadiativeConductiveFiveLaws.thm1b_mirror_and_noncommuting_limits",
+    "RadiativeConductiveFiveLaws.thm2a_periodic_composite_and_hs",
+    "RadiativeConductiveFiveLaws.security_sphere_shell_energy",
+    "RadiativeConductiveFiveLaws.thm2b_void_saturation_and_security_sphere",
+    "RadiativeConductiveFiveLaws.thm2c_spectral_window_shunting",
+    "RadiativeConductiveFiveLaws.thm2c_water_filling_opacifier",
+    "RadiativeConductiveFiveLaws.thm3a_albedo_monotonicity",
+    "RadiativeConductiveFiveLaws.thm3b_graded_extinction_floor",
+    "RadiativeConductiveFiveLaws.thm4a_mli_anderson_duffin",
+    "RadiativeConductiveFiveLaws.thm4b_mli_nonlinear_and_telescoping",
+    "RadiativeConductiveFiveLaws.thm4c_mli_jensen_and_crossover",
+    "RadiativeConductiveFiveLaws.thm5a_nonlinear_weighted_superadditivity",
+    "RadiativeConductiveFiveLaws.thm5b_prism_eddington_ceiling",
+    "RadiativeConductiveFiveLaws.thm5c_photon_entropy_production"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
