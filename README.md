@@ -1,0 +1,25 @@
+# Near Equilibrium, Conduction and Radiation Together Carry at Least Their Sum and at Most Rosseland's Limit, in 3D at Every Optical Depth
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-29)  
+**Permanent record:** https://mathpreprints.org/VLDHJ.MZNNM  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25765025  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25765024
+
+## Abstract
+
+In foams, aerogels, ceramic tiles and multilayer insulation, heat travels by conduction and by thermal radiation at the same time, and the two exchange energy at every interior point. How much heat flows when both act together? We prove five laws for steady heat flow between a hot and a cold wall, mainly in three dimensions. For continuous media we assume a weak solution with finite dissipation and natural integrability and comparison bounds. (1) For small temperature differences the coupled conductance is at least the sum of the conductances of conduction alone and of radiation alone, and at most that of Rosseland's diffusion model. This holds at every optical depth, for media that vary in space and with frequency, and for diffuse walls of any emissivity. (2) In the same regime, enclosed transparent voids, where Rosseland's conductivity is infinite, raise the conductance only up to a finite ceiling. In an opaque solid this ceiling does not depend on the temperature. (3) Again for small differences, at fixed extinction and with isotropic or Rayleigh scattering, a medium that only scatters has the smallest conductance in every geometry. In the diffusion model of a gray slab with constant conductivity, extinction proportional to $T^{3/2}$ is the best use of a given optical depth, and it lowers the heat flow by up to $10\%$. (4) In multilayer insulation, modeled as a network of shields and spacers, the excess over the sum is given by the parallel sum of two matrices for small differences. In chains of layers with proportional conductances there is no excess, also with the full $T^4$ law. (5) At any temperature difference, a gray medium whose conductivity and optical coefficients do not depend on the temperature carries at least $16/25$ of the heat flow of conduction alone plus all of the heat flow of radiation alone. If instead the conductivity grows like $T^3$, the bounds of the first law hold without change. The proofs rest on a minimum principle and a matching maximum principle for the coupled linearized equations. Numerical solutions in one and three dimensions agree with the bounds for gray media.
+
+## Contents
+
+- `paper/radiative_conductive_five_laws_v1.pdf`: the paper (v1, 36 pages).
+- `paper/radiative_conductive_five_laws_v1.tex`: its LaTeX source.
+- `paper/fig1_all_regime_bridge_and_nonlinear.pdf, paper/fig2_3d_gpu_benchmarks.pdf, paper/fig3_nasa_experimental_validation.pdf`: the figures.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->

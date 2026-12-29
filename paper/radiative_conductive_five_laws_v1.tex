@@ -1,0 +1,1121 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1,OT1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array}
+\usepackage[section]{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\allowdisplaybreaks
+\setlist[enumerate]{itemsep=2pt,topsep=3pt}
+\setlist[itemize]{itemsep=2pt,topsep=3pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\hypersetup{
+  pdftitle={Near Equilibrium, Conduction and Radiation Together Carry at Least Their Sum and at Most Rosseland's Limit, in 3D at Every Optical Depth},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\Om}{\hat{\boldsymbol{\Omega}}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\by}{\mathbf{y}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\bq}{\mathbf{q}}
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bK}{\mathbf{K}}
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title[Five laws for coupled conduction and radiation in 3D]{Near Equilibrium, Conduction and Radiation Together Carry at Least Their Sum and at Most Rosseland's Limit, in 3D at Every Optical Depth}
+\author{Dave Goel}
+\subjclass[2020]{Primary 80A21; Secondary 80M30, 35Q79, 49S05}
+\keywords{radiative heat transfer, heat conduction, variational principles, Rosseland approximation, multilayer insulation, porous media, radiative transfer equation, graded extinction, entropy production}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize\fontencoding{T1}\selectfont $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25765025}{December 29, 2026, 18:40 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/VLDHJ.MZNNM}{mathpreprints.org/VLDHJ.MZNNM}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+In foams, aerogels, ceramic tiles and multilayer insulation, heat travels by conduction and by thermal radiation at the same time, and the two exchange energy at every interior point. How much heat flows when both act together? We prove five laws for steady heat flow between a hot and a cold wall, mainly in three dimensions. For continuous media we assume a weak solution with finite dissipation and natural integrability and comparison bounds. (1)~For small temperature differences the coupled conductance is at least the sum of the conductances of conduction alone and of radiation alone, and at most that of Rosseland's diffusion model. This holds at every optical depth, for media that vary in space and with frequency, and for diffuse walls of any emissivity. (2)~In the same regime, enclosed transparent voids, where Rosseland's conductivity is infinite, raise the conductance only up to a finite ceiling. In an opaque solid this ceiling does not depend on the temperature. (3)~Again for small differences, at fixed extinction and with isotropic or Rayleigh scattering, a medium that only scatters has the smallest conductance in every geometry. In the diffusion model of a gray slab with constant conductivity, extinction proportional to $T^{3/2}$ is the best use of a given optical depth, and it lowers the heat flow by up to $10\%$. (4)~In multilayer insulation, modeled as a network of shields and spacers, the excess over the sum is given by the parallel sum of two matrices for small differences. In chains of layers with proportional conductances there is no excess, also with the full $T^4$ law. (5)~At any temperature difference, a gray medium whose conductivity and optical coefficients do not depend on the temperature carries at least $16/25$ of the heat flow of conduction alone plus all of the heat flow of radiation alone. If instead the conductivity grows like $T^3$, the bounds of the first law hold without change. The proofs rest on a minimum principle and a matching maximum principle for the coupled linearized equations. Numerical solutions in one and three dimensions agree with the bounds for gray media.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright\fontencoding{T1}\selectfont Public chronology (UTC; \href{https://mathpreprints.org/VLDHJ.MZNNM}{mathpreprints.org/VLDHJ.MZNNM} and \href{https://github.com/david44hello/paper_radiative_conductive_five_laws/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 18:40 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25765025}{doi:10.5281/zenodo.25765025} (latest \href{https://doi.org/10.5281/zenodo.25765024}{25765024}) \textperiodcentered{} \href{https://github.com/david44hello/paper_radiative_conductive_five_laws/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_radiative_conductive_five_laws/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+In foams, aerogels, ceramic tiles, silicate melts and the multilayer blankets of liquid-hydrogen tanks, heat travels in two ways at once~\cite{howell2020,modest2021,fricke1992,reichenauer2007}. The solid or the gas conducts it, and thermal radiation carries it through the pores, the gaps and the semitransparent material itself. The two channels do not simply work side by side. The material absorbs and emits radiation at every interior point, so each channel changes the temperature field that drives the other. This paper asks: \emph{how much heat flows when both channels act together, compared with what conduction alone and radiation alone would carry?}
+
+Two simple estimates are common. One adds the two separate heat flows. The other replaces radiation by Rosseland's diffusion model, in which it acts like an additional thermal conductivity $k_R$. Neither is exact. The sum ignores the exchange between the channels, and the diffusion model is made for optically thick media; in a transparent void it even gives $k_R=\infty$. Coupled problems have been studied numerically and asymptotically for more than six decades~\cite{viskanta1962,viskanta1966}, but we know of no bounds on both sides that hold in three dimensions at every optical depth. We prove such bounds. They show that, for small temperature differences, the first estimate is always too low (or exact) and the second always too high (or exact).
+
+\begin{table}[!t]
+\centering
+\caption{What was known, and what this paper proves. ``Linearized'' means small temperature differences; ``gray'' means optical coefficients that do not depend on the frequency.}
+\label{tab:known}
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{6.8cm}@{}}
+\toprule
+ & \textbf{Known before} & \textbf{Proved here} \\
+\midrule
+\textbf{Variational principle} & Minimum and maximum principles for linear transport with a given source or temperature~\cite{vladimirov1961,davis1966,arthurs1970,pomraning1973}; a variational principle and upper bounds for solids with voids and diffusely reflecting surfaces~\cite{wolf1990} & A minimum and a matching maximum principle for conduction coupled to radiation inside the medium, with voids, with diffuse hot and cold walls of any emissivity, and with diffuse, specular or periodic side walls (linearized) \\
+\textbf{Law 1:} sum and Rosseland ceiling & Limits of small mean free path~\cite{bardos1988,ghattassi2022,ghattassi2023,li2025,dematte2026,jiang2026}; numerical solutions for slabs~\cite{viskanta1962,viskanta1966,howell2020,modest2021} & $G_{\mathrm{cond}}+G_{\mathrm{rad,eq}}\le G_{\mathrm{coupled}}\le G_{\mathrm{Rosseland}}^{\mathrm{3D}}$ in every geometry and at every optical depth (linearized); closed-form bounds on both sides for gray slabs \\
+\textbf{Law 2:} voids and opacifiers & Security-sphere bounds for pure conduction with superconducting inclusions~\cite{torquato1991,lipton1999}; upper bounds for solids with voids and diffusely reflecting surfaces~\cite{wolf1990}; saturation models for porous solids~\cite{kiradjiev2019}; optimal opacity without background and with equal costs~\cite{bernstein2003} & A finite ceiling for the coupled conductance with transparent voids; for opaque solids it holds at every temperature $T_0$ (linearized); the optimal opacifier with background extinction and frequency-dependent costs in the Rosseland model \\
+\textbf{Law 3:} scattering and grading & Numerical and approximate studies~\cite{howell2020,modest2021,larsen2002} & At fixed extinction, pure scattering gives the smallest conductance in every geometry (linearized), if the Legendre moments of the phase function satisfy a sign condition; the best grading $\beta_{\mathrm{tr}}\propto T^{3/2}$ for gray slabs with constant conductivity in the diffusion model \\
+\textbf{Law 4:} multilayer insulation & Parallel addition of matrices~\cite{anderson1969}; layer models and measurements~\cite{daryabeigi2006,martin2001,johnson2017paper} & The exact excess over the sum in linearized networks; a lower bound for the full $T^4$ law; no excess for chains with proportional conductances; when shields beat a continuous medium \\
+\textbf{Law 5:} finite temperature differences & Existence, uniqueness and comparison of solutions~\cite{amosov2017,amosov2021}; entropy of radiation~\cite{planck1914,kroll1967} & A weighted lower bound for gray media with $\bk_c\propto T^\alpha$, $\alpha>-5$; bounds on both sides at $\alpha=3$; a ceiling for prisms whose transport extinction is uniform in space, with any spectrum; an exact balance of the entropy production with four nonnegative terms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The five laws in plain words}\label{sec:plain}
+The medium fills a bounded domain in three dimensions between a hot wall and a cold wall, and the rest of its boundary is insulated. The hot and the cold wall emit and reflect diffusely, with any emissivity from $0$ (a mirror) to $1$ (black). Its conductivity $\bk_c$, its absorption and its scattering may vary from point to point, and the optical coefficients may also depend on the frequency $\nu$ of the radiation. The refractive index does not vary in space. For continuous media we always assume that the equations have a weak solution with the finiteness properties that the theorems state. In the linearized regime, all temperatures are close to a reference temperature $T_0$, and a \emph{conductance} is the heat flow divided by the temperature difference of the walls. We write $G_{\mathrm{cond}}$ for the conductance by conduction alone, $G_{\mathrm{rad,eq}}$ for radiation alone (in radiative equilibrium), and $G_{\mathrm{coupled}}$ for both together. Finally, $G_{\mathrm{Rosseland}}^{\mathrm{3D}}$ is the conductance of pure conduction with the larger conductivity $\bk_c+k_R\bI$, where $k_R$ is Rosseland's radiative conductivity.
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=2.2em]
+  \item \textbf{The sum below, Rosseland above (Theorem~\ref{thm:bridge}).} In the linearized regime,
+  \[
+    G_{\mathrm{cond}}+G_{\mathrm{rad,eq}}\;\le\;G_{\mathrm{coupled}}\;\le\;G_{\mathrm{Rosseland}}^{\mathrm{3D}}
+  \]
+  in every geometry, at every optical depth and for every emissivity of the walls. For a homogeneous gray slab between walls of equal emissivity we give bounds on both sides in closed form. They show that two limits do not commute between perfect mirrors. Let $k_{\mathrm{eff}}$ be the effective conductivity of the slab. If first the absorption tends to zero and then the conductivity $k_c$, the ratio $k_{\mathrm{eff}}/k_c$ tends to $1$; in the opposite order it tends to infinity. The reason is simple: mirrors emit nothing, so radiation can only carry heat between them if the medium itself absorbs and emits.
+
+  \item \textbf{Composites, voids and opacifiers (Theorem~\ref{thm:composite}).} The inequalities of Law~1 also hold for the effective conductivity tensors of periodic composites. In a transparent void $k_R=\infty$, and Rosseland's ceiling says nothing if it is taken literally. We prove that finitely many separate voids inside the medium count at most as perfect conductors. For an opaque solid of conductivity $k_s$ that fills a prism, with voids inside balls of radius $r_m$ whose concentric balls of radius $R_m>r_m$ are disjoint and lie in the prism, this gives
+  \[
+    k_{\mathrm{eff}}\;\le\;k_s\Bigl(1+\frac{3\,\phi_{\mathrm{ball}}}{1-\rho_{\max}}\Bigr)\qquad\text{at every reference temperature }T_0,
+  \]
+  where $\phi_{\mathrm{ball}}$ is the volume fraction of the smaller balls and $\rho_{\max}$ is the largest value of $(r_m/R_m)^3$. The factor $3/(1-\rho)$ is known from pure conduction with superconducting inclusions~\cite{torquato1991,lipton1999}. In slabs and prisms we also bound from below how much heat leaks through a spectral window, that is, through a band of frequencies in which the medium is nearly transparent: extinction at other frequencies cannot stop it. Within the Rosseland model we find the best way to spend a limited amount of opacifier over the spectrum.
+
+  \item \textbf{Scattering and grading (Theorem~\ref{thm:scattering}).} Fix the total extinction and the phase function, and let $\omega_0$ be the share of scattering in the extinction. If the odd Legendre moments of the phase function are at most zero and the even ones at least zero, as for isotropic and for Rayleigh scattering, then the linearized conductance never increases when $\omega_0$ increases. So, under this condition, a medium that only scatters insulates best, in every geometry. For a gray slab with constant $k_c$ in the one-dimensional diffusion model, at finite temperature differences, we solve a second problem: how should a given optical depth be distributed over the thickness? The heat flow is smallest exactly when the transport extinction is proportional to $T^{3/2}$, with more extinction near the hot wall. The gain over a uniform slab is at most $10\%$. It reaches $10\%$ when $T_C=0$ and conduction and radiation carry equal parts in the uniform slab.
+
+  \item \textbf{Multilayer insulation (Theorem~\ref{thm:mli}).} Reflecting shields with spacers between them form a network. In the linearized network the excess of the coupled conductance over the sum is given by the parallel sum of two matrices in the sense of Anderson and Duffin~\cite{anderson1969}. With the full $T^4$ law and constant spacer conductances, the network carries at least $16/25$ of the heat flow of the spacers alone plus all of the heat flow of radiation alone. If only neighboring layers exchange heat and the ratio of the two conductances is the same in every gap, there is no excess at all. We also give explicit conditions under which $N$ shields insulate better than a continuous medium, and conversely.
+
+  \item \textbf{Finite temperature differences (Theorem~\ref{thm:nonlinear}).} Let the walls have temperatures $T_H>T_C>0$, and let the medium be gray, with optical coefficients that do not depend on the temperature and with $\bk_c\propto T^\alpha$, $\alpha>-5$. The heat flow is at least that of radiation alone plus an explicit multiple of $G_{\mathrm{cond},0}$, the conductance of conduction alone. For constant conductivity this means
+  \[
+    Q_{\mathrm{NL}}\;\ge\;\tfrac{16}{25}\,Q_{\mathrm{cond}}+Q_{\mathrm{rad,eq}}^{\mathrm{NL}} ,
+  \]
+  with the separate heat flows $Q_{\mathrm{cond}}$ and $Q_{\mathrm{rad,eq}}^{\mathrm{NL}}$, because $(T_H^{5/2}-T_C^{5/2})^2\ge(T_H-T_C)(T_H^4-T_C^4)$ in~\eqref{eq:thm5a}. The factor $1$ seems to be too much to ask: in one numerical solution the coupled heat flow is $0.065\%$ smaller than the sum. For $\alpha=3$ the inequalities of Law~1 hold for all temperature differences. We also prove a ceiling for any spectrum. It holds in prisms with specular or periodic side walls, if the transport extinction is uniform in space (it may depend on the frequency) and the conductivity is a number that does not vary along the axis. The ceiling equals the heat flow of the nonlinear Rosseland model whenever that model has a regular solution with finite flux. Finally, the entropy that the heat flow produces splits exactly into four nonnegative parts: conduction, absorption with emission, scattering, and the walls.
+\end{enumerate}
+
+\emph{Limits.} Existence of solutions is a hypothesis in all theorems on continuous media; it is known under structural conditions~\cite{amosov2017}. The $T^{3/2}$ law is proved only for constant conductivity in the one-dimensional diffusion model of a gray slab. For $\alpha\ne3$ and general three-dimensional media we do not know whether Rosseland's ceiling holds at finite temperature differences (Section~\ref{sec:discussion}). The numerical solutions in Section~\ref{sec:validation} test the bounds for gray media. The $328$ published NASA measurements in Section~\ref{sec:nasa} show the heat loads of real insulation as context. They do not test the theorems, because the experiments do not separate the quantities that the theorems compare.
+
+\subsection{Idea of the proofs}\label{sec:idea}
+Everything rests on Lemma~\ref{lem:master}. We split the radiation intensity into a part that is even in the direction of travel and a part that is odd. The even part exchanges energy with the material, and the odd part carries the heat. In these variables the linearized equations describe the minimum of a convex functional $\cJ_P$, a sum of squares for conduction, streaming, scattering, absorption and the walls. So the coupled conductance is a true minimum and not only a stationary value, and every trial function gives an upper bound. The Cauchy--Schwarz inequality gives the matching maximum principle, in which every admissible heat flux gives a lower bound. Two choices keep all terms finite. The streaming term contains the square root of the collision operator, so we never divide by the extinction, which is zero in a void. The wall term is split into the average over directions and the fluctuation around it, so a perfect mirror causes no division by zero.
+
+\emph{Law~1.} At the minimum, $\cJ_P$ is the sum of a conductive and a radiative energy. Each is at least its own separate minimum, and this is the lower bound. For the upper bound we insert radiation that is everywhere in equilibrium with the local temperature. Then $\cJ_P$ becomes the energy of the Rosseland model. In slabs, trial functions made of hyperbolic functions turn both principles into closed formulas.
+
+\emph{Law~2.} In a void we take a constant temperature and a constant intensity, which cost nothing. An explicit harmonic function in the shell between the two balls gives the factor $3/(1-\rho)$. The opacifier problem is a strictly convex minimization under one linear budget, in which no band can receive a negative amount.
+
+\emph{Law~3.} In spherical harmonics of degree $\ell\ge1$ the collision operator is multiplication by $\beta(1-\omega_0g_\ell)$, where $\beta$ is the extinction and $g_\ell$ the Legendre moment; the exchange with the material has the factor $\beta(1-\omega_0)$. Under the sign condition, no term of $\cJ_P$ grows when $\omega_0$ grows. For the best grading we use the temperature as the variable. The thickness and the optical depth then become the integrals of $T^3/\beta_{\mathrm{tr}}$ and of $\beta_{\mathrm{tr}}$, and the Cauchy--Schwarz inequality bounds their product from below by $(\int T^{3/2}\,\mathrm{d}T)^2$, with equality only for $\beta_{\mathrm{tr}}\propto T^{3/2}$.
+
+\emph{Law~4.} The network has two quadratic energies, one for the spacers and one for radiation. Completing the squares leaves the parallel sum. For the $T^4$ law we use $(a-b)(a^4-b^4)\ge\frac{16}{25}(a^{5/2}-b^{5/2})^2$ for $a,b\ge0$, which follows from an explicit factorization.
+
+\emph{Law~5.} In the variable $\Psi\propto T^4$ the radiation in a gray medium stays linear at all temperature differences. The conductive term becomes a multiple of the energy of $T^{(5+\alpha)/2}$, and this gives the weight; for $\alpha=3$ the whole system is linear. For the ceiling in prisms we integrate the momentum balance of the radiation along the axis. The radiative heat flow is then a difference of two radiation pressures divided by $\beta_{\mathrm{tr},\nu}$, and the wall temperatures limit both pressures. For the entropy balance we test the energy equation with $-1/T$ and the transfer equation with the derivative of the entropy of the radiation.
+
+\subsection{Relation to earlier work, and scope}\label{sec:relation}
+Four distinct traditions have shaped the literature:
+\begin{enumerate}
+  \item \emph{Pure linear transport duality.} Vladimirov~\cite{vladimirov1961}, Davis~\cite{davis1966}, Arthurs~\cite{arthurs1970}, and Pomraning~\cite{pomraning1973} constructed even--odd parity complementary variational principles for linear radiative or neutron transport with a prescribed source or temperature field, while Cessenat~\cite{cessenat1984} and Egger and Schlottbom~\cite{egger2012} placed even--odd transport boundary traces on a rigorous Hilbert-space foundation. Once coupled to Fourier conduction and $T^4$ emission, however, direct self-adjointness breaks down, leaving general non-gray volumetric coupled variational formulations stationary rather than two-sided bounded (while Wolf, Tseng, and Strieder~\cite{wolf1990} developed variational bounds specifically for diffuse-surface void--solid conduction--radiation).
+  \item \emph{One-dimensional numerical benchmarks, simplified $P_N$ models, and analyses of porous media and multilayer insulation.} Classical 1D slab analyses~\cite{viskanta1962,viskanta1966,howell2020,modest2021}, simplified $P_N$ ($SP_N$) approximations~\cite{larsen2002}, radiation--conduction models for high-temperature fibrous ceramics and for multilayer insulation (MLI)~\cite{daryabeigi2002,daryabeigi2006}, variational principles and upper bounds for conduction--radiation in arbitrary diffusely reflecting void--solid media~\cite{wolf1990}, Maxwell-type porous void-saturation models~\cite{kiradjiev2019}, superconducting-inclusion security-sphere bounds for pure conduction~\cite{torquato1991,lipton1999}, unweighted zero-background Rosseland opacity bounds~\cite{bernstein2003}, and classical radiative entropy-production analyses~\cite{planck1914,kroll1967} illuminated individual regimes, yet did not establish a unified saddle-free two-sided 3D non-gray coupled variational framework or exact nonlinear grading and power-law conductance floors.
+  \item \emph{Asymptotic diffusive limits.} Bardos, Golse, Perthame, and Sentis~\cite{bardos1988} established $L^1$ convergence to nonlinear Rosseland diffusion. Recent analytical work derived diffusive limits and error estimates as the photon mean free path $\varepsilon \to 0$ across distinct settings: well-prepared initial/boundary data avoiding layers~\cite{ghattassi2022}, steady boundary-layer expansions~\cite{ghattassi2023}, unit-disk Hilbert expansions~\cite{li2025}, stationary absorption--emission diffusion limits~\cite{dematte2026}, and diffusive/vanishing-scattering boundary-layer limits~\cite{jiang2026}. These theorems quantify small-$\varepsilon$ asymptotics rather than non-perturbative finite-optical-depth bounds valid across arbitrary optical depths (including optical-vacuum voids $\beta_\nu=0$ in Master Lemma~\ref{lem:master} and Theorems~\ref{thm:bridge}a, \ref{thm:composite}b, and all positive $\beta_{\mathrm{tr}},\beta_2 > 0$ in Theorem~\ref{thm:bridge}b) and conduction--radiation ratios.
+  \item \emph{Nonlinear well-posedness and periodic homogenization.} Amosov established existence, uniqueness, and pointwise comparison principles ($T_C \le T \le T_H$) for stationary frequency-dependent (non-gray) radiative--conductive transfer in systems of semitransparent bodies~\cite{amosov2017} and for nonstationary gray radiative--conductive transfer with absolutely black inclusions~\cite{amosov2021}, and Jang and Vel\'azquez~\cite{jang2024} analyzed pure radiative equilibrium without conduction, while Allaire and El~Ganaoui~\cite{allaire2009} and Allaire and Habibi~\cite{allaire2013} derived two-scale homogenization limits for periodic opaque-cavity and thin-cylinder coupled models (see~\cite{mariji2024} for dispersive/anisotropic dynamics and~\cite{gaspard2026} for stochastic lattice bounds).
+\end{enumerate}
+
+\paragraph{Scope.}
+All continuum transport theorems govern geometric-optics radiative transfer coupled to Fourier conduction with spatially uniform spectral refractive index $n_\nu > 0$ (excluding internal Fresnel refraction/total internal reflection and sub-wavelength near-field evanescent transfer). Master Lemma~\ref{lem:master} and Theorems~\ref{thm:bridge}--\ref{thm:composite} (and the general non-gray part of Theorem~\ref{thm:scattering}a) operate in the \emph{linearized} regime around $T_0 > 0$ under the finite-dissipation, spectrally integrable weak-solution hypothesis of Master Lemma~\ref{lem:master}; Theorem~\ref{thm:bridge}b governs homogeneous gray slabs, while Theorem~\ref{thm:scattering}b governs the \emph{1D gray constant-$k_c$ Rosseland--Fourier diffusion model} (not the radiative transfer equation, RTE, at finite optical depth $\tau$). For finite $\Delta T$, Theorem~\ref{thm:nonlinear}a (and the $\alpha=3$ nonlinear extension of Theorem~\ref{thm:scattering}a) govern full-spectrum ($\cF=(0,\infty)$) gray temperature-independent optics with power-law $\bk_c(\bx,T) = (T/T_{\mathrm{ref}})^\alpha\bk_0(\bx)$, while Theorem~\ref{thm:nonlinear}b (spatially uniform $\beta_{\mathrm{tr},\nu}$ per frequency, transverse $k_c(\bx_\perp,T)$, periodic/specular lateral walls, with Rosseland PDE identification requiring finite integrated $k_c$, reciprocal spectral integrability, and an integrable-flux Rosseland weak solution) and Theorem~\ref{thm:nonlinear}c's 4-term entropy identity hold for general non-gray temperature-dependent conductivities (with~\eqref{eq:thm5c_floor} specializing to temperature-independent $\bk_c(\bx)$). Table~\ref{tab:evidence} lists for each theorem where it is proved and how it was tested.
+
+Section~\ref{sec:master} states the hypotheses and proves the variational principles. Sections~\ref{sec:thm1} to~\ref{sec:thm5} prove the five laws, one in each section. Section~\ref{sec:validation} contains the numerical tests and the comparison with measurements, and Section~\ref{sec:discussion} four open questions. Table~\ref{tab:symbols} lists the main symbols in words.
+
+This paper builds on the even--odd parity theory of linear transport~\cite{vladimirov1961,davis1966,arthurs1970,pomraning1973,cessenat1984,egger2012}, and it adds the coupling to heat conduction inside the medium. Several tools are classical, too: the security spheres of Torquato and Rubinstein~\cite{torquato1991} and Lipton~\cite{lipton1999} for superconducting inclusions, the square-root law of Bernstein and Dyson~\cite{bernstein2003} for optimal opacities, the parallel sum of Anderson and Duffin~\cite{anderson1969}, and the entropy of radiation of Planck~\cite{planck1914} and Kr\"oll~\cite{kroll1967}. For an arbitrary conducting solid with voids and diffusely reflecting surfaces, Wolf, Tseng and Strieder~\cite{wolf1990} already formulated a variational principle, and they derived upper bounds for the effective conductivity of random media from it. Theorem~\ref{thm:composite}b(ii) belongs to the same line of work; it also allows specular parts of the void surfaces, and it gives the explicit ceiling~\eqref{eq:security_sphere} at every reference temperature. Beyond voids in opaque solids, our principles cover radiation that is absorbed, emitted and scattered inside the material, and they give lower bounds, too.
+
+\begin{table}[!ht]
+\centering
+\caption{The main symbols and terms in words. The index $\nu$ (frequency) is left out where a medium is gray.}
+\label{tab:symbols}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{11.6cm}@{}}
+\toprule
+$\Omega$; $\Gamma_H$, $\Gamma_C$, $\Gamma_0$ & domain of the medium; hot wall, cold wall, insulated rest of the boundary (Section~\ref{sec:master}) \\
+$\Omega=(0,L)\times\Sigma$ & prism of length $L$ with cross-section $\Sigma$; its two ends are the hot and the cold wall \\
+$\Om$, $\bn$ & direction of travel of the radiation; outward unit normal \\
+$T$, $\theta$ & temperature; linearized temperature, scaled to $1$ on the hot and $0$ on the cold wall \\
+$I_\nu$, $u_\nu$, $u_\nu^\pm$ & radiation intensity; its linearized and scaled form; the parts of $u_\nu$ that are even and odd in $\Om$ \\
+$\bk_c$, $k_c$; $k_R$ & thermal conductivity (matrix, number); Rosseland's radiative conductivity \\
+$\kappa_\nu$, $\sigma_{s,\nu}$, $\beta_\nu$ & absorption, scattering, and total extinction $\beta_\nu=\kappa_\nu+\sigma_{s,\nu}$ \\
+$\omega_0$ & single-scattering albedo $\sigma_{s,\nu}/\beta_\nu$, the share of scattering in the extinction \\
+$\Phi_\nu$, $g_{\ell,\nu}$ & phase function of the scattering; its Legendre moment of degree $\ell$ \\
+$\beta_{\mathrm{tr},\nu}$, $\beta_{2,\nu}$ & transport extinction $\kappa_\nu+(1-g_{1,\nu})\sigma_{s,\nu}$; the same with $g_{2,\nu}$ \\
+$\varepsilon_{w,\nu}$ & emissivity of a wall ($1$ black, $0$ mirror) \\
+$\cF$, $w_\nu$, $n_\nu$, $B_\nu$ & set of frequencies; Planck weight $n_\nu^2\,\partial_TB_\nu(T_0)$; refractive index; Planck function \\
+$\cC_{\nu,\pm}$ & collision operators on even and odd functions of $\Om$, see~\eqref{eq:Cpm} \\
+$\cJ_P$, $\cD$; $\cA_P$, $\cA_D$ & functionals of the minimum and of the maximum principle; their admissible sets (Lemma~\ref{lem:master}) \\
+$\cE_{\mathrm{cond}}$, $\cE_{\mathrm{rad+coup}}$ & conductive part of $\cJ_P$; the rest of $\cJ_P$. In Theorem~\ref{thm:nonlinear}, $\cE_{\mathrm{rad+coup}}^{\mathrm{unit}}$ is this functional for one gray band with weight $1$ instead of $w_\nu$ \\
+$k_{\mathrm{eff}}$ & effective conductivity $G_{\mathrm{coupled}}L/|\Sigma|$ of a prism or slab \\
+$Q_{\mathrm{NL}}$; $\alpha$ & heat flow at finite temperature difference; exponent in $\bk_c\propto T^\alpha$ \\
+$A\preceq B$ & Loewner order of symmetric matrices: $B-A$ has no negative eigenvalue \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Mathematical Formulation and Master Lemma 0}
+\label{sec:master}
+
+\subsection{Standing Hypotheses (H0)}
+Throughout, $\sigma$ without a second index is the Stefan--Boltzmann constant, $\mathcal{H}^2$ is the surface measure, $P_\ell$ is the Legendre polynomial of degree $\ell$, and $S^2_{\mathrm{even}}$, $S^2_{\mathrm{odd}}$ mark functions that are even or odd in the direction $\Om\in S^2$. We call a variational principle \emph{saddle-free} if the solution is a true minimizer or maximizer and not only a stationary point.
+
+Let $\Omega \subset \mathbb{R}^3$ be a bounded Lipschitz open set with outward unit normal $\bn$ defined $\mathcal{H}^2$-a.e.\ on $\partial\Omega$, partitioned into pairwise disjoint measurable boundary parts $\partial\Omega = \Gamma_H \cup \Gamma_C \cup \Gamma_0$ (up to $\mathcal{H}^2$-null sets), where the adiabatic lateral boundary decomposes as $\Gamma_0 = \Gamma_{0,\mathrm{spec}} \cup \Gamma_{0,\mathrm{diff}} \cup \Gamma_{0,\mathrm{per}}$. Here $\Gamma_{0,\mathrm{per}}$ (possibly empty) consists of paired congruent opposite flat faces identified periodically via rigid translations with opposite outward normals (on open axial prisms $\Omega=(0,L)\times\Sigma$ with periodic cross-section $\Sigma$, transverse $x_1$-preserving translations pairing opposite faces of $(0,L)\times\partial\Sigma$), disjoint from $\Gamma_D := \Gamma_H \cup \Gamma_C$ up to $\mathcal{H}^2$-null sets; let $\widetilde\Omega := \Omega / \!\sim_{\mathrm{per}}$ denote the resulting periodic quotient geometry (reducing to $\Omega$ when $\Gamma_{0,\mathrm{per}}=\emptyset$). We assume:
+\begin{enumerate}
+  \item \emph{Separated isothermal terminals and periodic quotient connectivity:} $\mathcal{H}^2(\Gamma_H) > 0$, $\mathcal{H}^2(\Gamma_C) > 0$, and the terminal closures remain positively separated in the periodic quotient ($\operatorname{dist}_{\widetilde\Omega}(\Gamma_H,\Gamma_C) > 0$, so periodic identifications are compatible with the prescribed terminal traces $\theta|_{\Gamma_H}=1$, $\theta|_{\Gamma_C}=0$ and never glue $\overline{\Gamma_H}$ onto $\overline{\Gamma_C}$). Letting $H^1_{\mathrm{per}}(\Omega)$ denote the closed subspace of $H^1(\Omega)$ whose traces coincide on paired faces of $\Gamma_{0,\mathrm{per}}$ (equal to $H^1(\Omega)$ when $\Gamma_{0,\mathrm{per}}=\emptyset$), the affine Dirichlet space and its homogeneous test space
+  \begin{equation}
+    H^1_{\mathrm{bc}}(\Omega) := \bigl\{ \tilde\theta \in H^1_{\mathrm{per}}(\Omega) : \tilde\theta|_{\Gamma_H} = 1,\;\tilde\theta|_{\Gamma_C} = 0 \bigr\}, \qquad
+    H^1_0(\Omega;\Gamma_D) := \bigl\{ \varphi \in H^1_{\mathrm{per}}(\Omega) : \varphi|_{\Gamma_D} = 0 \bigr\}
+  \end{equation}
+  are well-defined and $H^1_{\mathrm{bc}}(\Omega)$ is nonempty~\cite{evans2010}. Connected components are defined \emph{after} periodic identification, in the quotient $\widetilde\Omega$: we require that at least one connected component of $\widetilde\Omega$ meets both $\Gamma_H$ and $\Gamma_C$ in positive $\mathcal{H}^2$-measure. Any connected component of $\widetilde\Omega$ whose boundary fails to meet both terminals (so neither conduction, periodic face identification, nor interior radiation links it to both terminals) contributes zero net terminal conductance (even if trapped specular radiation circulates internally), so henceforth discarding such quotient components leaves $\widetilde\Omega$ nonempty with every retained quotient component $\widetilde\Omega_i$ satisfying $\mathcal{H}^2(\partial\widetilde\Omega_i\cap\Gamma_H)>0$ and $\mathcal{H}^2(\partial\widetilde\Omega_i\cap\Gamma_C)>0$ (and all periodic face pairings lying strictly within retained quotient components).
+  \item \emph{Uniformly elliptic anisotropic conductivity:} $\bk_c \in L^\infty(\Omega;\mathbb{R}^{3\times 3}_{\mathrm{sym}})$ satisfies $k_{\min}\bI \preceq \bk_c(\bx) \preceq k_{\max}\bI$ a.e.\ in $\Omega$ for constants $0 < k_{\min} \le k_{\max} < \infty$ (retained throughout $\Omega$, including on optical-vacuum voids $\{\beta_\nu=0\}$, in the main \textup{(H0)} framework; conduction inside cavities is removed separately in Theorem~\ref{thm:composite}b(ii)).
+  \item \emph{Non-gray participating medium:} Let $\cF \subseteq (0,\infty)$ denote frequency space with strictly positive integrable Planck weight $w_\nu := n_\nu^2 \frac{\partial B_\nu}{\partial T}(T_0) > 0$ at reference temperature $T_0 > 0$ and spatially uniform refractive index $n_\nu > 0$, normalized so that
+  \begin{equation}
+    W_{\mathrm{tot}} := \int_{\cF} \pi w_\nu \dd\nu = 4 n_{\mathrm{eff}}^2 \sigma T_0^3 \in (0,\infty)
+  \end{equation}
+  ($n_{\mathrm{eff}} = n$ when $n_\nu \equiv n$ on $\cF = (0,\infty)$). Measurable absorption and scattering coefficients $\kappa_\nu(\bx), \sigma_{s,\nu}(\bx) \ge 0$ have total extinction $\beta_\nu := \kappa_\nu + \sigma_{s,\nu} \in L^\infty(\Omega)$ with $\int_{\cF} w_\nu \|\beta_\nu\|_{L^\infty}\dd\nu < \infty$; in the nonlinear non-gray theorems (Theorems~\ref{thm:nonlinear}b--c) at upper temperature $T_H > 0$, we additionally require $\int_{\cF} n_\nu^2 B_\nu(T_H)(1 + \|\beta_\nu\|_{L^\infty})\dd\nu < \infty$. The rotationally invariant scattering phase function $\Phi_\nu(\bx;\mu) \ge 0$ ($\mu = \Om\cdot\Om' \in [-1,1]$) satisfies $\frac{1}{2}\int_{-1}^1 \Phi_\nu(\bx;\mu)\dd\mu = 1$ with Legendre moments $g_{\ell,\nu}(\bx) := \frac{1}{2}\int_{-1}^1 \Phi_\nu(\bx;\mu) P_\ell(\mu)\dd\mu \in [-1,1]$. Whenever $\beta_\nu(\bx) > 0$ and odd collision operators are inverted, we assume $\sup_{\ell\ge 1\text{ odd}} g_{\ell,\nu}(\bx) \le g_{\max} < 1$ (ruling out Dirac forward-only scattering; no inversion occurs on vacuum voids $\{\beta_\nu = 0\}$). Define the transport and quadrupole extinctions
+  \begin{equation}
+    \beta_{\mathrm{tr},\nu}(\bx) := \kappa_\nu(\bx) + (1 - g_{1,\nu}(\bx))\sigma_{s,\nu}(\bx) \ge 0, \qquad
+    \beta_{2,\nu}(\bx) := \kappa_\nu(\bx) + (1 - g_{2,\nu}(\bx))\sigma_{s,\nu}(\bx) \ge 0.
+  \end{equation}
+  \item \emph{Diffuse, specular, and periodic boundary conditions:} On $\Gamma_D := \Gamma_H \cup \Gamma_C$ (with normalized wall temperature $\theta_w = 1$ on $\Gamma_H$ and $\theta_w = 0$ on $\Gamma_C$), walls emit and reflect diffusely with measurable spectral emissivity $\varepsilon_{w,\nu}(\bx) \in [0,1]$ ($\varepsilon_{w,\nu}=0$ is a diffuse mirror, $\varepsilon_{w,\nu}=1$ is black). On $\Gamma_{0,\mathrm{spec}}\cup\Gamma_{0,\mathrm{diff}}$, conductive normal flux vanishes ($\bq_c\cdot\bn = 0$) and radiation undergoes either specular reflection $I_\nu(\bx,\Om) = I_\nu(\bx,\Om_R)$ where $\Om_R := \Om - 2(\Om\cdot\bn)\bn$ on $\Gamma_{0,\mathrm{spec}}$, or diffuse-adiabatic re-emission ($\varepsilon_{w,\nu}=0$) on $\Gamma_{0,\mathrm{diff}}$. On paired opposite faces of $\Gamma_{0,\mathrm{per}}$, $\theta$, $\bk_c\nabla\theta\cdot\bn$, and $I_\nu(\cdot,\Om)$ are identified periodically (with opposite outward normals on paired faces). Whenever $\Gamma_{0,\mathrm{per}}\neq\emptyset$, $\cW_\pm(\Omega\times S^2)$ likewise denotes its closed periodic subspace $\cW_{\pm,\mathrm{per}}(\Omega\times S^2)$ whose traces match on paired faces of $\Gamma_{0,\mathrm{per}}$, so opposite periodic boundary integrals cancel identically in Green's identity.
+  \item \emph{Transport Hilbert spaces and angular averages:} Let $L^2_\pm(S^2)$ denote the orthogonal even/odd subspaces of $L^2(S^2)$ with unnormalized inner product $\langle f,g\rangle_{S^2} := \int_{S^2} fg\dd\Omega$ and normalized bulk solid-angle mean $\langle f\rangle_\Omega := \frac{1}{4\pi}\int_{S^2} f\dd\Omega$. Following Cessenat~\cite{cessenat1984} and Egger--Schlottbom~\cite{egger2012}, define
+  \begin{equation}
+    \cW(\Omega\times S^2) := \left\{ u \in L^2(\Omega\times S^2) : \Om\cdot\nabla u \in L^2(\Omega\times S^2),\; \int_{\partial\Omega}\int_{S^2} |\Om\cdot\bn|\,|u|^2 \dd\Omega\dd S < \infty \right\},
+  \end{equation}
+  with closed even/odd subspaces $\cW_\pm(\Omega\times S^2)$. Defining the outgoing boundary set $\Gamma_+ := \{(\bx,\Om)\in\partial\Omega\times S^2 : \Om\cdot\bn(\bx) > 0\}$, for $f \in L^2(\Gamma_+; |\Om\cdot\bn|\dd\Omega\dd S)$ on $\partial\Omega$, define the boundary Lambertian flux-weighted hemispherical average and zero-mean fluctuation
+  \begin{equation}
+    \bar{f}_\Gamma(\bx) := \frac{1}{\pi}\int_{\Om\cdot\bn(\bx)>0} (\Om\cdot\bn(\bx))\,f(\bx,\Om)\dd\Omega, \qquad \delta f := f - \bar{f}_\Gamma,
+  \end{equation}
+  which satisfy the exact orthogonal identity
+  \begin{equation*}
+    \int_{\Om\cdot\bn>0}(\Om\cdot\bn)fg\dd\Omega = \pi\bar{f}_\Gamma\bar{g}_\Gamma + \int_{\Om\cdot\bn>0}(\Om\cdot\bn)(\delta f)(\delta g)\dd\Omega.
+  \end{equation*}
+\end{enumerate}
+
+\subsection{Master Lemma 0: Saddle-Free 3D Coupled Even--Odd Variational Principle}
+
+In the linearized regime around $T_0 > 0$, where $T_0$ is the temperature of the cold wall and $\Delta T$ the small temperature difference between the walls, $\theta = (T - T_0)/\Delta T$ and $u_\nu = (I_\nu - n_\nu^2 B_\nu(T_0))/(w_\nu\Delta T)$ satisfy
+\begin{align}
+  -\nabla\cdot(\bk_c\nabla\theta) + \int_{\cF} w_\nu\kappa_\nu\!\left(4\pi\theta - \int_{S^2} u_\nu\dd\Omega\right)\dd\nu &= 0 \qquad \text{in }\Omega, \label{eq:lin_energy}\\
+  \Om\cdot\nabla u_\nu + (\kappa_\nu + \sigma_{s,\nu})u_\nu - \frac{\sigma_{s,\nu}}{4\pi}\int_{S^2}\Phi_\nu(\Om\cdot\Om')u_\nu(\bx,\Om')\dd\Omega' &= \kappa_\nu\theta \qquad \text{in }\Omega\times S^2, \label{eq:lin_rte}
+\end{align}
+with $\theta = \theta_w$ and diffuse $u_\nu(\bx,\Om) = \varepsilon_{w,\nu}\theta_w + (1-\varepsilon_{w,\nu})\overline{u_{\nu,\mathrm{out}}}_\Gamma(\bx)$ ($\Om\cdot\bn < 0$) on $\Gamma_D$, and adiabatic/reflecting conditions on $\Gamma_0$. Decompose $u_\nu = u_\nu^+ + u_\nu^-$ into even and odd parities, let $(\cP_\nu f)(\Om) := \frac{1}{4\pi}\int_{S^2}\Phi_\nu(\Om\cdot\Om')f(\Om')\dd\Omega'$ with restrictions $\cP_{\nu,\pm}$ on $L^2_\pm(S^2)$, and define the symmetric positive semidefinite collision operators on $L^2_\pm(S^2)$ via the Funk--Hecke theorem~\cite{muller1966}:
+\begin{equation}
+  \cC_{\nu,+} := \kappa_\nu I + \sigma_{s,\nu}(I - \cP_{\nu,+}), \qquad \cC_{\nu,-} := \kappa_\nu I + \sigma_{s,\nu}(I - \cP_{\nu,-}). \label{eq:Cpm}
+\end{equation}
+Let $G_{\mathrm{coupled}} := \int_\Omega (-\nabla\theta_{\mathrm{bc}})\cdot\bq_{\mathrm{tot}}\dd\bx = -\langle\bq_{\mathrm{tot}}\cdot\bn, \operatorname{Tr}\theta_{\mathrm{bc}}\rangle_{H^{-1/2},H^{1/2}}$ (independent of $\theta_{\mathrm{bc}}\in H^1_{\mathrm{bc}}(\Omega)$, reducing to $\int_{\Gamma_H}(-\bq_{\mathrm{tot}}\cdot\bn)\dd S$ for regular fluxes) be the total coupled conductance, where $\bq_{\mathrm{tot}} = -\bk_c\nabla\theta + \int_{\cF} w_\nu\int_{S^2}\Om u_\nu^-\dd\Omega\dd\nu$.
+
+\setcounter{lemma}{-1}
+\begin{lemma}[Master Lemma 0: Saddle-Free 3D Coupled Complementary Principles]
+\label{lem:master}
+Assume \textup{(H0)} and that a Bochner-measurable weak solution $(\theta, u_\nu) \in H^1_{\mathrm{bc}}(\Omega)\times\cW(\Omega\times S^2)$ of~\eqref{eq:lin_energy}--\eqref{eq:lin_rte} exists with finite primal dissipation $\cJ_P[\theta, u^+, -\cC_{\nu,-}^{1/2}u^-] < \infty$ and spectral odd-parity integrability $\int_{\cF} w_\nu \|u_\nu^-\|_{L^2(\Omega\times S^2)}\dd\nu < \infty$ (automatically satisfied by any bounded/comparison-bounded solution since $\int_{\cF} w_\nu\dd\nu < \infty$, ensuring $\bq_{\mathrm{tot}}\in L^2(\Omega;\mathbb{R}^3)$ and dual admissibility of the physical flux tuple even in domains containing trapped specular vacuum pockets; for well-posedness context under non-trapping structural hypotheses with strictly positive absorption or dissipative boundaries, see~\cite{amosov2017,amosov2021} for coupled radiative--conductive systems, \cite{cessenat1984,egger2012} for pure linear transport traces and mixed variational formulations, \cite{evans2010} for elliptic conduction, and~\cite{jang2024} for pure radiation).
+\begin{enumerate}
+  \item \textbf{Primal minimum principle (void-safe upper bound).} Let $\cA_P$ be the admissible set of Bochner-measurable triples $(\tilde\theta,\{\tilde u_\nu^+\},\{\tilde v_\nu\})$ with $\tilde\theta \in H^1_{\mathrm{bc}}(\Omega)$, $\tilde u_\nu^+ \in \cW_+(\Omega\times S^2)$ (satisfying specular parity $\tilde u_\nu^+(\bx,\Om_R)=\tilde u_\nu^+(\bx,\Om)$ on $\Gamma_{0,\mathrm{spec}}$ and periodic trace identification on $\Gamma_{0,\mathrm{per}}$), and $\tilde v_\nu \in L^2(\Omega\times S^2_{\mathrm{odd}})$ having finite functional value, satisfying $\tilde v_\nu = 0$ a.e.\ on $\{\beta_\nu = 0\}$ and the bounded square-root streaming constraint
+  \begin{equation}
+    \cC_{\nu,-}^{1/2}\tilde v_\nu = \Om\cdot\nabla\tilde u_\nu^+ \qquad \text{a.e.\ in }\Omega\times S^2 \label{eq:primal_sqrt}
+  \end{equation}
+  (which enforces $\Om\cdot\nabla\tilde u_\nu^+ = 0$ with $\tilde v_\nu = 0$ on vacuum voids $\{\beta_\nu = 0\}$, avoiding $\beta_\nu^{-1}$). Define the convex nonnegative primal functional
+  \begin{equation}
+    \begin{aligned}
+    \cJ_P[\tilde\theta,\tilde u^+,\tilde v] &:= \int_\Omega \nabla\tilde\theta\cdot\bk_c\nabla\tilde\theta\dd\bx
+    + \int_{\cF} w_\nu\!\left[\int_\Omega \|\tilde v_\nu\|_{S^2}^2\dd\bx
+    + \int_\Omega \sigma_{s,\nu}\langle\tilde u_\nu^+,(I-\cP_{\nu,+})\tilde u_\nu^+\rangle_{S^2}\dd\bx\right.\\
+    &\qquad\qquad\qquad\qquad\qquad\left.{}+ \int_\Omega \kappa_\nu\|\tilde u_\nu^+ - \tilde\theta\|_{S^2}^2\dd\bx
+    + \cB_{\mathrm{wall},\nu}[\tilde u_\nu^+]\right]\!\dd\nu,
+    \end{aligned} \label{eq:JP}
+  \end{equation}
+  with exact wall resistance functional
+  \begin{equation}
+    \cB_{\mathrm{wall},\nu}[\tilde u_\nu^+] := \int_{\Gamma_D}\!2\pi\frac{\varepsilon_{w,\nu}}{2-\varepsilon_{w,\nu}}\bigl(\overline{\tilde u_\nu^+}_\Gamma - \theta_w\bigr)^2\dd S
+    + \int_{\Gamma_D\cup\Gamma_{0,\mathrm{diff}}} 2\int_{\Om\cdot\bn>0}(\Om\cdot\bn)(\delta\tilde u_\nu^+)^2\dd\Omega\dd S. \label{eq:Bwall}
+  \end{equation}
+  Then
+  \begin{equation}
+    G_{\mathrm{coupled}} = \min_{(\tilde\theta,\tilde u^+,\tilde v)\in\cA_P} \cJ_P[\tilde\theta,\tilde u^+,\tilde v], \label{eq:primal_min}
+  \end{equation}
+  attained at $(\theta, u_\nu^+, -\cC_{\nu,-}^{1/2}u_\nu^-)$ (with $\tilde v_\nu = 0$ a.e.\ on $\{\beta_\nu=0\}$), where $\theta$ and $\tilde v_\nu$ are unique a.e.\ and $u_\nu^+$ is unique a.e.\ modulo the zero-dissipation transport nullspace $\mathcal{N}_0 := \{h_\nu \in \cW_+ : \Om\cdot\nabla h_\nu = 0,\; \kappa_\nu h_\nu = 0,\; \sigma_{s,\nu}(I-\cP_{\nu,+})h_\nu = 0,\; \varepsilon_{w,\nu}\bar h_{\nu,\Gamma}=0 \text{ on }\Gamma_D,\; \delta h_\nu = 0 \text{ on }\Gamma_D\cup\Gamma_{0,\mathrm{diff}},\; h_\nu(\Om_R)=h_\nu(\Om) \text{ on }\Gamma_{0,\mathrm{spec}},\; \text{periodic trace on }\Gamma_{0,\mathrm{per}}\}$. Specifically, let $I_0(\bx,\Om) := (t_-(\bx,\Om),\, t_+(\bx,\Om)) \ni 0$ denote the \emph{connected component containing $t=0$} of $\{t\in\mathbb{R}:\bx+t\Om\in\Omega\}$ (the maximal open straight-line segment in $\Omega$ through $\bx$ in direction $\Om$), and let $\gamma(\bx,\Om)$ be the connected billiard trajectory generated by $I_0(\bx,\Om)$ followed only by its physically admissible specular reflections across $\Gamma_{0,\mathrm{spec}}$ and periodic continuations across $\Gamma_{0,\mathrm{per}}$ (stopping upon reaching $\Gamma_D\cup\Gamma_{0,\mathrm{diff}}$). Since $\Om\cdot\nabla h_\nu = 0$ forces any $h_\nu\in\mathcal{N}_0$ to be constant a.e.\ along $\gamma(\bx,\Om)$ (by Fubini slicing and trace continuity across differentiable non-grazing reflections on Lipschitz $\partial\Omega$~\cite{cessenat1984}, which account for a.e.\ $(\bx,\Om)$ by Rademacher's theorem; any non-trivial $h_\nu\in\mathcal{N}_0$ carries zero dissipation and zero terminal conductance) while $\kappa_\nu h_\nu = 0$ in $\Omega\times S^2$ and $h_\nu = 0$ a.e.\ on $(\Gamma_D\cap\{\varepsilon_{w,\nu}>0\})\times S^2$, $\mathcal{N}_0$ is trivial whenever for a.e.\ $(\bx,\Om)\in\Omega\times S^2$, $\gamma(\bx,\Om)$ either accumulates strictly positive absorption optical depth $\int_{\gamma(\bx,\Om)}\kappa_\nu\dd s > 0$ or terminates on $\Gamma_D\cap\{\varepsilon_{w,\nu}>0\}$ in the $\mathcal{H}^2\times\mathrm{d}\Omega$-a.e.\ boundary-trace sense (and otherwise accounts for mirror-enclosed pure-scattering constants and trapped specular orbits).
+
+  \item \textbf{Dual maximum principle (lower bound).} Let $\cA_D$ be the set of Bochner-measurable tuples $(\bq_c,\{\tilde u_\nu^-\},\{\tilde r_\nu\})$ with $\bq_c \in L^2(\Omega;\mathbb{R}^3)$, $\tilde u_\nu^- \in \cW_-(\Omega\times S^2)$, $\int_{\cF} w_\nu\|\tilde u_\nu^-\|_{L^2(\Omega\times S^2)}\dd\nu < \infty$, and $\tilde r_\nu \in L^2(\Omega\times S^2_{\mathrm{even}})$ having finite dissipation $\cD < \infty$ such that: (i) $\bq_{\mathrm{tot}} := \bq_c + \int_{\cF} w_\nu\int_{S^2}\Om\tilde u_\nu^-\dd\Omega\dd\nu \in H(\mathrm{div};\Omega)$ is weakly divergence-free and weakly insulated on $\Gamma_0$, i.e.\ $\int_\Omega \bq_{\mathrm{tot}}\cdot\nabla\varphi\dd\bx = 0$ for all $\varphi \in H^1_0(\Omega;\Gamma_D)$; (ii) $\cC_{\nu,+}^{1/2}\tilde r_\nu = -\Om\cdot\nabla\tilde u_\nu^-$ a.e.\ in $\Omega\times S^2$; (iii) $\overline{\tilde u_\nu^-}_\Gamma = 0$ a.e.\ on $\{\varepsilon_{w,\nu}=0\}\subset\Gamma_D$ and on $\Gamma_{0,\mathrm{diff}}$, $\tilde u_\nu^-(\bx,\Om_R)=\tilde u_\nu^-(\bx,\Om)$ on $\Gamma_{0,\mathrm{spec}}$, and periodic trace identification on $\Gamma_{0,\mathrm{per}}$. Define the weak total flux $Q[\bq_c,\tilde u^-] := \int_\Omega (-\nabla\theta_{\mathrm{bc}})\cdot\bq_{\mathrm{tot}}\dd\bx = -\langle\bq_{\mathrm{tot}}\cdot\bn,\operatorname{Tr}\theta_{\mathrm{bc}}\rangle$ (independent of $\theta_{\mathrm{bc}}\in H^1_{\mathrm{bc}}(\Omega)$) and
+  \begin{equation}
+    \cD[\bq_c,\tilde u^-,\tilde r] := \int_\Omega \bq_c\cdot\bk_c^{-1}\bq_c\dd\bx
+    + \int_{\cF} w_\nu\!\left[\int_\Omega \langle\tilde u_\nu^-,\cC_{\nu,-}\tilde u_\nu^-\rangle_{S^2}\dd\bx
+    + \int_\Omega \|\tilde r_\nu\|_{S^2}^2\dd\bx + \cB_{\mathrm{wall},\nu}^*[\tilde u_\nu^-]\right]\!\dd\nu, \label{eq:Ddual}
+  \end{equation}
+  where
+  \begin{equation}
+    \cB_{\mathrm{wall},\nu}^*[\tilde u_\nu^-] := \int_{\Gamma_D\cap\{\varepsilon_{w,\nu}>0\}} 2\pi\frac{2-\varepsilon_{w,\nu}}{\varepsilon_{w,\nu}}(\overline{\tilde u_\nu^-}_\Gamma)^2\dd S
+    + \int_{\Gamma_D\cup\Gamma_{0,\mathrm{diff}}} 2\int_{\Om\cdot\bn>0}(\Om\cdot\bn)(\delta\tilde u_\nu^-)^2\dd\Omega\dd S. \label{eq:Bwall_star}
+  \end{equation}
+  Then for every $(\bq_c,\tilde u^-,\tilde r) \in \cA_D$,
+  \begin{equation}
+    \cD[\bq_c,\tilde u^-,\tilde r]\cdot G_{\mathrm{coupled}} \ge \bigl(Q[\bq_c,\tilde u^-]\bigr)^2, \label{eq:dual_mult}
+  \end{equation}
+  and whenever $\cD > 0$, $G_{\mathrm{coupled}} \ge Q^2/\cD$, with equality at $(-\bk_c\nabla\theta, u_\nu^-, \cC_{\nu,+}^{1/2}(u_\nu^+-\theta))$ (where $\cD = G_{\mathrm{coupled}} > 0$ holds automatically under \textup{(H0)(1)} because at least one retained connected component links $\Gamma_H$ and $\Gamma_C$ in positive $\mathcal{H}^2$-measure and $\bk_c \succeq k_{\min}\bI$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1 (Even--odd splitting).} Replacing $\Om \mapsto -\Om$ in~\eqref{eq:lin_rte} and taking half-sum and half-difference---using Funk--Hecke invariance of $L^2_\pm(S^2)$ under $\cP_\nu$~\cite{muller1966}---yields
+\begin{equation}
+  \Om\cdot\nabla u_\nu^- + \cC_{\nu,+} u_\nu^+ = \kappa_\nu\theta, \qquad \Om\cdot\nabla u_\nu^+ + \cC_{\nu,-} u_\nu^- = 0. \label{eq:eo_sys}
+\end{equation}
+Since $\cP_{\nu,\pm}$ has eigenvalues $g_{\ell,\nu} \in [-1,1]$, $\cC_{\nu,\pm} \ge 0$ admit unique symmetric positive semidefinite square roots $\cC_{\nu,\pm}^{1/2}$, and $(I-\cP_{\nu,+})1=0$ gives $\cC_{\nu,+}u_\nu^+ - \kappa_\nu\theta = \cC_{\nu,+}(u_\nu^+-\theta)$.
+
+\emph{Step 2 (Diffuse and specular boundary parity).} For $\bx\in\Gamma_D$ and $\Om\cdot\bn>0$, $u_{\nu,\mathrm{out}}(\Om) = u_\nu^+(\Om)+u_\nu^-(\Om)$ and $u_{\nu,\mathrm{in}}(-\Om)=u_\nu^+(\Om)-u_\nu^-(\Om)$. Splitting the diffuse condition $u_{\nu,\mathrm{in}}(-\Om) = \varepsilon_{w,\nu}\theta_w + (1-\varepsilon_{w,\nu})\overline{u_{\nu,\mathrm{out}}}_\Gamma$ into zero-mean and Lambertian-mean parts yields $\delta u_\nu^- = \delta u_\nu^+$ and $(2-\varepsilon_{w,\nu})\overline{u_\nu^-}_\Gamma = \varepsilon_{w,\nu}(\overline{u_\nu^+}_\Gamma - \theta_w)$ (forcing $\overline{u_\nu^-}_\Gamma = 0$ whenever $\varepsilon_{w,\nu}=0$, including $\Gamma_{0,\mathrm{diff}}$). On $\Gamma_{0,\mathrm{spec}}$, $u_\nu(\Om_R)=u_\nu(\Om)$ and $(-\Om)_R = -\Om_R$ imply $u_\nu^\pm(\Om_R) = +u_\nu^\pm(\Om)$, while $\Om_R\cdot\bn = -\Om\cdot\bn$; thus the measure-preserving involution $\Om \mapsto \Om_R$ negates $(\Om\cdot\bn)u_\nu^+ u_\nu^-$ and annihilates $\int_{S^2}(\Om\cdot\bn)u_\nu^+ u_\nu^-\dd\Omega = 0$. On paired periodic lateral faces $\Gamma_{0,\mathrm{per}}$, opposite outward normals and identical periodic traces cancel all conductive and radiative boundary integrals identically in Green's identity.
+
+\emph{Step 3 (Exact dissipation identity).} Multiply~\eqref{eq:lin_energy} by $\theta$, integrate over $\Omega$~\cite{evans2010}, multiply the first equation of~\eqref{eq:eo_sys} by $w_\nu u_\nu^+$, and integrate over $\Omega\times S^2\times\cF$ via the transport Green identity~\cite{cessenat1984,egger2012}. Using $\int_{S^2}(\Om\cdot\bn)u_\nu^+ u_\nu^-\dd\Omega = 2\int_{\Om\cdot\bn>0}(\Om\cdot\bn)u_\nu^+ u_\nu^-\dd\Omega$, writing $u_\nu^+ = \theta_w + (u_\nu^+-\theta_w)$ on $\Gamma_D$ to collect $\langle\bq_{\mathrm{tot}}\cdot\bn,\operatorname{Tr}\theta\rangle_{H^{-1/2},H^{1/2}} = -G_{\mathrm{coupled}}$ (reducing to $\int_{\Gamma_D}\theta_w(\bq_{\mathrm{tot}}\cdot\bn)\dd S$ for regular fluxes), combining the bulk coupling terms into $\kappa_\nu\|u_\nu^+-\theta\|_{S^2}^2$, and applying Step~2 with $-\int(\Om\cdot\nabla u_\nu^+)u_\nu^- = \int\|\cC_{\nu,-}^{1/2}u_\nu^-\|_{S^2}^2$ gives $G_{\mathrm{coupled}} = \cJ_P[\theta, u^+, -\cC_{\nu,-}^{1/2}u^-]$.
+
+\emph{Step 4 (Primal minimum by completing the square).} For any $(\tilde\theta,\tilde u^+,\tilde v)\in\cA_P$, write $\eta:=\tilde\theta-\theta\in H^1_0(\Omega;\Gamma_D)$, $\xi_\nu^+:=\tilde u_\nu^+-u_\nu^+$, and $\zeta_\nu:=\tilde v_\nu-v_\nu$ (with $v_\nu:=-\cC_{\nu,-}^{1/2}u_\nu^-$). Expanding $\cJ_P[\theta+\eta,u^++\xi^+,v+\zeta] = \cJ_P[\theta,u^+,v] + \cQ_P[\eta,\xi^+,\zeta] + 2\cL_P[\eta,\xi^+,\zeta]$ gives $\cQ_P \ge 0$ (sum of squares). In the cross-term $\cL_P$: the $\eta$-terms vanish by the weak form of~\eqref{eq:lin_energy}; the streaming term satisfies $\int_\Omega\langle\zeta_\nu,v_\nu\rangle_{S^2} = -\int_\Omega\langle\cC_{\nu,-}^{1/2}\zeta_\nu,u_\nu^-\rangle_{S^2} = -\int_\Omega\langle\Om\cdot\nabla\xi_\nu^+,u_\nu^-\rangle_{S^2}$ by~\eqref{eq:primal_sqrt}, which upon Green integration by parts cancels the remaining $\xi_\nu^+$ bulk terms by~\eqref{eq:eo_sys} and the boundary terms identically by Step~2. Hence $\cL_P \equiv 0$, proving~\eqref{eq:primal_min}.
+
+\emph{Step 5 (Dual maximum by Cauchy--Schwarz).} For any $(\bq_c,\tilde u^-,\tilde r)\in\cA_D$, test $\nabla\cdot\bq_{\mathrm{tot}}=0$ against $\theta\in H^1_{\mathrm{bc}}(\Omega)$:
+\begin{equation}
+  Q[\bq_c,\tilde u^-] = \int_\Omega (-\nabla\theta)\cdot\bq_c\dd\bx + \int_{\cF} w_\nu\int_\Omega (-\Om\cdot\nabla\theta)\tilde u_\nu^-\dd\Omega\dd\bx\dd\nu.
+\end{equation}
+Split $-\Om\cdot\nabla\theta = -\Om\cdot\nabla u_\nu^+ + \Om\cdot\nabla(u_\nu^+-\theta)$: the first term equals $\langle -v_\nu, \cC_{\nu,-}^{1/2}\tilde u_\nu^-\rangle_{S^2}$, and integrating the second by parts~\cite{cessenat1984,egger2012} yields $\langle\cC_{\nu,+}^{1/2}(u_\nu^+-\theta),\tilde r_\nu\rangle_{S^2}$ in the bulk plus boundary inner products matching~\eqref{eq:Bwall} and~\eqref{eq:Bwall_star} orthogonally (with $\overline{\tilde u_\nu^-}_\Gamma=0$ eliminating $\theta$ on $\Gamma_{0,\mathrm{diff}}$ and $\{\varepsilon_{w,\nu}=0\}$). Applying Hilbert-space Cauchy--Schwarz across the five orthogonal components gives $Q^2 \le \cJ_P[\theta,u^+,v]\cdot\cD[\bq_c,\tilde u^-,\tilde r] = G_{\mathrm{coupled}}\cD$, proving~\eqref{eq:dual_mult}.
+\end{proof}
+
+\section{Theorem 1: Universal 3D Super-Additivity, 3D Rosseland Ceiling, and Boundary-Layer Bridge}
+\label{sec:thm1}
+
+Let $G_{\mathrm{cond}} := \min_{\tilde\theta\in H^1_{\mathrm{bc}}(\Omega)}\int_\Omega\nabla\tilde\theta\cdot\bk_c\nabla\tilde\theta\dd\bx$ (uniquely attained at $\theta_{\mathrm{cond}}^*$). Splitting $\cJ_P[\tilde\theta,\tilde u^+,\tilde v] = \cE_{\mathrm{cond}}[\tilde\theta] + \cE_{\mathrm{rad+coup}}[\tilde\theta,\tilde u^+,\tilde v]$ with $\cE_{\mathrm{rad+coup}}[\tilde\theta,\tilde u^+,\tilde v] := \cJ_P[\tilde\theta,\tilde u^+,\tilde v] - \int_\Omega\nabla\tilde\theta\cdot\bk_c\nabla\tilde\theta\dd\bx$, define the pure-radiation equilibrium conductance infimum ($\bk_c\equiv 0$, relaxing $\tilde\theta$ off $\Gamma_D$ to measurable functions; physical attainment is conditional) by
+\begin{equation*}
+  G_{\mathrm{rad,eq}} := \inf_{(\tilde u_\nu^+,\tilde v_\nu)}\inf_{\tilde\theta\text{ meas.}}\cE_{\mathrm{rad+coup}}[\tilde\theta,\tilde u^+,\tilde v], \quad
+  \theta_{\mathrm{rad,eq}}[\tilde u^+](\bx) := \frac{\int_{\cF}w_\nu\kappa_\nu(\bx)\langle \tilde u_\nu^+(\bx,\cdot)\rangle_\Omega\dd\nu}{\int_{\cF}w_\nu\kappa_\nu(\bx)\dd\nu} \quad (\bx\in E_\kappa),
+\end{equation*}
+where for any admissible $(\tilde u_\nu^+,\tilde v_\nu)$ the pointwise $\tilde\theta$-minimum is uniquely attained a.e.\ on $E_\kappa := \{\bx\in\Omega : \int_{\cF} w_\nu\kappa_\nu(\bx)\dd\nu > 0\}$ by $\theta_{\mathrm{rad,eq}}[\tilde u^+]$ (its value on $\Omega\setminus E_\kappa$ is immaterial because $\kappa_\nu=0$ a.e.\ in $\cF$ there).
+
+In part 1b below, the index BL stands for ``boundary layer'', and the \emph{streaming-kernel term} is the second term of the maximum in~\eqref{eq:slab_enclosure}; it comes from a trial function proportional to $\mathrm{sgn}(\mu)$.
+
+\begin{theorem}[Universal 3D Super-Additivity, Rosseland Ceiling, and All-Regime Slab Bridge]
+\label{thm:bridge}
+Assume \textup{(H0)} and the weak-solution hypothesis of Lemma~\ref{lem:master}.
+\begin{enumerate}
+  \item \textbf{Universal 3D sandwich (1a).} For every bounded Lipschitz domain $\Omega\subset\mathbb{R}^3$ and heterogeneous non-gray medium,
+  \begin{equation}
+    G_{\mathrm{cond}} + G_{\mathrm{rad,eq}} \;\le\; G_{\mathrm{coupled}} \;\le\; G_{\mathrm{Rosseland}}^{\mathrm{3D}} := \inf_{\tilde\theta\in H^1_{\mathrm{bc}}(\Omega)}\int_\Omega \nabla\tilde\theta\cdot\bigl(\bk_c(\bx)+k_R(\bx)\bI\bigr)\nabla\tilde\theta\dd\bx, \label{eq:thm1a}
+  \end{equation}
+  where $k_R(\bx) := \int_{\cF}\frac{4\pi w_\nu}{3\beta_{\mathrm{tr},\nu}(\bx)}\dd\nu$ (with the convention $0\cdot\infty = 0$ on $\{\beta_{\mathrm{tr},\nu}=0\}$ whenever $\nabla\tilde\theta=\mathbf{0}$; the infimum is attained whenever finite by coercivity of $\bk_c$, and interpreted as $+\infty$ if no $\tilde\theta\in H^1_{\mathrm{bc}}(\Omega)$ satisfies $k_R|\nabla\tilde\theta|^2\in L^1(\Omega)$; resolved in Theorem~\ref{thm:composite}). Strict super-additivity $G_{\mathrm{coupled}} > G_{\mathrm{cond}} + G_{\mathrm{rad,eq}}$ holds whenever $\theta_{\mathrm{cond}}^*$ differs on a positive-measure subset of $E_\kappa$ from $\theta_{\mathrm{rad,eq}}^* := \theta_{\mathrm{rad,eq}}[u_{\mathrm{rad,eq}}^+]$ for every attaining pure-radiation equilibrium minimizer $(\theta_{\mathrm{rad,eq}}^*, u_{\nu,\mathrm{rad,eq}}^+, v_{\nu,\mathrm{rad,eq}})$ (in particular, vacuously if no attaining minimizer exists).
+
+  \item \textbf{All-regime two-sided slab enclosures (1b).} For a full-spectrum ($\cF=(0,\infty)$, uniform $n_\nu\equiv n$, integrated Planck weight $w := \int_0^\infty w_\nu\dd\nu = \frac{4n^2\sigma T_0^3}{\pi}$) homogeneous gray slab (or open 3D prism $\Omega=(0,L)\times\Sigma$ with opposing isothermal axial end faces $\Gamma_H=\{0\}\times\Sigma$, $\Gamma_C=\{L\}\times\Sigma$, specular or periodic lateral walls $\Gamma_0$, and effective conductivity $k_{\mathrm{eff}} := G_{\mathrm{coupled}}L/|\Sigma|$) of thickness $L$ with $k_c > 0$, $\kappa \ge 0$, $\sigma_s \ge 0$, $\beta_{\mathrm{tr}} > 0$, $\beta_2 > 0$, $k_R = \frac{16 n^2\sigma T_0^3}{3\beta_{\mathrm{tr}}}$, optical depths $\tau_{\mathrm{tr}}:=\beta_{\mathrm{tr}}L$ and $\tau_a:=\kappa L$, albedo $\omega_0:=\sigma_s/\beta$, conduction--radiation parameter $N_{\mathrm{cr}}:=k_c\beta/(4n^2\sigma T_0^3)$ (so $k_R/k_c = \frac{4}{3 N_{\mathrm{cr}}}\frac{\beta}{\beta_{\mathrm{tr}}}$), and equal diffuse wall emissivities $\varepsilon_w \in [0,1]$, define
+  \begin{equation}
+    \begin{aligned}
+    \gamma_{\mathrm{BL}} &:= \sqrt{3\kappa\beta_{\mathrm{tr}}\!\left(1+\frac{k_R}{k_c}\right)}, &
+    \gamma_{\mathrm{dual}} &:= \frac{\gamma_{\mathrm{BL}}}{\sqrt{1+\frac{4\kappa}{5\beta_2}}},\\
+    h_w &:= 8 n^2\sigma T_0^3\frac{\varepsilon_w}{2-\varepsilon_w}, &
+    h_w^{\mathrm{dual}} &:= \frac{8 n^2\sigma T_0^3}{\frac{2-\varepsilon_w}{\varepsilon_w}+\frac{1}{8}},
+    \end{aligned} \label{eq:gamma_hw}
+  \end{equation}
+  (with $h_w^{\mathrm{dual}}=0$ at $\varepsilon_w=0$), and (with the continuous limit $\lim_{z\to 0}z\coth z = 1$ at $\kappa=0$)
+  \begin{equation}
+    \cK(\gamma,h) := \frac{k_c + k_R}{1 + \dfrac{k_R/k_c}{\dfrac{\gamma L}{2}\coth\!\left(\dfrac{\gamma L}{2}\right) + \dfrac{(k_c+k_R)h L}{2 k_c k_R}}}. \label{eq:Kfunc}
+  \end{equation}
+  Then across all $(\tau_{\mathrm{tr}}, \tau_a, N_{\mathrm{cr}}, \varepsilon_w, \omega_0)$,
+  \begin{equation}
+    \max\!\left(\cK(\gamma_{\mathrm{dual}},h_w^{\mathrm{dual}})\cdot\mathbf{1}_{\kappa>0},\;\; k_c + \frac{4 n^2\sigma T_0^3 L}{\frac{2}{\varepsilon_w}-1+\tau_S}\right)
+    \;\le\; k_{\mathrm{eff}} \;\le\; \cK(\gamma_{\mathrm{BL}},h_w) \;\le\; k_c + k_R, \label{eq:slab_enclosure}
+  \end{equation}
+  where $\tau_S := \beta_S L$ with axial direction cosine $\mu := \Om\cdot\be_1 = \Omega_1$ and\linebreak $\beta_S := \frac{1}{4\pi}\langle\mathrm{sgn}(\mu),\cC_-\mathrm{sgn}(\mu)\rangle_{S^2} \le 2\beta$ ($\tau_S = \beta L$ for isotropic or Rayleigh scattering; the streaming-kernel term equals $k_c$ at $\varepsilon_w=0$). At mirror walls $\varepsilon_w=0$, pure-radiation equilibrium conductance vanishes identically ($G_{\mathrm{rad,eq}}=0$, testing with $\tilde u^+\equiv 0, \tilde v\equiv 0, \tilde\theta\equiv 0$), so the normalized synergy ratio equals $G_{\mathrm{coupled}}/(G_{\mathrm{cond}}+G_{\mathrm{rad,eq}}) = k_{\mathrm{eff}}/k_c$, and \eqref{eq:slab_enclosure} collapses to $k_{\mathrm{eff}} = k_c$ identically if $\kappa=0$, whereas for $\kappa>0$,
+  \begin{equation}
+    \frac{k_c+k_R}{1+\frac{k_R}{k_c}\frac{\tanh(\gamma_{\mathrm{dual}}L/2)}{\gamma_{\mathrm{dual}}L/2}}
+    \;\le\; k_{\mathrm{eff}} \;\le\;
+    \frac{k_c+k_R}{1+\frac{k_R}{k_c}\frac{\tanh(\gamma_{\mathrm{BL}}L/2)}{\gamma_{\mathrm{BL}}L/2}}. \label{eq:mirror_collapse}
+  \end{equation}
+  Holding $\varepsilon_w=0$, $L, T_0, n, \beta > 0$, and phase function $\Phi$ with $g_1, g_2 < 1$ fixed (so $\beta_{\mathrm{tr}}, \beta_2, k_R$ remain strictly positive and uniformly bounded for all $\kappa\in[0,\beta]$), \eqref{eq:mirror_collapse} proves the noncommuting iterated limits
+  \begin{equation}
+    \lim_{k_c\downarrow 0}\lim_{\kappa\downarrow 0}\frac{k_{\mathrm{eff}}}{k_c} = 1 \;\neq\; +\infty = \lim_{\kappa\downarrow 0}\lim_{k_c\downarrow 0}\frac{k_{\mathrm{eff}}}{k_c}. \label{eq:noncommuting_limits}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Super-additivity).} Split $\cJ_P[\theta,u^+,v] = \cE_{\mathrm{cond}}[\theta] + \cE_{\mathrm{rad+coup}}[\theta,u^+,v]$ at the exact minimizer of Lemma~\ref{lem:master}. Minimizing $\cE_{\mathrm{cond}}$ over $H^1_{\mathrm{bc}}(\Omega)$ yields $G_{\mathrm{cond}}$, while relaxing $\tilde\theta$ off $\Gamma_D$ in $\cE_{\mathrm{rad+coup}}$ yields $\ge G_{\mathrm{rad,eq}}$. Equality $G_{\mathrm{coupled}} = G_{\mathrm{cond}} + G_{\mathrm{rad,eq}}$ forces both $\cE_{\mathrm{cond}}[\theta]=G_{\mathrm{cond}}$ (hence $\theta=\theta_{\mathrm{cond}}^*$ a.e.\ by strict convexity) and $\cE_{\mathrm{rad+coup}}[\theta,u^+,v]=G_{\mathrm{rad,eq}}$, so $(\theta,u^+,v)$ is itself an attaining pure-radiation equilibrium minimizer with $\theta_{\mathrm{cond}}^* = \theta = \theta_{\mathrm{rad,eq}}[u^+]$ a.e.\ on $E_\kappa$.
+
+\emph{Step 2 (3D Rosseland ceiling).} Test~\eqref{eq:JP} with the isotropic local-thermodynamic-equilibrium (LTE) trial $\tilde u_\nu^+(\bx,\Om) := \tilde\theta(\bx)$ and $\tilde v_\nu := \cC_{\nu,-}^{-1/2}(\Om\cdot\nabla\tilde\theta)$ for any $\tilde\theta\in H^1_{\mathrm{bc}}(\Omega)$ with $k_R|\nabla\tilde\theta|^2\in L^1(\Omega)$. Coupling, even-scattering, and wall terms vanish identically. Because $\Om\cdot\nabla\tilde\theta$ is a pure $\ell=1$ harmonic, Funk--Hecke~\cite{muller1966} gives $\cC_{\nu,-}(\Om\cdot\nabla\tilde\theta) = \beta_{\mathrm{tr},\nu}(\Om\cdot\nabla\tilde\theta)$ and $\int_{S^2}\|\tilde v_\nu\|^2\dd\Omega = \frac{4\pi}{3\beta_{\mathrm{tr},\nu}}|\nabla\tilde\theta|^2$. Integrating over $\cF$ and minimizing over $\tilde\theta$ proves~\eqref{eq:thm1a}.
+
+\emph{Step 3 (Primal $P_1$ slab upper bound).} On $[0,L]$ (evaluating per unit cross-sectional area $|\Sigma|$), test~\eqref{eq:JP} with isotropic $\tilde u^+(x,\Om)=\phi(x)$ and $\tilde\theta=\theta(x)$. With $K:=k_c+k_R$, $k_*:=k_c k_R/K$, and $\alpha_0:=4\pi w\kappa = 3\kappa\beta_{\mathrm{tr}}k_R$, changing variables to $s=(k_c\theta+k_R\phi)/K$ and $d=\phi-\theta$ decouples the bulk integrand into $K(s')^2 + k_*(d')^2 + \alpha_0 d^2$. Solving the Euler--Lagrange equations with linear $s$ and antisymmetric $d(x)=d_0\sinh(\gamma_{\mathrm{BL}}(L/2-x))/\sinh(\gamma_{\mathrm{BL}}L/2)$ yields the reduced per-area endpoint quadratic $\cJ_P(d_0)/|\Sigma| = \frac{K}{L}(1+\frac{2k_R}{K}d_0)^2 + 2\bigl(k_*\gamma_{\mathrm{BL}}\coth(\gamma_{\mathrm{BL}}L/2)+h_w\bigr)d_0^2$; minimizing over $d_0\in\mathbb{R}$ gives $k_{\mathrm{eff}} = G_{\mathrm{coupled}}L/|\Sigma| \le L\cJ_P(d_0^*)/|\Sigma| = \cK(\gamma_{\mathrm{BL}},h_w) \le K$.
+
+\emph{Step 4 (Dual $P_1$, streaming-kernel lower bounds, and noncommuting mirror limits).} For $\kappa>0$, test~\eqref{eq:Ddual} per unit cross-sectional area $|\Sigma|$ with unit total flux per area $q_c(x)=1-q_r(x)$ and dipole $\tilde u^-(x,\mu) = \frac{3}{4\pi w}\mu q_r(x)$ (with $q_r(0)=q_r(L)=0$ if $\varepsilon_w=0$). Since $\mu^2 = \frac{1}{3}P_0(\mu)+\frac{2}{3}P_2(\mu)$, Funk--Hecke yields $w\|\cC_+^{-1/2}(\mu\partial_x\tilde u^-)\|_{S^2}^2 = \frac{(q_r')^2}{4\pi w}(\frac{1}{\kappa}+\frac{4}{5\beta_2})$, shifting $\gamma_{\mathrm{BL}}$ to $\gamma_{\mathrm{dual}}$, while wall decomposition gives $h_w^{\mathrm{dual}}$. Substituting the symmetric profile $q_r(x) = r_{\mathrm{bulk}}\bigl[1 - c_b\frac{\cosh(\gamma_{\mathrm{dual}}(x-L/2))}{\cosh(\gamma_{\mathrm{dual}}L/2)}\bigr]$ ($r_{\mathrm{bulk}}:=k_R/K$, with $c_b=1$ enforced as an admissibility constraint at $\varepsilon_w=0$ so the wall penalty term below is omitted when $h_w^{\mathrm{dual}}=0$) yields the per-area dual dissipation $\cD(c_b)/|\Sigma| = \frac{L}{K} + \frac{2 r_{\mathrm{bulk}}^2}{k_*\gamma_{\mathrm{dual}}}\tanh(\gamma_{\mathrm{dual}}L/2)\,c_b^2 + \frac{2 r_{\mathrm{bulk}}^2}{h_w^{\mathrm{dual}}}(1-c_b)^2$, whose minimum over $c_b\in\mathbb{R}$ (or evaluation at $c_b=1$ when $\varepsilon_w=0$) gives $L/(\cD_{\mathrm{opt}}/|\Sigma|) = \cK(\gamma_{\mathrm{dual}},h_w^{\mathrm{dual}})$. Independently, for all $\kappa\ge 0$, testing~\eqref{eq:Ddual} with constant $q_c$ and streaming-kernel odd trial $\tilde u^-(x,\mu)=j\,\mathrm{sgn}(\mu)$ ($\tilde r\equiv 0$, $\delta\tilde u^-|_{\Gamma_D}\equiv 0$) and optimizing $(q_c, 2\pi w j)$ yields $k_{\mathrm{eff}} \ge k_c + \frac{4n^2\sigma T_0^3 L}{2/\varepsilon_w-1+\tau_S}$. Setting $\varepsilon_w=0$ gives~\eqref{eq:mirror_collapse} and collapses $k_{\mathrm{eff}}=k_c$ when $\kappa=0$. Finally, fixing $\varepsilon_w=0$, $L, T_0, n, \beta > 0$, and $\Phi$ with $g_1, g_2 < 1$: (i) at fixed $k_c > 0$, as $\kappa\downarrow 0$ we have $k_R(\kappa)\to\frac{16n^2\sigma T_0^3}{3(1-g_1)\beta}\in(0,\infty)$ and $\gamma_{\mathrm{BL}}\to 0$, so $\frac{\tanh(\gamma_{\mathrm{BL}}L/2)}{\gamma_{\mathrm{BL}}L/2}\to 1$ and the upper bound in~\eqref{eq:mirror_collapse} gives $1 \le k_{\mathrm{eff}}/k_c \le (1+k_R/k_c)/[1+(k_R/k_c)\frac{\tanh(\gamma_{\mathrm{BL}}L/2)}{\gamma_{\mathrm{BL}}L/2}] \to 1$, hence $\lim_{k_c\downarrow 0}\lim_{\kappa\downarrow 0}(k_{\mathrm{eff}}/k_c) = 1$; (ii) conversely, at fixed $\kappa\in(0,\beta]$, as $k_c\downarrow 0$ we have $k_R/k_c\to\infty$ and $\gamma_{\mathrm{dual}} \sim c_0(\kappa)k_c^{-1/2}\to\infty$ with $c_0(\kappa):=\sqrt{3\kappa\beta_{\mathrm{tr}}k_R/(1+4\kappa/(5\beta_2))}>0$, so the lower bound in~\eqref{eq:mirror_collapse} gives $k_{\mathrm{eff}}/k_c \ge (k_c/k_R+1)/[k_c/k_R + \frac{\tanh(\gamma_{\mathrm{dual}}L/2)}{\gamma_{\mathrm{dual}}L/2}] \sim \gamma_{\mathrm{dual}}L/2 \to +\infty$, hence $\lim_{\kappa\downarrow 0}\lim_{k_c\downarrow 0}(k_{\mathrm{eff}}/k_c) = +\infty$, proving~\eqref{eq:noncommuting_limits}.
+\end{proof}
+
+\section{Theorem 2: 3D Heterogeneous Composites, Transparent-Void Saturation, and Spectral Shunting}
+\label{sec:thm2}
+
+For a field $\bA$ of symmetric matrices on the unit cell $Y$ we write $\bK_{\mathrm{hom}}(\bA)$ for the tensor $\bA_{\mathrm{hom}}$ that part 2a below defines, and $\langle\cdot\rangle_Y$ for the mean over $Y$. In part 2a, $w$ without the index $\nu$ is a periodic function on the cell and not the Planck weight $w_\nu$. In part 2c, $\beta_{S,\nu}$ is the coefficient $\beta_S$ of Theorem~\ref{thm:bridge}b with $\cC_{\nu,-}$ in place of $\cC_-$, and KKT stands for the Karush--Kuhn--Tucker conditions.
+
+\begin{theorem}[3D Composites, Void-Safe Saturation Ceiling, and Water-Filling Opacifiers]
+\label{thm:composite}
+Assume \textup{(H0)} (together with the weak-solution hypothesis of Lemma~\ref{lem:master} in parts 2b(i) and 2c, and its opaque-cavity counterpart stated below in part 2b(ii)).
+\begin{enumerate}
+  \item \textbf{Periodic 3D cell variational bounds and Hashin--Shtrikman ceiling (2a).} For a $Y$-periodic 3D composite ($Y=[0,1]^3$) with $\beta_{\mathrm{tr},\nu}(\by)\ge\beta_{\min}>0$ (so $k_R\in L^\infty_{\mathrm{per}}(Y)$ is uniformly positive and bounded) and any macroscopic gradient $\be\in\mathbb{R}^3$, define the compatible periodic cell variational tensors $\be\cdot\bA_{\mathrm{hom}}\be := \min_{w\in H^1_{\mathrm{per}}(Y)}\int_Y (\be+\nabla w)\cdot\bA(\by)(\be+\nabla w)\dd\by$~\cite{jikov1994,milton2002}, $\be\cdot\bK_{\mathrm{cell}}\be := \inf_{(w,\hat u_\nu^+,\tilde v_\nu)\in\cA_{P,\mathrm{per}}(\be)} \cJ_{P,Y}[w,\hat u^+,\tilde v;\be]$, where $\cA_{P,\mathrm{per}}(\be)$ consists of $w\in H^1_{\mathrm{per}}(Y)$, $Y$-periodic $\hat u_\nu^+\in\cW_{+,\mathrm{per}}(Y\times S^2)$, and $\tilde v_\nu\in L^2_-(Y\times S^2)$ obeying $\cC_{\nu,-}^{1/2}\tilde v_\nu = \Om\cdot(\be+\nabla\hat u_\nu^+)$ (with $\tilde v_\nu=0$ on $\{\beta_\nu=0\}$) and
+  \begin{equation*}
+    \cJ_{P,Y}[w,\hat u^+,\tilde v;\be] := \int_Y (\be+\nabla w)\cdot\bk_c(\be+\nabla w)\dd\by + \int_{\cF}w_\nu\int_Y\Bigl(\|\tilde v_\nu\|_{S^2}^2 + \langle\hat u_\nu^+-w,\cC_{\nu,+}(\hat u_\nu^+-w)\rangle_{S^2}\Bigr)\dd\by\dd\nu
+  \end{equation*}
+  (no wall term since opposite faces of $Y$ cancel periodically; because $\cJ_{P,Y}$ is a nonnegative quadratic form of $(\be,w,\hat u^+,\tilde v)$ over a closed linear subspace, minimizing over $(w,\hat u^+,\tilde v)$ obeys the parallelogram law and defines a symmetric positive-definite quadratic form $\be\mapsto\be\cdot\bK_{\mathrm{cell}}\be$, attained by the periodic cell weak solution whenever one exists as in Lemma~\ref{lem:master}; cf.\ periodic opaque-cavity and thin-cylinder homogenization models~\cite{allaire2009,allaire2013}), and $\be\cdot\bK_{\mathrm{rad,eq}}\be$ (the corresponding cell infimum at $\bk_c\equiv 0$, relaxing $w$ to measurable $Y$-periodic functions, which likewise defines a symmetric positive-semidefinite quadratic form by polarization). Then in Loewner order,
+  \begin{equation}
+    \bK_{\mathrm{hom}}(\bk_c) + \bK_{\mathrm{rad,eq}} \;\preceq\; \bK_{\mathrm{cell}} \;\preceq\; \bK_{\mathrm{hom}}(\bk_c + k_R\bI) \;\preceq\; \langle\bk_c + k_R\bI\rangle_Y, \label{eq:hom_loewner}
+  \end{equation}
+  while $\bK_{\mathrm{hom}}(\bk_c)+\bK_{\mathrm{hom}}(k_R\bI) \preceq \bK_{\mathrm{hom}}(\bk_c+k_R\bI)$ (strict along direction $\be$ whenever the cell corrector gradients $\nabla w_c$ and $\nabla w_R$ for $\bk_c$ and $k_R\bI$ in direction $\be$---equivalently, their zero-mean normalized correctors---differ on a positive-measure subset of $Y$, e.g.\ normal to negatively correlated laminates). For macroscopically isotropic two-phase composites (so $\bK_{\mathrm{cell}} = k_{\mathrm{cell}}\bI$) with locally isotropic phase conductivities $\bk_{c,j} = k_{c,j}\bI$ and total phase conductivities $k_j := k_{c,j}+k_{R,j}$ ($j=1,2$) and volume fractions $1-\phi, \phi$,
+  \begin{equation}
+    k_{\mathrm{cell}} \;\le\; k_{\mathrm{HS}}^+(k_1,k_2,\phi) := k_{\max} + \frac{f_{\min}(k_{\min}-k_{\max})}{1 + \dfrac{f_{\max}(k_{\min}-k_{\max})}{3 k_{\max}}}, \label{eq:HS_upper}
+  \end{equation}
+  where $(k_{\min},f_{\min})$ and $(k_{\max},f_{\max})$ denote the smaller and larger phase total conductivities and their volume fractions~\cite{hashin1962,milton2002} (valid continuously including the equal-phase limit $k_1=k_2$).
+
+  \item \textbf{Void-safe finite saturation ceiling (2b).} Let $\Omega = \Omega_{\mathrm{solid}} \cup \bigcup_{m=1}^M \overline{V_m}$ consist of a connected open solid matrix $\Omega_{\mathrm{solid}}$ enclosing $M$ mutually disjoint interior open Lipschitz transparent voids $V_m$ ($\beta_\nu\equiv 0$ on $V_m$, $\overline{V_m}\subset\Omega$, $\overline{V_m}\cap\overline{V_{m'}}=\emptyset$ for $m\neq m'$), where $\Omega_{\mathrm{solid}}$ is either: (i) semitransparent with finite $k_R^{\mathrm{solid}}\in L^\infty(\Omega_{\mathrm{solid}})$ ($\beta_{\mathrm{tr},\nu}\ge\beta_{\min}>0$ on $\Omega_{\mathrm{solid}}$, directly within \textup{(H0)}); or (ii) opaque ($k_R^{\mathrm{solid}}\equiv 0$), where $\theta\in H^1_{\mathrm{bc}}(\Omega_{\mathrm{solid}})$ satisfies $-\nabla\cdot(\bk_c\nabla\theta)=0$ in $\Omega_{\mathrm{solid}}$ with $\bq_c\cdot\bn=0$ on $\Gamma_0$, radiation obeys free streaming $\Om\cdot\nabla u_\nu=0$ inside each cavity $V_m\times S^2$ with diffuse exchange at the unknown solid trace $\theta|_{\partial V_m}$ (measurable emissivity $\varepsilon_{m,\nu}\in[0,1]$) on $\partial V_{m,\mathrm{diff}}$ and specular reflection on $\partial V_{m,\mathrm{spec}}$ ($\partial V_m = \partial V_{m,\mathrm{diff}}\cup\partial V_{m,\mathrm{spec}}$), and normal flux continuity $-\bk_c\nabla\theta\cdot\bn_m = \bq_r\cdot\bn_m$ holds weakly across $\partial V_m$ (outward unit normal $\bn_m$ from $V_m$ into $\Omega_{\mathrm{solid}}$), assuming a finite-dissipation weak solution $(\theta,\{u_\nu|_{V_m}\})$ exists. Despite $k_R = +\infty$ on every $V_m$, the admissible set below is nonempty and the coupled conductance obeys the finite ceiling (temperature-uniform as $T_0\to\infty$ for opaque matrices $k_R^{\mathrm{solid}}\equiv 0$; cf.\ diffuse-void variational bounds~\cite{wolf1990} and Maxwell-type pore-radiation saturation models~\cite{kiradjiev2019})
+  \begin{equation}
+    G_{\mathrm{coupled}} \;\le\; G_\infty^{\mathrm{void}}(\Omega_{\mathrm{solid}},\{V_m\}) := \min_{\substack{\tilde\theta\in H^1_{\mathrm{bc}}(\Omega)\\ \nabla\tilde\theta=\mathbf{0}\text{ on }\bigcup_m V_m}} \int_{\Omega_{\mathrm{solid}}} \nabla\tilde\theta\cdot\bigl(\bk_c+k_R^{\mathrm{solid}}\bI\bigr)\nabla\tilde\theta\dd\bx \;<\; \infty. \label{eq:void_ceil}
+  \end{equation}
+  For an opaque homogeneous matrix ($\bk_c=k_s\bI$, $k_R^{\mathrm{solid}}=0$) in an open prism $\Omega=(0,L)\times\Sigma$ with opposing isothermal axial end faces $\Gamma_H=\{0\}\times\Sigma$, $\Gamma_C=\{L\}\times\Sigma$, adiabatic lateral wall $\Gamma_0=(0,L)\times\partial\Sigma$, and effective conductivity $k_{\mathrm{eff}}:=G_{\mathrm{coupled}}L/|\Sigma|$, with voids $V_m \subseteq B(\mathbf{c}_m,r_m)$ inside mutually disjoint concentric security spheres $B(\mathbf{c}_m,R_m)\subset\Omega$ ($0 < r_m < R_m$, $\rho_m := (r_m/R_m)^3 < 1$, $\rho_{\max} := \max_m \rho_m$, $\phi_{\mathrm{ball}} := \frac{1}{|\Omega|}\sum_{m=1}^M |B(\mathbf{c}_m,r_m)|$),
+  \begin{equation}
+    k_{\mathrm{eff}}(T_0) \;\le\; k_s\!\left(1 + \frac{1}{|\Omega|}\sum_{m=1}^M \frac{3|B(\mathbf{c}_m,r_m)|}{1-\rho_m}\right) \;\le\; k_s\!\left(1 + \frac{3\phi_{\mathrm{ball}}}{1-\rho_{\max}}\right) \qquad \forall\, T_0 > 0, \label{eq:security_sphere}
+  \end{equation}
+  transferring the classical superconducting-inclusion security-sphere geometric factor $3/(1-\rho)$ of Torquato and Rubinstein~\cite{torquato1991} (cf.\ Lipton~\cite{lipton1999}, eq.~(5.20)) to coupled opaque-matrix/radiative-cavity transmission on finite axial prisms with enclosing-ball ceilings, and matching the Hashin--Shtrikman coated-sphere superconducting-void benchmark $k_{\mathrm{HS}}^-(k_s,\infty,\phi) = k_s\frac{1+2\phi}{1-\phi}$ when space-filling coated spheres have $\rho_m \equiv \phi$.
+
+  \item \textbf{Non-gray spectral-window shunting and water-filling opacifiers (2c).} In a 1D slab or open 3D prism $\Omega=(0,L)\times\Sigma$ of cross-sectional area $A:=|\Sigma|$ with opposing axial end faces $\Gamma_H=\{0\}\times\Sigma$, $\Gamma_C=\{L\}\times\Sigma$, specular or periodic lateral walls $\Gamma_0$, arbitrary heterogeneous anisotropic $\bk_c(\bx)$, uniform end-wall emissivities $\varepsilon_{1,\nu},\varepsilon_{2,\nu}\in(0,1]$, and volume-averaged streaming optical depth $\bar\tau_{S,\nu} := A^{-1}\int_\Omega \beta_{S,\nu}(\bx)\dd\bx$, any spectral window $W\subset\cF$ of fractional Planck weight $f_W := (4n_{\mathrm{eff}}^2\sigma T_0^3)^{-1}\int_W \pi w_\nu\dd\nu$ enforces
+  \begin{equation}
+    G_{\mathrm{coupled}} \;\ge\; G_{\mathrm{cond}} + A\int_{\cF}\frac{\pi w_\nu}{\frac{1}{\varepsilon_{1,\nu}}+\frac{1}{\varepsilon_{2,\nu}}-1+\bar\tau_{S,\nu}}\dd\nu \;\ge\; G_{\mathrm{cond}} + \frac{4 n_{\mathrm{eff}}^2\sigma T_0^3 A\,f_W}{\sup_{\nu\in W}\!\left(\frac{1}{\varepsilon_{1,\nu}}+\frac{1}{\varepsilon_{2,\nu}}-1+\bar\tau_{S,\nu}\right)}. \label{eq:window_shunt}
+  \end{equation}
+  Furthermore, given background transport extinction $\beta_{0,\nu}\ge 0$ and additive opacifier transport extinction $\Delta\beta_\nu \ge 0$ subject to $\int_{\cF} c_\nu \Delta\beta_\nu\dd\nu \le M_0$ ($M_0 > 0$, measurable $c_\nu > 0$ with $\int_{\cF}\sqrt{c_\nu w_\nu}\dd\nu < \infty$ and $\int_{\cF} w_\nu^{3/2}c_\nu^{-1/2}\dd\nu < \infty$), the Rosseland conductivity functional $k_R[\Delta\beta] = \int_{\cF}\frac{4\pi w_\nu}{3(\beta_{0,\nu}+\Delta\beta_\nu)}\dd\nu$ is uniquely minimized (within the Rosseland model under this scalar budget, generalizing the classical unweighted, zero-background square-root Rosseland opacity equality condition of Bernstein and Dyson~\cite{bernstein2003} to nonuniform spectral costs $c_\nu$, positive background extinction $\beta_{0,\nu}$ with inactive-band clipping, and a continuum scalar-budget formulation) by the KKT water-filling profile
+  \begin{equation}
+    \beta_{0,\nu} + \Delta\beta_\nu^* = \max\!\left(\beta_{0,\nu},\; \lambda\sqrt{\frac{w_\nu}{c_\nu}}\right), \label{eq:waterfill}
+  \end{equation}
+  with $\lambda > 0$ uniquely determined by $\int_{\cF}c_\nu\Delta\beta_\nu^*\dd\nu = M_0$, giving $k_R^{\min} = \frac{4\pi}{3M_0}(\int_{\cF}\sqrt{c_\nu w_\nu}\dd\nu)^2$ when $\beta_{0,\nu}\equiv 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (2a).} Splitting $\cJ_{P,Y}[w,\hat u^+,\tilde v;\be] = \cE_{\mathrm{cond},Y}[w;\be] + \cE_{\mathrm{rad+coup},Y}[w,\hat u^+,\tilde v;\be]$ and taking the infimum over $\cA_{P,\mathrm{per}}(\be)$ gives the lower bound in~\eqref{eq:hom_loewner}, while testing $\cJ_{P,Y}$ with the LTE trial $\hat u_\nu^+ = w$, $\tilde v_\nu = \cC_{\nu,-}^{-1/2}(\Om\cdot(\be+\nabla w))$ for any $w\in H^1_{\mathrm{per}}(Y)$ gives the upper bound in~\eqref{eq:hom_loewner}. Since both $\bk_c$ and $k_R\bI$ are uniformly elliptic on $Y$, their zero-mean cell correctors $w_c, w_R$ are unique up to constants, so equality in $\bK_{\mathrm{hom}}(\bk_c)+\bK_{\mathrm{hom}}(k_R\bI)\preceq\bK_{\mathrm{hom}}(\bk_c+k_R\bI)$ along $\be$ forces $\nabla w_c = \nabla w_R$ a.e.\ on $Y$. Applying the Wiener and Hashin--Shtrikman upper bounds~\cite{hashin1962,milton2002} to $\bA(\by)=\bk_c(\by)+k_R(\by)\bI$ yields~\eqref{eq:HS_upper}.
+
+\emph{Step 2 (2b).} Because $\overline{V_m}\subset\Omega$ are mutually disjoint, smooth cutoffs separating $\overline{V_m}$ from $\partial\Omega$ guarantee the admissible set in~\eqref{eq:void_ceil} is nonempty. In case (i), for any $\tilde\theta\in H^1_{\mathrm{bc}}(\Omega)$ with $\nabla\tilde\theta=\mathbf{0}$ a.e.\ on $\bigcup_m V_m$, setting $\tilde u_\nu^+ := \tilde\theta$ throughout $\Omega$, $\tilde v_\nu := \mathbf{0}$ on $\bigcup_m V_m$ (satisfying~\eqref{eq:primal_sqrt} since $\Om\cdot\nabla\tilde u_\nu^+ = 0 = \cC_{\nu,-}^{1/2}\mathbf{0}$), and $\tilde v_\nu := \cC_{\nu,-}^{-1/2}(\Om\cdot\nabla\tilde\theta)$ on $\Omega_{\mathrm{solid}}$ yields~\eqref{eq:void_ceil}. In case (ii), we establish the coupled opaque-cavity primal minimum principle directly: let $\cA_P^{\mathrm{cav}}$ consist of $\tilde\theta\in H^1_{\mathrm{bc}}(\Omega_{\mathrm{solid}})$ and Bochner-measurable $\tilde u_\nu^+\in\cW_+(V_m\times S^2)$ ($m=1,\dots,M$) obeying $\Om\cdot\nabla\tilde u_\nu^+=0$ a.e.\ in $V_m\times S^2$ and specular parity on $\partial V_{m,\mathrm{spec}}$, with finite functional value
+\begin{equation*}
+  \begin{aligned}
+  \cJ_P^{\mathrm{cav}}[\tilde\theta,\tilde u^+] &:= \int_{\Omega_{\mathrm{solid}}}\!\nabla\tilde\theta\cdot\bk_c\nabla\tilde\theta\dd\bx \\
+  &\quad + \sum_{m=1}^M \int_{\cF} w_\nu \int_{\partial V_{m,\mathrm{diff}}}\!\left[2\pi\frac{\varepsilon_{m,\nu}}{2-\varepsilon_{m,\nu}}\bigl(\overline{\tilde u_\nu^+}_{\partial V_m}-\tilde\theta\bigr)^2 + 2\!\int_{\Om\cdot\bn_m>0}\!(\Om\cdot\bn_m)(\delta\tilde u_\nu^+)^2\dd\Omega\right]\!\dd S\dd\nu.
+  \end{aligned}
+\end{equation*}
+On $\Omega_{\mathrm{solid}}$, the outward normal on $\partial V_m$ is $-\bn_m$, so weak flux continuity $-\bk_c\nabla\theta\cdot\bn_m = \bq_r\cdot\bn_m$ across $\partial V_m$ states $\int_{\Omega_{\mathrm{solid}}}\nabla\varphi\cdot\bk_c\nabla\theta\dd\bx - \sum_{m=1}^M\int_{\partial V_m}\varphi(\bq_r\cdot\bn_m)\dd S = 0$ for all $\varphi\in H^1_0(\Omega_{\mathrm{solid}};\Gamma_D)$, and testing against $\theta$ gives $G_{\mathrm{coupled}} = \int_{\Omega_{\mathrm{solid}}}\nabla\theta\cdot\bk_c\nabla\theta\dd\bx - \sum_{m=1}^M\int_{\partial V_m}\theta(\bq_r\cdot\bn_m)\dd S$. Inside each transparent cavity $V_m$, $\Om\cdot\nabla u_\nu^\pm = 0$, so Green's identity~\cite{cessenat1984} gives $\int_{\partial V_m}\int_{S^2}(\Om\cdot\bn_m)u_\nu^+ u_\nu^-\dd\Omega\dd S = 0$. Adding this zero integral to $-\int_{\partial V_m}\theta(\bq_r\cdot\bn_m)\dd S$ and applying Lemma~\ref{lem:master} Step~2 on $\partial V_{m,\mathrm{diff}}$ (where $\delta u_\nu^-=\delta u_\nu^+$ and $(2-\varepsilon_{m,\nu})\overline{u_\nu^-}_{\partial V_m} = \varepsilon_{m,\nu}(\overline{u_\nu^+}_{\partial V_m}-\theta)$) and specular cancellation on $\partial V_{m,\mathrm{spec}}$ yields $G_{\mathrm{coupled}} = \cJ_P^{\mathrm{cav}}[\theta,u^+]$. For any $(\tilde\theta,\tilde u^+)\in\cA_P^{\mathrm{cav}}$, setting $\eta:=\tilde\theta-\theta\in H^1_0(\Omega_{\mathrm{solid}};\Gamma_D)$ and $\xi_\nu^+:=\tilde u_\nu^+-u_\nu^+$ (with $\Om\cdot\nabla\xi_\nu^+=0$ in $V_m\times S^2$) gives $\cJ_P^{\mathrm{cav}}[\theta+\eta,u^++\xi^+] = \cJ_P^{\mathrm{cav}}[\theta,u^+] + \cQ_P^{\mathrm{cav}}[\eta,\xi^+] + 2\cL_P^{\mathrm{cav}}[\eta,\xi^+]$ with $\cQ_P^{\mathrm{cav}}\ge 0$, and substituting the Step~2 parity relations reduces the cross-term to
+\begin{equation*}
+  \cL_P^{\mathrm{cav}}[\eta,\xi^+] = \int_{\Omega_{\mathrm{solid}}}\nabla\eta\cdot\bk_c\nabla\theta\dd\bx + \sum_{m=1}^M\int_{\cF}w_\nu\int_{\partial V_m}\!\int_{S^2}(\Om\cdot\bn_m)(\xi_\nu^+ - \eta)u_\nu^-\dd\Omega\dd S\dd\nu = 0,
+\end{equation*}
+since $\int_{\partial V_m}\int_{S^2}(\Om\cdot\bn_m)\xi_\nu^+ u_\nu^-\dd\Omega\dd S = \int_{V_m}\int_{S^2}\bigl((\Om\cdot\nabla\xi_\nu^+)u_\nu^- + \xi_\nu^+(\Om\cdot\nabla u_\nu^-)\bigr)\dd\Omega\dd\bx = 0$ by~\cite{cessenat1984} while the $-\eta$ term cancels $\int_{\Omega_{\mathrm{solid}}}\nabla\eta\cdot\bk_c\nabla\theta\dd\bx$ identically by weak flux continuity. Thus $G_{\mathrm{coupled}} = \min_{\cA_P^{\mathrm{cav}}}\cJ_P^{\mathrm{cav}}$. Testing $\cJ_P^{\mathrm{cav}}$ with any $\tilde\theta\in H^1_{\mathrm{bc}}(\Omega)$ constant ($\equiv c_{m,k}$) on each connected component $V_{m,k}$ of $V_m$ (hence matching trace $\tilde\theta|_{\partial V_{m,k}}=c_{m,k}$) and $\tilde u_\nu^+ \equiv c_{m,k}$ in $V_{m,k}\times S^2$ annihilates the cavity-wall integral identically, proving~\eqref{eq:void_ceil} with $k_R^{\mathrm{solid}}=0$. For~\eqref{eq:security_sphere} on $\Omega=(0,L)\times\Sigma$ with $\Gamma_H=\{0\}\times\Sigma$, $\Gamma_C=\{L\}\times\Sigma$, define $\tilde\theta\in H^1_{\mathrm{bc}}(\Omega)$ by $\tilde\theta(\bx) = 1 - x_1/L$ outside $\bigcup_m B(\mathbf{c}_m,R_m)$, $\tilde\theta(\bx)=1-c_{m,1}/L$ on $B(\mathbf{c}_m,r_m)$, and the harmonic shell profile $\tilde\theta(\bx) = 1 - \frac{c_{m,1}}{L} - \frac{r - r_m^3 r^{-2}}{L(1-\rho_m)}\cos\vartheta$ on $r\in[r_m,R_m]$ ($\cos\vartheta=(x_1-c_{m,1})/r$). Direct spherical integration yields $\int_{r_m<r<R_m}|\nabla\tilde\theta|^2\dd\bx = L^{-2}|B(\mathbf{c}_m,R_m)|\frac{1+2\rho_m}{1-\rho_m} = L^{-2}(|B(\mathbf{c}_m,R_m)| + \frac{3|B(\mathbf{c}_m,r_m)|}{1-\rho_m})$. Summing over $m$ and multiplying by $k_s L^2/|\Omega|$ proves~\eqref{eq:security_sphere}. The same trial function $\tilde\theta$ and ceiling~\eqref{eq:security_sphere} extend identically to periodic transverse boundary conditions on $\Gamma_0=(0,L)\times\partial\Sigma$ whenever the security spheres $B(\mathbf{c}_m,R_m)$ remain mutually disjoint in the transversely periodic prism (including across periodic faces), since $\tilde\theta = 1 - x_1/L$ on $\partial\Sigma$ is transversely periodic and periodic lateral terms cancel in Green's identity.
+
+\emph{Step 3 (2c).} Testing~\eqref{eq:Ddual} on the prism with specular or periodic $\Gamma_0$ using the optimal pure-conduction flux $\bq_c = -c_0\,\bk_c(\bx)\nabla\theta_{\mathrm{cond}}^*(\bx)$ (carrying flux $c_0 G_{\mathrm{cond}}$ and dissipation $c_0^2 G_{\mathrm{cond}}$) together with frequency-resolved streaming-kernel trials $\tilde u_\nu^-(\bx,\Om)=j_\nu\,\mathrm{sgn}(\Omega_1)$ ($\tilde r_\nu\equiv 0$, zero lateral boundary dissipation) and optimizing $(c_0,\{2\pi w_\nu A j_\nu\})$ by Cauchy--Schwarz gives~\eqref{eq:window_shunt}. For~\eqref{eq:waterfill}, define $F(\lambda) := \int_{\cF} c_\nu\max(0, \lambda\sqrt{w_\nu/c_\nu}-\beta_{0,\nu})\dd\nu$. Because the integrand is dominated by $\lambda\sqrt{c_\nu w_\nu}\in L^1(\cF)$, $F$ is continuous on $[0,\infty)$ with $F(0)=0$, diverges as $\lambda\to\infty$ (since $\sqrt{c_\nu w_\nu}>0$ and $\beta_{0,\nu}<\infty$ a.e.), and is strictly increasing wherever $F(\lambda)>0$; hence a unique $\lambda>0$ solves $F(\lambda)=M_0$ for every $M_0>0$. Because $\Delta\beta_\nu \mapsto (\beta_{0,\nu}+\Delta\beta_\nu)^{-1}$ is strictly convex and decreasing on $[0,\infty)$, KKT stationarity with multiplier $\frac{4\pi}{3\lambda^2}>0$ uniquely yields~\eqref{eq:waterfill}, with finite optimal value $k_R[\Delta\beta^*] \le \frac{4\pi}{3\lambda}\int_{\cF}\sqrt{c_\nu w_\nu}\dd\nu < \infty$ and $\int_{\cF}w_\nu\Delta\beta_\nu^*\dd\nu \le \lambda\int_{\cF}w_\nu^{3/2}c_\nu^{-1/2}\dd\nu < \infty$.
+\end{proof}
+
+\section{Theorem 3: Albedo Monotonicity and Exact Nonlinear \texorpdfstring{$T^{3/2}$}{T\^{}(3/2)} Grading Floor}
+\label{sec:thm3}
+
+Below, $AC([0,L])$ is the space of absolutely continuous functions on $[0,L]$.
+
+\begin{theorem}[Albedo Monotonicity Under Legendre Sign Conditions and Nonlinear $T^{3/2}$ Graded-Extinction Floor]
+\label{thm:scattering}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Exact 3D albedo monotonicity and pure-scattering minimality (3a).} Assume \textup{(H0)} and the weak-solution hypothesis of Lemma~\ref{lem:master} with fixed domain $\Omega$, conductivity $\bk_c$, wall emissivity $\varepsilon_{w,\nu}$, total extinction $\beta_\nu(\bx)=\kappa_\nu(\bx)+\sigma_{s,\nu}(\bx)$, and scattering phase function $\Phi_\nu$, varying only the single-scattering albedo $\omega_{0,\nu}(\bx) := \sigma_{s,\nu}(\bx)/\beta_\nu(\bx) \in [0,1]$ on $\{\beta_\nu>0\}$. If the fixed scattering phase function satisfies the Legendre sign condition
+  \begin{equation}
+    g_{\ell,\nu}(\bx) \le 0 \quad \forall\,\text{odd }\ell \ge 1, \qquad g_{\ell,\nu}(\bx) \ge 0 \quad \forall\,\text{even }\ell \ge 2 \label{eq:legendre_sign}
+  \end{equation}
+  (satisfied by isotropic scattering $g_{\ell\ge 1}=0$, Rayleigh scattering $g_1=0, g_2=\frac{1}{10}, g_{\ell\ge 3}=0$, and every symmetric or backscattering kernel satisfying~\eqref{eq:legendre_sign}), then in every 3D domain $\Omega$, for every $\bk_c(\bx)$ and $\varepsilon_{w,\nu}\in[0,1]$, $G_{\mathrm{coupled}}[\omega_0]$ is monotonically non-increasing in $\omega_{0,\nu}(\bx)$: if $\omega_{0,\nu}^{(1)}\le \omega_{0,\nu}^{(2)}$ a.e., then
+  \begin{equation}
+    G_{\mathrm{coupled}}[\omega_0=1] = G_{\mathrm{cond}} + G_{\mathrm{rad,scat}} \;\le\; G_{\mathrm{coupled}}[\omega_0^{(2)}] \;\le\; G_{\mathrm{coupled}}[\omega_0^{(1)}] \;\le\; G_{\mathrm{coupled}}[\omega_0=0], \label{eq:omega_mono}
+  \end{equation}
+  where $G_{\mathrm{rad,scat}}$ is the pure-scattering radiative conductance infimum ($\kappa_\nu \equiv 0$, decoupled from $\theta$), with strict inequality $G_{\mathrm{coupled}}[\omega_0=1] < G_{\mathrm{coupled}}[\omega_0]$ whenever for every attaining pure-scattering minimizer $u_{\nu,\mathrm{scat}}^+$ (modulo the pure-scattering zero-dissipation nullspace $\mathcal{N}_0^{\mathrm{scat}}$), $\langle u_{\nu,\mathrm{scat}}^+\rangle_\Omega$ differs from $\theta_{\mathrm{cond}}^*$ on a positive-measure subset of $\{(\bx,\nu)\in\Omega\times\cF : \kappa_\nu(\bx)>0\}$ (in particular, vacuously if no attaining pure-scattering minimizer exists, with $G_{\mathrm{coupled}}[\omega_0=1]$ understood as the primal infimum $G_{\mathrm{cond}}+G_{\mathrm{rad,scat}}$). By Theorem~\ref{thm:nonlinear}a, for full-spectrum gray temperature-independent optics, \eqref{eq:omega_mono} holds identically in the full nonlinear $T^4$ system when $\bk_c(\bx,T) \propto T^3$ ($\alpha=3$). Moreover, holding $(\Omega,\bk_c,\varepsilon_{w,\nu},\Phi_\nu)$ and transport extinction $\beta_{\mathrm{tr},\nu}$ fixed ($g_{1,\nu}<1$), pure scattering minimizes conductance ($G_{\mathrm{coupled}}[\omega_0=1] \le G_{\mathrm{coupled}}[\omega_0]$) whenever $g_{\ell,\nu}\le g_{1,\nu}$ (odd $\ell\ge 3$) and $g_{\ell,\nu}\ge g_{1,\nu}$ (even $\ell\ge 2$) (noting that for $\Phi_\nu\in L^1([-1,1])$, $\lim_{\ell\to\infty} g_{\ell,\nu}=0$ by the Riemann--Lebesgue lemma, so these simultaneous inequalities require $g_{1,\nu}=0$---reducing to~\eqref{eq:legendre_sign} with $g_{1,\nu}=0$---unless distributional singular components at $\mu=\pm 1$, such as forward or backward $\delta$-peaks, are permitted).
+
+  \item \textbf{Exact nonlinear $T^{3/2}$ graded-extinction floor (3b).} In a 1D gray optically thick Rosseland--Fourier slab $x\in[0,L]$ with constant $k_c>0$, $n>0$, $T(0)=T_H > T_C=T(L)\ge 0$, and arbitrary measurable $\beta_{\mathrm{tr}}(x) > 0$ obeying the fixed optical-depth budget $\int_0^L \beta_{\mathrm{tr}}(x)\dd x = \tau_0 \in (0,\infty)$, for any nonnegative absolutely continuous steady temperature solution $T\in AC([0,L])$ ($T(x)\ge 0$) satisfying $q = -(k_c + \frac{16 n^2\sigma T^3}{3\beta_{\mathrm{tr}}(x)})T'(x) > 0$ a.e.,
+  \begin{equation}
+    \left(q\tau_0 - \frac{4 n^2\sigma}{3}(T_H^4 - T_C^4)\right)\!\bigl(q L - k_c(T_H - T_C)\bigr) \;\ge\; \frac{64 n^2\sigma k_c}{75}\bigl(T_H^{5/2} - T_C^{5/2}\bigr)^2. \label{eq:grading_ineq}
+  \end{equation}
+  Consequently $q \ge q_{\min}$, where
+  \begin{equation}
+    \begin{aligned}
+    q_{\min} = \frac{1}{2}\!\Biggl[&\frac{k_c(T_H-T_C)}{L} + \frac{4n^2\sigma(T_H^4-T_C^4)}{3\tau_0}\\
+    &+ \sqrt{\!\left(\frac{k_c(T_H-T_C)}{L} - \frac{4n^2\sigma(T_H^4-T_C^4)}{3\tau_0}\right)^2 + \frac{256 n^2\sigma k_c}{75 L\tau_0}\bigl(T_H^{5/2}-T_C^{5/2}\bigr)^2}\Biggr],
+    \end{aligned} \label{eq:qmin}
+  \end{equation}
+  with equality \emph{if and only if} $\beta_{\mathrm{tr}}^{\mathrm{opt}}(x) = c_* T(x)^{3/2}$ a.e., where $c_* = \frac{5(q_{\min}\tau_0 - \frac{4n^2\sigma}{3}(T_H^4-T_C^4))}{2 k_c(T_H^{5/2}-T_C^{5/2})} > 0$. This strictly beats uniform extinction $q_{\mathrm{unif}} = \frac{k_c(T_H-T_C)}{L} + \frac{4n^2\sigma(T_H^4-T_C^4)}{3\tau_0}$ for every $k_c > 0$ and $T_H > T_C \ge 0$, achieving up to an exact $10\%$ total-flux reduction ($q_{\min}/q_{\mathrm{unif}} = 9/10$) at $T_C=0$ when $k_c T_H/L = 4n^2\sigma T_H^4/(3\tau_0)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (3a).} By Funk--Hecke~\cite{muller1966}, $\cC_{\nu,\pm}(\omega_0)$ has spherical-harmonic eigenvalues $\lambda_{0,\nu} = \beta_\nu(1-\omega_{0,\nu})$ and $\lambda_{\ell,\nu} = \beta_\nu(1-\omega_{0,\nu}g_{\ell,\nu})$ ($\ell\ge 1$). Denoting by $\Pi_\ell$ the orthogonal projector onto degree-$\ell$ spherical harmonics in $L^2(S^2)$, for any fixed $(\tilde\theta,\tilde u_\nu^+,\tilde v_\nu)\in\cA_P(\omega_0)$ the bulk radiative-plus-coupling integrand in~\eqref{eq:JP} on $\{\beta_\nu > 0\}$ (vanishing on vacuum voids) expands orthogonally as
+\begin{equation}
+  \sum_{\ell\ge 1\text{ odd}} \frac{\|\Pi_\ell(\Om\cdot\nabla\tilde u_\nu^+)\|_{S^2}^2}{\beta_\nu(1-\omega_{0,\nu}g_{\ell,\nu})}
+  + \sum_{\ell\ge 2\text{ even}} \beta_\nu(1-\omega_{0,\nu}g_{\ell,\nu})\|\Pi_\ell\tilde u_\nu^+\|_{S^2}^2
+  + 4\pi\beta_\nu(1-\omega_{0,\nu})\bigl(\langle\tilde u_\nu^+\rangle_\Omega - \tilde\theta\bigr)^2.
+\end{equation}
+Let $0 \le \omega_{0,\nu}^{(1)} \le \omega_{0,\nu}^{(2)} \le 1$ a.e.\ at fixed $(\Omega,\bk_c,\beta_\nu,\Phi_\nu,\varepsilon_{w,\nu})$. Under~\eqref{eq:legendre_sign}, $1 \le 1-\omega_{0,\nu}^{(1)}g_{\ell,\nu} \le 1-\omega_{0,\nu}^{(2)}g_{\ell,\nu} \le 2$ for every odd $\ell\ge 1$, so $\cC_{\nu,-}(\omega_0^{(1)}) \preceq \cC_{\nu,-}(\omega_0^{(2)}) \preceq 2\cC_{\nu,-}(\omega_0^{(1)})$ on $\{\beta_\nu>0\}$. Hence the self-adjoint contraction $S_\nu := \cC_{\nu,-}(\omega_0^{(2)})^{-1/2}\cC_{\nu,-}(\omega_0^{(1)})^{1/2}$ ($\|S_\nu\|\le 1$, zero on $\{\beta_\nu=0\}$) maps every $(\tilde\theta,\tilde u^+,\tilde v^{(1)})\in\cA_P(\omega_0^{(1)})$ via $\tilde v_\nu^{(2)} := S_\nu\tilde v_\nu^{(1)}$ to an admissible triple $(\tilde\theta,\tilde u^+,\tilde v^{(2)})\in\cA_P(\omega_0^{(2)})$ satisfying $\cC_{\nu,-}(\omega_0^{(2)})^{1/2}\tilde v_\nu^{(2)} = \Om\cdot\nabla\tilde u_\nu^+$ and $\cJ_P^{\omega_0^{(2)}}[\tilde\theta,\tilde u^+,\tilde v^{(2)}] \le \cJ_P^{\omega_0^{(1)}}[\tilde\theta,\tilde u^+,\tilde v^{(1)}] < \infty$ (since odd eigenvalues increase, even $\ell\ge 2$ eigenvalues decrease, and $\kappa_\nu^{(2)}\le\kappa_\nu^{(1)}$ keeps the absorption integral finite and non-increasing). Taking infima proves $G_{\mathrm{coupled}}[\omega_0^{(2)}] \le G_{\mathrm{coupled}}[\omega_0^{(1)}]$ and~\eqref{eq:omega_mono}. Equality $G_{\mathrm{coupled}}[\omega_0]=G_{\mathrm{cond}}+G_{\mathrm{rad,scat}}$ at the minimizer $(\theta,u^+,v)$ of $\cJ_P^{\omega_0}$ forces $\cE_{\mathrm{cond}}[\theta]=G_{\mathrm{cond}}$ (so $\theta=\theta_{\mathrm{cond}}^*$ a.e.), $u^+$ to attain $G_{\mathrm{rad,scat}}$, and $\kappa_\nu(\langle u_\nu^+\rangle_\Omega-\theta)^2=0$ a.e.\ on $\Omega\times\cF$, establishing the strict-inequality criterion. At fixed $\beta_{\mathrm{tr},\nu}$, substituting $\sigma_{s,\nu}=(\beta_{\mathrm{tr},\nu}-\kappa_\nu)/(1-g_{1,\nu})$ yields $\lambda_{\ell,\nu}(\kappa_\nu)=\beta_{\mathrm{tr},\nu}\frac{1-g_{\ell,\nu}}{1-g_{1,\nu}} + \kappa_\nu\frac{g_{\ell,\nu}-g_{1,\nu}}{1-g_{1,\nu}}$, so the same contraction $S_\nu = \cC_{\nu,-}(0)^{-1/2}\cC_{\nu,-}(\kappa_\nu)^{1/2}$ embeds $\cA_P(\kappa_\nu)$ into $\cA_P(0)$ with non-increasing $\cJ_P$, yielding $G_{\mathrm{coupled}}[\omega_0=1] \le G_{\mathrm{coupled}}[\omega_0]$.
+
+\emph{Step 2 (3b).} Because $k_c > 0$, $q > 0$, and $T(x)\ge 0$, $T(x)$ is Lipschitz and strictly decreasing with $T'(x) < 0$ a.e., so $x = T^{-1}$ is absolutely continuous on $[T_C,T_H]$ with $\dd x = \frac{1}{q}(k_c + \frac{16 n^2\sigma T^3}{3\beta(T)})(-\dd T)$, where $\beta(T) := \beta_{\mathrm{tr}}(x(T)) > 0$. Integrating $\dd x$ and $\beta_{\mathrm{tr}}(x)\dd x$ over $T\in[T_C,T_H]$ yields two strictly positive integrals:
+\begin{equation}
+  \int_{T_C}^{T_H}\frac{T^3}{\beta(T)}\dd T = \frac{3}{16 n^2\sigma}\bigl(q L - k_c(T_H-T_C)\bigr), \qquad
+  \int_{T_C}^{T_H}\beta(T)\dd T = \frac{1}{k_c}\!\left(q\tau_0 - \frac{4n^2\sigma}{3}(T_H^4-T_C^4)\right).
+\end{equation}
+Multiplying them and applying Cauchy--Schwarz gives $(\int_{T_C}^{T_H}\beta\dd T)(\int_{T_C}^{T_H}\frac{T^3}{\beta}\dd T) \ge (\int_{T_C}^{T_H}T^{3/2}\dd T)^2 = \frac{4}{25}(T_H^{5/2}-T_C^{5/2})^2$. Multiplying by $\frac{16 n^2\sigma k_c}{3}$ produces~\eqref{eq:grading_ineq} with constant $\frac{16}{3}\cdot\frac{4}{25} = \frac{64}{75}$, with equality iff $\beta(T) = c_* T^{3/2}$ a.e. Conversely, equality is explicitly realized by defining the strictly decreasing $C^1$ inverse profile $x(T) := \frac{1}{q_{\min}}\bigl[k_c(T_H - T) + \frac{32 n^2\sigma}{15 c_*}(T_H^{5/2} - T^{5/2})\bigr]$ on $[T_C,T_H]$ (which satisfies $x(T_H)=0$, $x(T_C)=L$ by~\eqref{eq:qmin} and the definition of $c_*$, and yields $\beta_{\mathrm{tr}}^{\mathrm{opt}}(x) := c_* T(x)^{3/2} > 0$ a.e.\ with $\int_0^L \beta_{\mathrm{tr}}^{\mathrm{opt}}(x)\dd x = \tau_0$ and steady flux $q_{\min}$). Strict improvement over $q_{\mathrm{unif}}$ follows from strict Cauchy--Schwarz on $1$ and $T^{3/2}$ whenever $T_H > T_C \ge 0$, while pure radiation ($k_c=0$) is grading-invariant and the linearized limit ($T_H\to T_C$) restores uniform optimality ($\frac{64(T_H^{5/2}-T_C^{5/2})^2}{75} / [\frac{4}{3}(T_H^4-T_C^4)(T_H-T_C)] \to 1$). Writing $A:=k_c(T_H-T_C)/L$, $B:=\frac{4n^2\sigma(T_H^4-T_C^4)}{3\tau_0}$, $s:=A/(A+B)\in(0,1)$, and $x:=\sqrt{T_C/T_H}\in[0,1)$, the identity $(1-x^5)^2 - (1-x^2)(1-x^8) = x^2(1-x^3)^2 \ge 0$ implies $R(x):=\frac{16}{25}\frac{(1-x^5)^2}{(1-x^2)(1-x^8)} \ge \frac{16}{25}$, whence $q_{\min}/q_{\mathrm{unif}} = \frac{1}{2}\bigl(1+\sqrt{1-4s(1-s)(1-R(x))}\bigr) \ge \frac{1}{2}(1+\sqrt{1-\frac{9}{25}}) = \frac{9}{10}$ globally, with equality iff $x=0$ ($T_C=0$) and $s=\frac{1}{2}$ ($A=B$).
+\end{proof}
+
+\begin{remark}[Scope of Theorem~\ref{thm:scattering}a in nonlinear and forward-scattering regimes]
+In strongly nonlinear constant-conductivity ($\alpha=0$) slabs at $T_H \gg T_C$, Section~\ref{sec:validation} reports converged numerical evidence of a $0.065\%$ sub-additive dip ($Q_{\mathrm{NL}} < Q_{\mathrm{pure\_scat}}$ near $\omega_0=0.98$) driven by the interior temperature-profile mismatch between conductive $T_{\mathrm{cond}}(x)^4$ and pure-radiation $T_{\mathrm{rad,eq}}(x)^4$, indicating that~\eqref{eq:omega_mono} does not extend unconditionally beyond linearized and full-spectrum gray $\alpha=3$ nonlinear media (heuristically, in non-gray $\alpha=3$ media, spectral Planck shifts across bands can likewise break the gray $\Psi$-linearization). Likewise, at fixed total $\beta_\nu$ with strong forward scattering ($g_{1,\nu}>0$), increasing $\omega_0$ lowers $\beta_{\mathrm{tr},\nu}=\beta_\nu(1-\omega_0 g_1)$, which can produce a crossover between bypass-dominated small-$\varepsilon_w$ regimes (where scattering is favored) and optically thick high-$\varepsilon_w$ regimes (where higher $\beta_{\mathrm{tr},\nu}$ favors absorption).
+\end{remark}
+
+\section{Theorem 4: 3D Multi-Shield MLI Network Laws and Spacer Short-Circuiting}
+\label{sec:thm4}
+
+Consider $N \ge 1$ isothermal reflective shields ($j=1,\dots,N$) between hot terminal $j=0$ ($\theta_0=1$, temperature $T_H$) and cold terminal $j=N+1$ ($\theta_{N+1}=0$, temperature $T_C$), coupled by symmetric nonnegative conductive spacer/penetration conductances $g_{c,ij}\ge 0$ and radiative conductances $g_{r,ij}\ge 0$ ($0\le i < j\le N+1$). Define the Dirichlet network energies
+\begin{equation*}
+  \cE_c(\boldsymbol{\theta}):=\sum_{0\le i<j\le N+1} g_{c,ij}(\theta_i-\theta_j)^2, \qquad
+  \cE_r(\boldsymbol{\theta}):=\sum_{0\le i<j\le N+1} g_{r,ij}(\theta_i-\theta_j)^2,
+\end{equation*}
+and interior grounded Laplacian blocks $(\bL_\alpha)_{jj}=\sum_{i\neq j}g_{\alpha,ij}$, $(\bL_\alpha)_{ij}=-g_{\alpha,ij}$ ($\alpha\in\{c,r\}$, $1\le i,j\le N$, $\bL_c+\bL_r\succ 0$). In this section the index $\alpha\in\{c,r\}$ marks the channel and is not the exponent of the conductivity. The coupled conductance of the network is $G_{\mathrm{MLI,coupled}}:=\min_{\boldsymbol{\theta}}\bigl(\cE_c(\boldsymbol{\theta})+\cE_r(\boldsymbol{\theta})\bigr)$, and $Q_{\mathrm{MLI,NL}}$ is the steady heat flow from the hot to the cold terminal under the full $T^4$ law. In part 4c, $A$ is the area of the shields, and $\varepsilon_{j,\nu}^+$ and $\varepsilon_{j,\nu}^-$ are the emissivities of surface $j$ on its cold and on its hot side.
+
+\begin{theorem}[3D MLI Spacer--Radiation Excess, Nonlinear Telescoping Dichotomy, and Crossover]
+\label{thm:mli}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Linearized Anderson--Duffin identity (4a).} Let $G_{\mathrm{spacer}} := \min_{\boldsymbol{\theta}}\cE_c(\boldsymbol{\theta})$ (attained at $\boldsymbol{\theta}_c^*$) and $G_{\mathrm{MLI,vac}} := \min_{\boldsymbol{\theta}}\cE_r(\boldsymbol{\theta})$ (attained at $\boldsymbol{\theta}_r^*$) denote the decoupled conductances. When spacers contact the shields ($\bL_c,\bL_r\succ 0$),
+  \begin{equation}
+    \begin{aligned}
+    G_{\mathrm{MLI,coupled}} &= G_{\mathrm{spacer}} + G_{\mathrm{MLI,vac}} + (\boldsymbol{\theta}_c^* - \boldsymbol{\theta}_r^*)^\top (\bL_c : \bL_r)(\boldsymbol{\theta}_c^* - \boldsymbol{\theta}_r^*)\\
+    &\ge\; G_{\mathrm{spacer}} + G_{\mathrm{MLI,vac}},
+    \end{aligned} \label{eq:mli_schur}
+  \end{equation}
+  where $\bL_c : \bL_r := (\bL_c^{-1}+\bL_r^{-1})^{-1} = \bL_c(\bL_c+\bL_r)^{-1}\bL_r \succ 0$ is the Anderson--Duffin parallel sum~\cite{anderson1969}, with equality iff $\boldsymbol{\theta}_c^* = \boldsymbol{\theta}_r^*$.
+
+  \item \textbf{Nonlinear $T^4$ discrete MLI bound and telescoping dichotomy (4b).} For constant $g_{c,ij}\ge 0$ and gray exchange $q_{r,ij}=\tilde g_{r,ij}(T_i^4-T_j^4)$ ($\tilde g_{r,ij}\ge 0$, with interior grounded Laplacian block sum $\bL_c + \tilde\bL_r \succ 0$) for physical nonnegative node temperatures $T_j \ge 0$ at arbitrary $T_H > T_C \ge 0$, let $Q_{\mathrm{spacer}} := G_{\mathrm{spacer}}(T_H-T_C)$ and $Q_{\mathrm{MLI,vac}}^{\mathrm{NL}}(T_H,T_C) := (T_H^4-T_C^4)^{-1}\min_{w_0=T_H^4,\,w_{N+1}=T_C^4}\sum_{0\le i<j\le N+1}\tilde g_{r,ij}(w_i-w_j)^2$ denote the decoupled conductive and pure-radiation network heat flows. Then
+  \begin{equation}
+    Q_{\mathrm{MLI,NL}}(T_H,T_C) \;\ge\; \frac{16}{25}\frac{(T_H^{5/2}-T_C^{5/2})^2}{T_H^4-T_C^4}\,G_{\mathrm{spacer}} + Q_{\mathrm{MLI,vac}}^{\mathrm{NL}}(T_H,T_C). \label{eq:mli_nl}
+  \end{equation}
+  For any nearest-neighbor chain with strictly positive radiative conductances $\tilde g_{r,j,j+1} > 0$ and proportional conductive edges ($g_{c,j,j+1} = c\,\tilde g_{r,j,j+1}$ for a constant $c \ge 0$, including homogeneous equal-gap chains), dividing the constant-flux balance $Q = g_{c,j,j+1}(T_j-T_{j+1})+\tilde g_{r,j,j+1}(T_j^4-T_{j+1}^4)$ by $\tilde g_{r,j,j+1}$ and summing telescopes identically to $Q_{\mathrm{MLI,NL}} = Q_{\mathrm{spacer}} + Q_{\mathrm{MLI,vac}}^{\mathrm{NL}}$ (zero excess). Consequently, when $\tilde g_{r,j,j+1} > 0$, nonlinear super-additive excess above $Q_{\mathrm{spacer}} + Q_{\mathrm{MLI,vac}}^{\mathrm{NL}}$ requires non-proportionally graded layers ($g_{c,j,j+1}/\tilde g_{r,j,j+1}$ varying across gaps) or non-local conductive or radiative bridges ($g_{c,ij}>0$ or $\tilde g_{r,ij}>0$ for $|i-j|>1$).
+
+  \item \textbf{Spectral-selectivity Jensen bound and discrete-vs-continuous crossover (4c).} For $N$ ideal parallel (unit-view-factor) isothermal non-gray vacuum shields balancing frequency-integrated energy across gaps $j=0,\dots,N$ with positive spectral surface emissivities $\varepsilon_{j,\nu}^+, \varepsilon_{j+1,\nu}^- \in (0,1]$ and spectral gap resistances $r_{j,\nu} = \frac{1}{\varepsilon_{j,\nu}^+}+\frac{1}{\varepsilon_{j+1,\nu}^-}-1 \in [1,\infty)$ and Planck-weighted averages $\bar r_j := (4n_{\mathrm{eff}}^2\sigma T_0^3)^{-1}\int_{\cF}\pi w_\nu r_{j,\nu}\dd\nu$, each gap has conductance $G_{r,j} = A\int_{\cF}\frac{\pi w_\nu}{r_{j,\nu}}\dd\nu$, so the exact series conductance satisfies
+  \begin{equation}
+    G_{\mathrm{MLI,vac}} = A\!\left[\sum_{j=0}^N \left(\int_{\cF}\frac{\pi w_\nu}{r_{j,\nu}}\dd\nu\right)^{-1}\right]^{-1} \;\ge\; \frac{4 n_{\mathrm{eff}}^2\sigma T_0^3 A}{\sum_{j=0}^N \bar r_j}. \label{eq:mli_jensen}
+  \end{equation}
+  Comparing $N$ equal gray diffuse vacuum shields ($n=1$) of emissivity $\varepsilon_s\in(0,1]$ between walls of emissivity $\varepsilon_w\in(0,1]$ against a homogeneous (or $x_1$-stratified) continuous gray medium ($n=1$) in a 1D slab or specular/periodic-lateral-wall 3D prism of optical depths $\tau_{\mathrm{tr}} = \int_0^L\beta_{\mathrm{tr}}(x_1)\dd x_1$ and $\tau_S = \int_0^L\beta_S(x_1)\dd x_1$: (i) $N$ vacuum shields strictly beat any continuous medium ($G_{\mathrm{MLI,vac}} < G_{\mathrm{coupled}}$) whenever $N(\frac{2}{\varepsilon_s}-1) > \tau_S$; (ii) conversely, a pure-scattering ($\kappa=0$) homogeneous or $x_1$-stratified continuous medium has strictly lower radiative conductance ($G_{\mathrm{rad,scat}} < G_{\mathrm{MLI,vac}}$, and lower total conductance at matched conductive backbone $G_{\mathrm{cond}}=G_{\mathrm{spacer}}$) whenever $\frac{3}{4}\tau_{\mathrm{tr}} > N(\frac{2}{\varepsilon_s}-1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (4a).} Writing $\cE_c(\boldsymbol{\theta}) = G_{\mathrm{spacer}} + (\boldsymbol{\theta}-\boldsymbol{\theta}_c^*)^\top\bL_c(\boldsymbol{\theta}-\boldsymbol{\theta}_c^*)$ and $\cE_r(\boldsymbol{\theta}) = G_{\mathrm{MLI,vac}} + (\boldsymbol{\theta}-\boldsymbol{\theta}_r^*)^\top\bL_r(\boldsymbol{\theta}-\boldsymbol{\theta}_r^*)$, stationarity yields $\boldsymbol{\theta}^*-\boldsymbol{\theta}_c^* = (\bL_c+\bL_r)^{-1}\bL_r(\boldsymbol{\theta}_r^*-\boldsymbol{\theta}_c^*)$ and $\boldsymbol{\theta}^*-\boldsymbol{\theta}_r^* = (\bL_c+\bL_r)^{-1}\bL_c(\boldsymbol{\theta}_c^*-\boldsymbol{\theta}_r^*)$; direct substitution gives~\eqref{eq:mli_schur}.
+
+\emph{Step 2 (4b).} Because $T_j \ge 0$ and $s\mapsto s^4$ is strictly increasing on $[0,\infty)$, the discrete maximum principle (under $\bL_c+\tilde\bL_r\succ 0$) gives $T_C \le T_j \le T_H$ for all $j$. Node flux balance $\sum_{i=0}^{N+1}[g_{c,ij}(T_j-T_i)+\tilde g_{r,ij}(T_j^4-T_i^4)]$ equals $0$ at interior shields $j=1,\dots,N$, $+Q_{\mathrm{MLI,NL}}$ at $j=0$, and $-Q_{\mathrm{MLI,NL}}$ at $j=N+1$; multiplying by $T_j^4$ and summing over $j=0,\dots,N+1$ yields $Q_{\mathrm{MLI,NL}}(T_H^4-T_C^4) = \sum_{i<j} g_{c,ij}(T_i-T_j)(T_i^4-T_j^4) + \sum_{i<j}\tilde g_{r,ij}(T_i^4-T_j^4)^2$. For all $a,b\ge 0$ (trivially if $a=b=0$; otherwise setting $x=\sqrt{\min(a,b)/\max(a,b)}\in[0,1]$), the exact fourth-order factorization
+\begin{equation}
+  25(1-x^2)(1-x^8) - 16(1-x^5)^2 = (x-1)^4(3x^2+4x+3)(3x^4+8x^3+8x^2+8x+3) \ge 0 \label{eq:poly_fact}
+\end{equation}
+gives $(T_i-T_j)(T_i^4-T_j^4) \ge \frac{16}{25}(T_i^{5/2}-T_j^{5/2})^2$ (the $p=1, q=4$ case of the elementary power inequality $(a^p-b^p)(a^q-b^q) \ge \frac{4pq}{(p+q)^2}(a^{(p+q)/2}-b^{(p+q)/2})^2$, the discrete analogue of the Stroock--Varopoulos inequality). Minimizing the conductive quadratic over $v_j=T_j^{5/2}$ and radiative quadratic over $w_j=T_j^4$ and dividing by $T_H^4-T_C^4>0$ gives~\eqref{eq:mli_nl}. Since $(T_H^{5/2}-T_C^{5/2})^2\ge(T_H-T_C)(T_H^4-T_C^4)$ by the identity at the end of the proof of Theorem~\ref{thm:scattering}, the first term on the right side of~\eqref{eq:mli_nl} is at least $\frac{16}{25}Q_{\mathrm{spacer}}$.
+
+\emph{Step 3 (4c).} Because isothermal shields balance frequency-integrated heat flow across adjacent gaps, series addition gives $G_{\mathrm{MLI,vac}} = (\sum_{j=0}^N G_{r,j}^{-1})^{-1}$; applying Jensen's inequality for $r\mapsto 1/r$ on $(0,\infty)$ separately to each gap gives $G_{r,j} \ge 4 n_{\mathrm{eff}}^2\sigma T_0^3 A/\bar r_j$, yielding~\eqref{eq:mli_jensen}. The crossover criteria follow immediately from Theorem~\ref{thm:composite}c's streaming-kernel lower bound and the $\kappa=0$ primal upper bound $G_{\mathrm{rad,scat}} \le \frac{4n^2\sigma T_0^3 A}{2/\varepsilon_w-1+\frac{3}{4}\tau_{\mathrm{tr}}}$ (obtained in homogeneous or $x_1$-stratified media as the minimum of $\cJ_P$ within the restricted isotropic trial class $\tilde u^+(x_1,\Om)=\phi(x_1)$, attained in that class by $\phi'(x_1)\propto\beta_{\mathrm{tr}}(x_1)$, without requiring physical attainment by the full transport solution).
+\end{proof}
+
+\section{Theorem 5: Exact Finite-\texorpdfstring{$\Delta T$}{Delta T} Nonlinear \texorpdfstring{$T^4$}{T\^{}4} 3D Laws and Photon Entropy Floors}
+\label{sec:thm5}
+
+Consider the full nonlinear steady 3D coupled Fourier--RTE system at arbitrary finite temperatures $T_H > T_C > 0$,
+\begin{align*}
+  -\nabla\cdot\bigl(\bk_c(\bx,T)\nabla T\bigr) + \int_{\cF}\kappa_\nu\!\left(4\pi n_\nu^2 B_\nu(T) - \int_{S^2}I_\nu\dd\Omega\right)\dd\nu &= 0 \qquad \text{in }\Omega,\\
+  \Om\cdot\nabla I_\nu + \beta_\nu I_\nu - \frac{\sigma_{s,\nu}}{4\pi}\int_{S^2}\Phi_\nu(\Om\cdot\Om')I_\nu(\bx,\Om')\dd\Omega' &= \kappa_\nu n_\nu^2 B_\nu(T) \qquad \text{in }\Omega\times S^2,
+\end{align*}
+with isothermal diffuse terminals $T=T_w$ and $I_\nu(\bx,\Om)=\varepsilon_{w,\nu}n_\nu^2 B_\nu(T_w)+(1-\varepsilon_{w,\nu})\overline{I_{\nu,\mathrm{out}}}_\Gamma(\bx)$ ($\Om\cdot\bn<0$) on $\Gamma_D$ ($T_w=T_H$ on $\Gamma_H$, $T_C$ on $\Gamma_C$), adiabatic/specular/diffuse/periodic conditions on $\Gamma_0$ as in \textup{(H0)(4)}, measurable symmetric $\bk_c(\bx,T)$ obeying the theorem-specific ellipticity or integrability hypotheses below, and total terminal heat flow $Q_{\mathrm{NL}}(T_H,T_C) := \int_\Omega (-\nabla\theta_{\mathrm{bc}})\cdot\bq_{\mathrm{tot}}\dd\bx$ where $\bq_{\mathrm{tot}} = -\bk_c(\bx,T)\nabla T + \int_{\cF}\int_{S^2}\Om I_\nu\dd\Omega\dd\nu$. We assume a bounded measurable weak solution $(T,I_\nu)\in H^1(\Omega)\times\cW(\Omega\times S^2)$ (in the periodic subspaces whenever $\Gamma_{0,\mathrm{per}}\neq\emptyset$) with $\bq_c := -\bk_c(\bx,T)\nabla T \in L^2(\Omega;\mathbb{R}^3)$ (ensuring $\bq_c,\bq_{\mathrm{tot}}\in H(\mathrm{div};\Omega)$) satisfying the pointwise comparison bounds $T_C \le T(\bx) \le T_H$ and $n_\nu^2 B_\nu(T_C) \le I_\nu(\bx,\Om) \le n_\nu^2 B_\nu(T_H)$ a.e.\ (established under non-trapping structural conditions in~\cite{amosov2017}; see also~\cite{amosov2021} for a time-dependent problem and~\cite{jang2024} for pure radiation). In the theorem, $T_{\mathrm{ref}}>0$ is a fixed temperature at which $\bk_c=\bk_0$, $\bx_\perp\in\Sigma$ are the coordinates across a prism, $\Psi_H:=\frac{n^2\sigma}{\pi}T_H^4$, and the name Eddington refers to the radiation pressure, the second moment of $I_\nu$ over the directions.
+
+\begin{theorem}[Finite-$\Delta T$ Weighted Nonlinear 3D Super-Additivity, Eddington Ceiling, and Entropy Floors]
+\label{thm:nonlinear}
+Assume \textup{(H0)} for the nonlinear coupled system at $T_H > T_C > 0$.
+\begin{enumerate}
+  \item \textbf{Zero-$T_C$-blowup weighted nonlinear 3D super-additivity and $\alpha=3$ duality (5a).} For a full-spectrum ($\cF=(0,\infty)$, so $\int_{\cF}n^2 B_\nu(T)\dd\nu = \frac{n^2\sigma}{\pi}T^4$) gray medium with uniform $n$, temperature-independent $(\kappa,\sigma_s,\Phi,\varepsilon_w)$, $T_H > T_C > 0$, and $\bk_c(\bx,T)=(T/T_{\mathrm{ref}})^\alpha\bk_0(\bx)$ with $\alpha > -5$, let $G_{\mathrm{cond},0}$ be the pure-conduction conductance for $\bk_0(\bx)$ and define the gray pure-radiation equilibrium heat flow as the unit-weight variational infimum $Q_{\mathrm{rad,eq}}^{\mathrm{NL}}(T_H,T_C) := \Delta\Psi \inf_{(\tilde u^+,\tilde v)}\inf_{\tilde\theta\text{ meas.}}\cE_{\mathrm{rad+coup}}^{\mathrm{unit}}[\tilde\theta,\tilde u^+,\tilde v]$ (with $\Delta\Psi := \frac{n^2\sigma}{\pi}(T_H^4-T_C^4)$). Then in every bounded Lipschitz 3D domain $\Omega$,
+  \begin{equation}
+    Q_{\mathrm{NL}}(T_H,T_C) \;\ge\; \frac{16}{(5+\alpha)^2}\frac{\bigl(T_H^{(5+\alpha)/2}-T_C^{(5+\alpha)/2}\bigr)^2}{T_{\mathrm{ref}}^\alpha(T_H^4-T_C^4)}\,G_{\mathrm{cond},0} + Q_{\mathrm{rad,eq}}^{\mathrm{NL}}(T_H,T_C). \label{eq:thm5a}
+  \end{equation}
+  For $\alpha > -1$ (so conductive flux $\int_0^{T_H}T^\alpha\dd T < \infty$), passing to the lower limit along positive-$T_C$ solutions yields the strictly positive cryogenic floor
+  \begin{equation}
+    \liminf_{T_C\downarrow 0} Q_{\mathrm{NL}}(T_H,T_C) \;\ge\; \frac{16\,T_H^{1+\alpha}}{(5+\alpha)^2 T_{\mathrm{ref}}^\alpha}\,G_{\mathrm{cond},0} + Q_{\mathrm{rad,eq}}^{\mathrm{NL}}(T_H,0), \label{eq:thm5a_liminf}
+  \end{equation}
+  where $Q_{\mathrm{rad,eq}}^{\mathrm{NL}}(T_H,0) := \lim_{T_C\downarrow 0} Q_{\mathrm{rad,eq}}^{\mathrm{NL}}(T_H,T_C)$ exists by linearity of $Q_{\mathrm{rad,eq}}^{\mathrm{NL}}$ in $\Delta\Psi$. When $\alpha=3$, transforming to $\Psi := \frac{n^2\sigma}{\pi}T^4$ converts the nonlinear 3D system into an exact linear Lemma~\ref{lem:master} problem (unit spectral weight $w\equiv 1$) with temperature-independent uniformly elliptic $\tilde\bk_c(\bx) = \frac{\pi}{4n^2\sigma T_{\mathrm{ref}}^3}\bk_0(\bx)$, yielding exact two-sided complementary bounds and the exact 3D nonlinear Rosseland ceiling
+  \begin{equation*}
+    Q_{\mathrm{NL}}(T_H,T_C) \;\le\; Q_{\mathrm{Ross,NL}}^{\mathrm{3D}}(T_H,T_C) := \Delta\Psi \inf_{u\in H^1_{\mathrm{bc}}(\Omega)}\int_\Omega \nabla u\cdot\bigl(\tilde\bk_c(\bx) + \tfrac{4\pi}{3\beta_{\mathrm{tr}}(\bx)}\bI\bigr)\nabla u\dd\bx
+  \end{equation*}
+  in arbitrary 3D domains, which extends directly and nonsingularly to $T_C=0$ in the transformed-variable class $\Psi/\Psi_H\in H^1_{\mathrm{bc}}(\Omega)$ (distinct from the positive-$T_C$ class $T\in H^1(\Omega)$, since e.g.\ $T(x)=T_H(1-x/L)^{1/4}\notin H^1(0,L)$ at $\alpha=3, T_C=0$ whereas $\Psi\in H^1(0,L)$; for general $\alpha\neq 3$, $Q_{\mathrm{Ross,NL}}^{\mathrm{3D}}$ denotes the terminal heat flow of the 3D quasilinear Rosseland--Fourier PDE $-\nabla\cdot[(\bk_c(\bx,T)+k_R(\bx,T)\bI)\nabla T]=0$). For general $\alpha\neq 3$ and $0 < T_C < T_H$, setting $m_\pm := \max/\min_{T\in[T_C,T_H]}(T/T_{\mathrm{ref}})^\alpha/T^3$, $\tilde\bk_c^\pm := \frac{\pi m_\pm}{4n^2\sigma}\bk_0$, and defining the linear comparison conductances as the unit-weight primal infima $G_{\mathrm{coupled}}^{\mathrm{var}}(\tilde\bk_c^\pm) := \inf_{\cA_P}\cJ_P^{\tilde\bk_c^\pm}$ (coinciding with $G_{\mathrm{coupled}}(\tilde\bk_c^\pm)$ whenever auxiliary Lemma~\ref{lem:master} solutions exist) sandwiches $Q_{\mathrm{NL}}$ without additional existence assumptions:
+  \begin{equation*}
+    G_{\mathrm{coupled}}^{\mathrm{var}}(\tilde\bk_c^-)\,\Delta\Psi \;\le\; Q_{\mathrm{NL}}(T_H,T_C) \;\le\; G_{\mathrm{coupled}}^{\mathrm{var}}(\tilde\bk_c^+)\,\Delta\Psi.
+  \end{equation*}
+
+  \item \textbf{Non-gray nonlinear Eddington-pressure ceiling in 3D prisms (5b).} On an open 3D prism $\Omega=(0,L)\times\Sigma$ with periodic or specular lateral walls $\Gamma_0$, opposing isothermal axial end faces $\Gamma_H=\{0\}\times\Sigma$ ($T=T_H$) and $\Gamma_C=\{L\}\times\Sigma$ ($T=T_C$, $T_H > T_C > 0$), arbitrary transverse-only heterogeneous $k_c(\bx_\perp,T) > 0$, spatially uniform (per-frequency) transport extinction $\beta_{\mathrm{tr},\nu} > 0$, rotationally invariant phase functions $\Phi_\nu$ as in \textup{(H0)}, and arbitrary $\varepsilon_{w,\nu}\in[0,1]$, the coupled heat flow obeys the unconditional extended-real Eddington-pressure ceiling
+  \begin{equation}
+    \begin{aligned}
+    Q_{\mathrm{NL}}(T_H,T_C) &\;\le\; C_{\mathrm{Edd}}(T_H,T_C) := \frac{1}{L}\int_\Sigma\int_{T_C}^{T_H} k_c(\bx_\perp,T)\dd T\dd\bx_\perp \\
+    &\quad + \frac{4\pi|\Sigma|}{3L}\int_{\cF}\frac{n_\nu^2\bigl(B_\nu(T_H)-B_\nu(T_C)\bigr)}{\beta_{\mathrm{tr},\nu}}\dd\nu \;\in\; (0,\infty].
+    \end{aligned} \label{eq:thm5b}
+  \end{equation}
+  Whenever $\int_\Sigma\int_{T_C}^{T_H} k_c(\bx_\perp,T)\dd T\dd\bx_\perp < \infty$ and $\int_{\cF}\frac{n_\nu^2(B_\nu(T_H)-B_\nu(T_C))}{\beta_{\mathrm{tr},\nu}}\dd\nu < \infty$ (equivalently, by Tonelli's theorem since $\partial_T B_\nu > 0$, the non-gray Rosseland conductivity $k_R(T) :=$ $\int_{\cF}\frac{4\pi n_\nu^2}{3\beta_{\mathrm{tr},\nu}}\frac{\partial B_\nu}{\partial T}(T)\dd\nu$ belongs to $L^1(T_C,T_H)$), and the 3D quasilinear Rosseland--Fourier PDE $-\nabla\cdot[(k_c(\bx_\perp,T)+k_R(T))\nabla T]=0$ (with periodic/insulated $\Gamma_0$ and $T=T_H,T_C$ on $\Gamma_H,\Gamma_C$) admits a weak solution with $T_C \le T \le T_H$ a.e.\ whose fiberwise Kirchhoff primitive $x_1\mapsto\int_{T_C}^{T(x_1,\bx_\perp)}(k_c(\bx_\perp,s)+k_R(s))\dd s$ lies in $W^{1,1}(0,L)$ with integrable axial flux, the finite ceiling $C_{\mathrm{Edd}}(T_H,T_C)$ coincides with the Rosseland--Fourier terminal heat flow $Q_{\mathrm{Ross,NL}}^{\mathrm{non-gray}}(T_H,T_C)$. Whenever $C_{\mathrm{Edd}}(T_H,0) < \infty$ (equivalently $k_c\in L^1(\Sigma\times(0,T_H))$ and $k_R\in L^1(0,T_H)$), passing to the upper limit gives $\limsup_{T_C\downarrow 0} Q_{\mathrm{NL}}(T_H,T_C) \le C_{\mathrm{Edd}}(T_H,0)$, and directly at $T_C=0$ the bound $Q_{\mathrm{NL}}(T_H,0) \le C_{\mathrm{Edd}}(T_H,0)$ holds for any admissible zero-temperature weak solution obeying $0\le T\le T_H$, $0\le I_\nu\le n_\nu^2 B_\nu(T_H)$, and integrable flux (noting that $C_{\mathrm{Edd}}(T_H,0)<\infty$ and integrable axial conductive flux $q_{c,1}=-\partial_{x_1}\int_0^T k_c(\bx_\perp,s)\dd s\in L^1(\Omega)$ ensure that the fiberwise conductive Kirchhoff primitive $x_1\mapsto\int_0^{T(x_1,\bx_\perp)} k_c(\bx_\perp,s)\dd s$ belongs to $W^{1,1}(0,L)$ for a.e.\ $\bx_\perp\in\Sigma$ without requiring $T\in H^1(\Omega)$; the ceiling itself satisfies $Q_{\mathrm{Ross,NL}}^{\mathrm{non-gray}}(T_H,0) = C_{\mathrm{Edd}}(T_H,0)$ whenever the corresponding zero-temperature Rosseland PDE solution exists with integrable axial flux).
+
+  \item \textbf{Non-gray 3D nonlinear photon entropy-production identity and floor (5c).} For any bounded Lipschitz 3D domain $\Omega$, general non-gray spectrum, $\bk_c(\bx,T)\succ 0$, and $T_H > T_C > 0$, let $T_\nu(s) := B_\nu^{-1}(s/n_\nu^2)\in[T_C,T_H]$ be the spectral brightness temperature and define the shifted Bose--Einstein spectral photon entropy radiance~\cite{planck1914,kroll1967}
+  \begin{equation}
+    L_\nu(I) := \int_{n_\nu^2 B_\nu(T_C)}^{I} \frac{\dd s}{T_\nu(s)} \qquad \bigl(I \in [n_\nu^2 B_\nu(T_C),\, n_\nu^2 B_\nu(T_H)]\bigr), \label{eq:Lnu_def}
+  \end{equation}
+  which is strictly concave with $L_\nu'(I) = 1/T_\nu(I) \in [T_H^{-1},T_C^{-1}]$ and satisfies $0 \le L_\nu(I_\nu) \le n_\nu^2 B_\nu(T_H)/T_C \in L^1(\cF)$ by \textup{(H0)(3)}. Then the net reservoir entropy exchange $Q_{\mathrm{NL}}(T_C^{-1} - T_H^{-1}) = \langle\bq_{\mathrm{tot}}\cdot\bn,\operatorname{Tr}(T^{-1})\rangle_{H^{-1/2},H^{1/2}}$ (reducing to $\int_{\Gamma_D} T_w^{-1}(\bq_{\mathrm{tot}}\cdot\bn)\dd S$ for regular fluxes) obeys the exact decomposition
+  \begin{equation}
+    Q_{\mathrm{NL}}\!\left(\frac{1}{T_C} - \frac{1}{T_H}\right) = \dot{S}_{\mathrm{cond}} + \dot{S}_{\mathrm{abs/em}} + \dot{S}_{\mathrm{scat}} + \dot{S}_{\mathrm{wall}}, \label{eq:thm5c_id}
+  \end{equation}
+  with explicit nonnegative entropy-production integrals
+  \begin{align*}
+    \dot{S}_{\mathrm{cond}} &:= \int_\Omega \frac{\nabla T\cdot\bk_c(\bx,T)\nabla T}{T^2}\dd\bx \ge 0, \\
+    \dot{S}_{\mathrm{abs/em}} &:= \int_{\cF}\int_\Omega\int_{S^2} \kappa_\nu\bigl(n_\nu^2 B_\nu(T) - I_\nu\bigr)\!\left(\frac{1}{T_\nu(I_\nu)} - \frac{1}{T}\right)\dd\Omega\dd\bx\dd\nu \ge 0, \\
+    \dot{S}_{\mathrm{scat}} &:= \frac{1}{8\pi}\int_{\cF}\int_\Omega \sigma_{s,\nu}\iint_{S^2\times S^2}\!\Phi_\nu(\Om\cdot\Om')\bigl(I_\nu(\Om)-I_\nu(\Om')\bigr)\\
+    &\qquad\qquad\qquad\qquad\qquad\times\left(\frac{1}{T_\nu(I_\nu(\Om'))}-\frac{1}{T_\nu(I_\nu(\Om))}\right)\dd\Omega'\dd\Omega\dd\bx\dd\nu \ge 0, \\
+    \dot{S}_{\mathrm{wall}} &:= \int_{\cF}\int_{\Gamma_D\cup\Gamma_{0,\mathrm{diff}}}\!\sigma_{\mathrm{wall},\nu}(\bx)\dd S\dd\nu \ge 0, \\
+    \sigma_{\mathrm{wall},\nu}(\bx) &:= \frac{\mathbf{1}_{\Gamma_D}(\bx)}{T_w(\bx)}\!\int_{S^2}\!(\Om\cdot\bn)I_\nu\dd\Omega - \int_{S^2}\!(\Om\cdot\bn)L_\nu(I_\nu)\dd\Omega
+  \end{align*}
+  (vanishing identically on $\Gamma_{0,\mathrm{spec}}$ and cancelling across $\Gamma_{0,\mathrm{per}}$). Here $\dot{S}_{\mathrm{cond}}$, $\dot{S}_{\mathrm{abs/em}}$, and $\dot{S}_{\mathrm{scat}}$ have nonnegative integrands pointwise, whereas $\sigma_{\mathrm{wall},\nu}(\bx)\ge 0$ holds pointwise in $(\bx,\nu)\in(\Gamma_D\cup\Gamma_{0,\mathrm{diff}})\times\cF$ after hemispherical integration over $\Om\cdot\bn>0$ via Jensen's inequality on diffuse reflection (not direction-by-direction). Writing $\dot{S}_{\mathrm{rad}} := \dot{S}_{\mathrm{abs/em}}+\dot{S}_{\mathrm{scat}}+\dot{S}_{\mathrm{wall}}\ge 0$, for temperature-independent $\bk_c(\bx)$,
+  \begin{equation}
+    Q_{\mathrm{NL}}(T_H,T_C) \;\ge\; \frac{T_H T_C}{T_H-T_C}\!\left(\ln\frac{T_H}{T_C}\right)^2 G_{\mathrm{cond}} + \frac{T_H T_C}{T_H-T_C}\,\dot{S}_{\mathrm{rad}} \;\ge\; \frac{T_H T_C}{T_H-T_C}\!\left(\ln\frac{T_H}{T_C}\right)^2 G_{\mathrm{cond}}. \label{eq:thm5c_floor}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (5a).} Set $\Psi := \frac{n^2\sigma}{\pi}T^4$ ($\Psi_H:=\frac{n^2\sigma}{\pi}T_H^4$, $\Psi_C:=\frac{n^2\sigma}{\pi}T_C^4$, $\Delta\Psi := \Psi_H-\Psi_C > 0$) and $\tilde\bk_c(\bx,T) := \frac{\pi T^{\alpha-3}}{4n^2\sigma T_{\mathrm{ref}}^\alpha}\bk_0(\bx)$, so $\bk_c\nabla T = \tilde\bk_c\nabla\Psi$ and the gray $(\Psi,I)$ system has unit spectral weight ($w\equiv 1$). Applying Lemma~\ref{lem:master} Step~3 to the shifted, normalized fields $\bigl((\Psi-\Psi_C)/\Delta\Psi, (I^+-\Psi_C)/\Delta\Psi, V/\Delta\Psi\bigr)$ gives $Q_{\mathrm{NL}}\Delta\Psi = \int_\Omega \nabla\Psi\cdot\tilde\bk_c\nabla\Psi\dd\bx + \cE_{\mathrm{rad+coup}}[\Psi,I^+,V]$. Because $0 < T_C \le T \le T_H$, $T\mapsto T^p$ ($p=(5+\alpha)/2 > 0$) is smooth on $[T_C,T_H]$, so $u := (T^p-T_C^p)/(T_H^p-T_C^p) \in H^1_{\mathrm{bc}}(\Omega)$ turns the conductive integral into $\frac{16 n^2\sigma}{\pi(5+\alpha)^2 T_{\mathrm{ref}}^\alpha}(T_H^p-T_C^p)^2\int_\Omega \nabla u\cdot\bk_0\nabla u\dd\bx \ge \frac{16 n^2\sigma}{\pi(5+\alpha)^2 T_{\mathrm{ref}}^\alpha}(T_H^p-T_C^p)^2 G_{\mathrm{cond},0}$, while relaxing $\Psi$ off $\Gamma_D$ in the gray linear-in-$(\Psi,I)$ radiative functional gives $\cE_{\mathrm{rad+coup}} \ge Q_{\mathrm{rad,eq}}^{\mathrm{NL}}\Delta\Psi$. Dividing by $\Delta\Psi > 0$ yields~\eqref{eq:thm5a}. (At $\alpha=0$ the inequality $(T_H^{5/2}-T_C^{5/2})^2\ge(T_H-T_C)(T_H^4-T_C^4)$ from the proof of Theorem~\ref{thm:scattering} then gives $Q_{\mathrm{NL}}\ge\frac{16}{25}\,G_{\mathrm{cond},0}(T_H-T_C)+Q_{\mathrm{rad,eq}}^{\mathrm{NL}}$.) At $\alpha=3$, $\tilde\bk_c$ is independent of $T$. For general $\alpha\neq 3$ and $0<T_C<T_H$, the shifted normalized fields $\bigl((\Psi-\Psi_C)/\Delta\Psi,(I-\Psi_C)/\Delta\Psi\bigr)$ form a finite-dissipation weak solution (with $I^-\in L^2$ by the comparison bounds) of Lemma~\ref{lem:master} for the frozen uniformly elliptic conductivity $\tilde\bk_c^{\mathrm{loc}}(\bx):=\tilde\bk_c(\bx,T(\bx))$, so Lemma~\ref{lem:master}(1) applied to $\tilde\bk_c^{\mathrm{loc}}$ gives $Q_{\mathrm{NL}}/\Delta\Psi = \min_{\cA_P}\cJ_P^{\tilde\bk_c^{\mathrm{loc}}}$. Because $\tilde\bk_c^- \preceq \tilde\bk_c^{\mathrm{loc}} \preceq \tilde\bk_c^+$ are uniformly comparable, $\cA_P$ is identical for all three tensors and $\cJ_P^{\tilde\bk_c^-} \le \cJ_P^{\tilde\bk_c^{\mathrm{loc}}} \le \cJ_P^{\tilde\bk_c^+}$ pointwise on $\cA_P$; taking $\inf_{\cA_P}$ yields $G_{\mathrm{coupled}}^{\mathrm{var}}(\tilde\bk_c^-)\Delta\Psi \le Q_{\mathrm{NL}} \le G_{\mathrm{coupled}}^{\mathrm{var}}(\tilde\bk_c^+)\Delta\Psi$ without assuming existence of auxiliary linear solutions for $\tilde\bk_c^\pm$.
+
+\emph{Step 2 (5b).} Multiplying the non-gray RTE by $\Om$ and integrating over $S^2$ yields the exact Eddington momentum balance $\nabla\cdot\bP_{r,\nu} + \beta_{\mathrm{tr},\nu}\bq_{r,\nu} = \mathbf{0}$, where $\bP_{r,\nu} := \int_{S^2}(\Om\otimes\Om)I_\nu\dd\Omega$. Integrating the $x_1$-component over $[0,L]\times\Sigma$---noting that periodic or specular lateral walls annihilate $\int_{\partial\Sigma}(\bP_{r,\nu}\bn_0)\cdot\be_1$---and dividing by the spatially uniform constant $\beta_{\mathrm{tr},\nu} > 0$ gives
+\begin{equation*}
+  \int_\Omega q_{r,\nu,1}\dd\bx = \frac{1}{\beta_{\mathrm{tr},\nu}}\int_\Sigma \bigl(P_{r,\nu,11}(0,\bx_\perp)-P_{r,\nu,11}(L,\bx_\perp)\bigr)\dd\bx_\perp.
+\end{equation*}
+By the comparison bounds $n_\nu^2 B_\nu(T_C)\le I_\nu \le n_\nu^2 B_\nu(T_H)$ a.e., $P_{r,\nu,11}(0,\bx_\perp) \le \frac{4\pi}{3}n_\nu^2 B_\nu(T_H)$ and $P_{r,\nu,11}(L,\bx_\perp) \ge \frac{4\pi}{3}n_\nu^2 B_\nu(T_C)$. Integrating over $\nu\in\cF$ (where the left-hand side $\int_\Omega q_{r,1}\dd\bx$ is finite by \textup{(H0)(3)} and comparison bounds while the right-hand side lies in $(0,\infty]$), adding $\int_\Omega q_{c,1}\dd\bx = \int_\Sigma\int_{T_C}^{T_H} k_c(\bx_\perp,T)\dd T\dd\bx_\perp$, and dividing by $L$ proves the extended-real bound~\eqref{eq:thm5b}. Because $\partial_T B_\nu > 0$ strictly, Tonelli's theorem gives $\int_{T_C}^{T_H} k_R(T)\dd T = \frac{4\pi}{3}\int_{\cF}\frac{n_\nu^2(B_\nu(T_H)-B_\nu(T_C))}{\beta_{\mathrm{tr},\nu}}\dd\nu$ (and analogously on $(0,T_H)$ since $B_\nu(0)=0$), so $k_R\in L^1(T_C,T_H)$ iff the reciprocal spectral integral is finite. Whenever $C_{\mathrm{Edd}}(T_H,T_C)<\infty$ and the 3D quasilinear Rosseland--Fourier PDE admits a weak solution with $T_C\le T\le T_H$ a.e.\ and fiberwise $F(\bx_\perp,T(\cdot,\bx_\perp)):=\int_{T_C}^{T(\cdot,\bx_\perp)}(k_c(\bx_\perp,s)+k_R(s))\dd s \in W^{1,1}(0,L)$, the axial Rosseland flux $q_{\mathrm{Ross},1}(x_1,\bx_\perp) = -\partial_{x_1}F(\bx_\perp,T(x_1,\bx_\perp))$ integrates along each fiber $\bx_\perp\in\Sigma$ by the Fundamental Theorem of Calculus to yield $Q_{\mathrm{Ross,NL}}^{\mathrm{non-gray}}(T_H,T_C) = \frac{1}{L}\int_\Omega q_{\mathrm{Ross},1}\dd\bx = C_{\mathrm{Edd}}(T_H,T_C)$ even when transverse gradients $\nabla_\perp T\neq\mathbf{0}$ are nonzero.
+
+\emph{Step 3 (5c).} Because $0 < T_C \le T \le T_H$ and $n_\nu^2 B_\nu(T_C)\le I_\nu\le n_\nu^2 B_\nu(T_H)$ a.e., the Sobolev chain rule~\cite{evans2010} gives $-1/T\in H^1(\Omega)$ with $\nabla(-1/T) = T^{-2}\nabla T$, and because $L_\nu$ is $C^\infty$ with bounded derivative $L_\nu'\in[T_H^{-1},T_C^{-1}]$ on $[n_\nu^2 B_\nu(T_C),n_\nu^2 B_\nu(T_H)]$, the transport chain rule gives $L_\nu(I_\nu)\in\cW(\Omega\times S^2)$ with $\Om\cdot\nabla L_\nu(I_\nu) = L_\nu'(I_\nu)(\Om\cdot\nabla I_\nu)$ a.e.\ and boundary trace $L_\nu(I_\nu)|_{\partial\Omega} = L_\nu(I_\nu|_{\partial\Omega})$~\cite{cessenat1984}. Testing the weak energy balance against $-1/T$ and the RTE against $-L_\nu'(I_\nu) = -1/T_\nu(I_\nu)$, integrating by parts over $\Omega\times S^2\times\cF$, symmetrizing the scattering integral in $(\Om,\Om')$ using $\Phi_\nu(\Om\cdot\Om')=\Phi_\nu(\Om'\cdot\Om)$, and writing $\langle\bq_c\cdot\bn,\operatorname{Tr}(T^{-1})\rangle_{H^{-1/2},H^{1/2}} = \langle\bq_{\mathrm{tot}}\cdot\bn,\operatorname{Tr}(T^{-1})\rangle_{H^{-1/2},H^{1/2}} - \int_{\Gamma_D}T_w^{-1}(\bq_r\cdot\bn)\dd S = Q_{\mathrm{NL}}(T_C^{-1}-T_H^{-1}) - \int_{\Gamma_D}T_w^{-1}(\bq_r\cdot\bn)\dd S$ (noting $\bq_r\cdot\bn\in L^1(\partial\Omega)$ from $I_\nu\in\cW$ and \textup{(H0)(3)}) yields~\eqref{eq:thm5c_id}. Nonnegativity of $\dot{S}_{\mathrm{cond}}$, $\dot{S}_{\mathrm{abs/em}}$, and $\dot{S}_{\mathrm{scat}}$ follows pointwise from $\bk_c\succ 0$ and strict monotonicity of $s\mapsto B_\nu(s)$ and $s\mapsto -1/s$. On $\Gamma_{0,\mathrm{spec}}$, $I_\nu(\Om_R)=I_\nu(\Om)$ and $\Om_R\cdot\bn=-\Om\cdot\bn$ annihilate $\int_{S^2}(\Om\cdot\bn)L_\nu(I_\nu)\dd\Omega = 0$, while opposite outward normals and identical periodic traces cancel the integral across $\Gamma_{0,\mathrm{per}}$. On $\Gamma_D\cup\Gamma_{0,\mathrm{diff}}$ (setting $\varepsilon_{w,\nu}=0$ and e.g.\ $T_w:=T_C$ on $\Gamma_{0,\mathrm{diff}}$, with $I_{w,\nu}:=n_\nu^2 B_\nu(T_w)$), the diffuse incoming intensity $I_{\nu,\mathrm{in}}^* = \varepsilon_{w,\nu}I_{w,\nu} + (1-\varepsilon_{w,\nu})\overline{I_{\nu,\mathrm{out}}}_\Gamma$ is constant on the incoming hemisphere, giving the exact three-term hemispherical identity
+\begin{align*}
+  \sigma_{\mathrm{wall},\nu}(\bx)
+  &= \pi\bigl[L_\nu(I_{\nu,\mathrm{in}}^*) - \varepsilon_{w,\nu}L_\nu(I_{w,\nu}) - (1-\varepsilon_{w,\nu})L_\nu(\overline{I_{\nu,\mathrm{out}}}_\Gamma)\bigr]\\
+  &\quad + \left[\pi L_\nu(\overline{I_{\nu,\mathrm{out}}}_\Gamma) - \int_{\Om\cdot\bn>0}(\Om\cdot\bn)L_\nu(I_{\nu,\mathrm{out}}(\Om))\dd\Omega\right]\\
+  &\quad + \pi\varepsilon_{w,\nu}\bigl[L_\nu(I_{w,\nu}) - L_\nu(\overline{I_{\nu,\mathrm{out}}}_\Gamma) - L_\nu'(I_{w,\nu})(I_{w,\nu}-\overline{I_{\nu,\mathrm{out}}}_\Gamma)\bigr] \ge 0,
+\end{align*}
+where every bracket is nonnegative by strict concavity of $L_\nu$ and Jensen's inequality for the probability measure $\pi^{-1}(\Om\cdot\bn)\dd\Omega$ on $\{\Om\cdot\bn>0\}$ (with $L_\nu'(I_{w,\nu})=1/T_w$). Substituting $\tilde\theta = \ln(T/T_C)/\ln(T_H/T_C)\in H^1_{\mathrm{bc}}(\Omega)$ into $\dot{S}_{\mathrm{cond}}$ yields~\eqref{eq:thm5c_floor}. (Because the present entropy-production argument does not isolate a pure-radiation equilibrium lower bound on $\dot{S}_{\mathrm{rad}}$ far from equilibrium, the explicit $+Q_{\mathrm{rad,eq}}^{\mathrm{NL}}$ bound is obtained instead via~\eqref{eq:thm5a}.)
+\end{proof}
+
+\section{Numerical Tests and Experimental Context}
+\label{sec:validation}
+
+This section tests the laws numerically and compares them with measurements; no proof depends on it. Table~\ref{tab:evidence} shows how each result is proved and how it was tested. The generalizations to non-gray media (Theorems~\ref{thm:composite}a, \ref{thm:composite}c, and~\ref{thm:nonlinear}c) are proved analytically, and special cases are checked by computer algebra (the equal-phase and Wiener limits of the Hashin--Shtrikman bound, water-filling with two bands, the series conductance of shields with two bands, and the three-term entropy identity at the walls). All numerical solutions below are for gray media.
+
+The following symbols and abbreviations are used in this section. $S_N$ is the discrete-ordinates method of order $N$ for the directions; $N_z$ and $N_\mu$ are the numbers of cells and of directions in one dimension. $Q_{\mathrm{LB,5a}}$ is the right side of~\eqref{eq:thm5a}, $Q_{\mathrm{Ross,NL}}$ the heat flow of the nonlinear Rosseland model, and $Q_{\mathrm{rad,Ross}}$ its radiative part $4n^2\sigma(T_H^4-T_C^4)/(3\tau_0)$ in a uniform slab. $\phi_{\mathrm{vox}}$ is the volume fraction of the voids on the grid, and $G_{\mathrm{lat}}$ is the conductivity of a foil times its thickness. SPD and PCG stand for ``symmetric positive definite'' and ``preconditioned conjugate gradients'', HS for Hashin--Shtrikman, TPS for ``thermal protection system'', VD for ``variable density'', MHTB for the Multipurpose Hydrogen Test Bed of NASA, NIST for the National Institute of Standards and Technology, and SiC for silicon carbide. TP-3276 is the report~\cite{williams1993}; ``Weak'' and ``Strong'' are its names for the two main directions of the fibrous material, and the conductivity is lower in the Weak direction for nearly all of the data.
+
+\begin{table}[!htbp]
+\centering
+\caption{How each result is proved and how it was tested. ``Algebra'' means checks of selected identities by computer algebra (37 in total), 1D the solutions of Section~\ref{sec:tests1d}, and B1 to B4 the Benchmarks 1 to 4 of Section~\ref{sec:gpu}.}
+\label{tab:evidence}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{7.9cm}>{\raggedright\arraybackslash}p{3.5cm}@{}}
+\toprule
+Result & Proof & Algebra and numerical solutions & Measurements for context \\
+\midrule
+Lemma~\ref{lem:master} & Sec.~\ref{sec:master} & Algebra (Christiansen--Hottel limit for a vacuum gap); B1--B3 & --- \\
+Thm.~\ref{thm:bridge}a--b & Sec.~\ref{sec:thm1} & Algebra ($\gamma_{\mathrm{BL}},\gamma_{\mathrm{dual}},h_w$); 1D (288 solutions with $\alpha=3$); B1 & --- \\
+Thm.~\ref{thm:composite}a,c & Sec.~\ref{sec:thm2} & Algebra (Hashin--Shtrikman limit, water-filling with two bands) & TP-3276 (Sec.~\ref{sec:nasa}) \\
+Thm.~\ref{thm:composite}b & Sec.~\ref{sec:thm2} & Algebra (Hashin--Shtrikman limit, energy of the shell); B2 & --- \\
+Thm.~\ref{thm:scattering}a--b & Sec.~\ref{sec:thm3} & Algebra ($64/75$, $9/10$); 1D (grading); B1, B3 & --- \\
+Thm.~\ref{thm:mli}a--c & Sec.~\ref{sec:thm4} & Algebra (parallel sum, \eqref{eq:poly_fact}, shields with two bands); B4 & Cryostat-100, MHTB (Sec.~\ref{sec:nasa}) \\
+Thm.~\ref{thm:nonlinear}a--b & Sec.~\ref{sec:thm5} & Algebra ($16/(5+\alpha)^2$); 1D (864 solutions for the lower bound, 3,948 for the Rosseland ceiling); B3 & MHTB, $T_H/T_C=15$ \\
+Thm.~\ref{thm:nonlinear}c & Sec.~\ref{sec:thm5} & Algebra (entropy identity at the walls) & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Checks by Computer Algebra and One-Dimensional Numerical Tests}
+\label{sec:tests1d}
+Thirty-seven checks by computer algebra, in exact arithmetic, confirm selected algebraic identities, variational limits, Legendre decompositions, Hashin--Shtrikman limits, security-sphere Dirichlet energies, two-band KKT water-filling optimality, two-interior-node Anderson--Duffin parallel-sum reductions, the fourth-order polynomial factorization~\eqref{eq:poly_fact}, two-band non-gray series shield reductions, the three-term hemispherical wall entropy decomposition, and asymptotic ratios ($64/75$, global $9/10$ minimum, $16/(5+\alpha)^2$), complementing the general functional-analytic proofs of Sections~\ref{sec:master}--\ref{sec:thm5}.
+
+To test the gray nonlinear laws---including streamwise-heterogeneous $\alpha\neq 3$ regimes outside the hypotheses of Theorem~\ref{thm:nonlinear}b (where transverse Eddington shear vanishes in 1D by symmetry, leaving spatially varying $\beta_{\mathrm{tr}}(x)^{-1}$ as the obstruction to Theorem~\ref{thm:nonlinear}b's homogeneous pressure identity)---we ran 3,948 coupled nonlinear discrete-ordinates ($S_{16}$) solves (plus $S_{16}/S_{32}$ dip-refinement, grading, and 5-case grid-doubling checks) with an asymptotic-preserving (AP) finite-volume Kirchhoff--Newton scheme on adaptive wall- and interface-graded meshes, compared against exact cell-by-cell algebraic Kirchhoff Rosseland references. In the dimensionless computational units ($L=1$, $T_H=1$, $T_{\mathrm{ref}}=1$, $n^2\sigma=1$), we define the rescaled radiative potential $\widehat\Psi := T^4 = \frac{\pi}{n^2\sigma}\Psi$ ($\Delta\widehat\Psi := T_H^4 - T_C^4$) and computational conductance $\widehat{G} := Q_{\mathrm{NL}}/\Delta\widehat\Psi = \pi^{-1}Q_{\mathrm{NL}}/\Delta\Psi$ (corresponding at $\alpha=3$ to rescaled conductivity $\widehat{\bk}_c = \frac{1}{4}\bk_0$ versus $\tilde{\bk}_c = \frac{\pi}{4}\bk_0$ in $\Psi$-units, while all dimensionless flux ratios and enclosures match identically). Distinguishing algebraic Newton convergence ($0/3{,}948$ unconverged runs), discrete energy conservation residuals ($\le 2.7\times 10^{-8}$ in the homogeneous sweep and $\le 2.4\times 10^{-8}$ in the heterogeneous sweep), isothermal numerical agreement residual ($1.29\times 10^{-12}$), and grid-doubling mesh refinement:
+\begin{itemize}
+  \item \textbf{Homogeneous nonlinear sweep (864 cases, symmetric wall-graded $N_z=640$ mesh adaptive to both $\gamma_{\mathrm{BL}}$ and $\tau$, all converged in $\le 92$ iterations):} Spanning $\tau\in\{0.05,1,20,200\}$, $N_{\mathrm{cr}}:=k_0\beta/(4n^2\sigma T_H^3)\in\{10^{-3},10^{-2},10^{-1},1\}$, $\varepsilon_w\in\{0.02,1\}$, $\omega_0\in\{0,0.5,0.99\}$, $\alpha\in\{0,1,3\}$, and $T_C/T_H\in\{0.01,0.1,0.99\}$ ($S_{16}$), with wall cell width $\Delta x_{\mathrm{wall}} = \max\bigl(\min((40\gamma_{\mathrm{BL}})^{-1},\, (40\tau)^{-1},\, 1/640),\, 10^{-7}\bigr)$, we observed $0/864$ Rosseland overshoots (with maximum ratio $Q_{\mathrm{NL}}/Q_{\mathrm{Ross,NL}} = 0.998721$), $0/864$ Theorem~\ref{thm:nonlinear}a violations ($\min Q_{\mathrm{NL}}/Q_{\mathrm{LB,5a}} = 1.000007$), and $288/288$ $\alpha=3$ numerical solves inside Theorem~\ref{thm:bridge}b's two-sided enclosure~\eqref{eq:slab_enclosure}, without any numerical tolerance (evaluating both competing lower bounds in the same $\widehat{G}$ normalization: the streaming-kernel bound dominates in $36/288$ cases and $\cK(\gamma_{\mathrm{dual}},h_w^{\mathrm{dual}})$ in $252/288$; minimum relative margins $+6.4\times 10^{-7}$ above the lower bound and $+6.0\times 10^{-8}$ below the upper bound). Grid doubling ($N_z=640\to 1280$) changes $\widehat{G}$ by relative shift $3.15\times 10^{-8}$ ($\le 3.2\times 10^{-8}$) on the thinnest boundary-layer case in the sweep ($\tau=200$, $N_{\mathrm{cr}}=10^{-3}$, $\varepsilon_w=1$, $\omega_0=0$, $\alpha=3$, $T_C/T_H=0.1$, $\gamma_{\mathrm{BL}}\approx 12{,}654$; $0.0066256732\to 0.0066256734$, inside $[0.00662331, 0.00662886]$) and by relative shift $2.06\times 10^{-7}$ ($\le 2.1\times 10^{-7}$) at $\tau=20$, $N_{\mathrm{cr}}=10^{-3}$, $\varepsilon_w=1$, $\omega_0=0$, $\alpha=3$, $T_C/T_H=0.1$ ($\gamma_{\mathrm{BL}}\approx 1{,}265$; $0.06238602\to 0.06238603$, inside $[0.062177, 0.062670]$).
+  \item \textbf{Extreme streamwise-heterogeneous sweep (3,084 cases $= 58\times 48 + 25\times 12$, $\omega_0=0$, all converged in $\le 10$ iterations):} Testing 58 deterministic step, periodic-laminate, and cross-contrasted profiles up to $1000\times$ across all 48 combinations of asymmetric $\varepsilon_H,\varepsilon_C\in\{0.05,1\}$, $\alpha\in\{-0.5,0,1,3\}$, and $T_C/T_H\in\{0.05,0.3,0.99\}$ (wall- and jump-interface-graded meshes aligned to the 80 piecewise-constant base cells) plus 25 random log-uniform $k_c(x),\beta(x)$ profiles reaching realized contrasts of $9{,}517\times$ ($k_c$) and $9{,}581\times$ ($\beta$) across the 12 symmetric-emissivity combinations $\alpha\in\{0,3\}$, $\varepsilon_H=\varepsilon_C\in\{0.05,1\}$, $T_C/T_H\in\{0.05,0.3,0.99\}$ (wall-graded plus uniform $2\times$ interior mesh), compared against exact cell-integrated Kirchhoff Rosseland references, produced $0/3{,}084$ Rosseland overshoots (maximum ratio $Q_{\mathrm{NL}}/Q_{\mathrm{Ross,NL}} = 0.999164$, achieved in a $1000\times$ cross-contrasted slab at $\alpha=-0.5$, $T_C/T_H=0.05$). Grid doubling ($N_z=128\to 256$) for the three cases with the largest ratios shifts $Q_{\mathrm{NL}}/Q_{\mathrm{Ross,NL}}$ by $\le 2.1\times 10^{-6}$ ($0.999164\to 0.999165$ at the peak).
+  \item \textbf{Converged $\alpha=0$ sub-additive dip (numerical test of Theorems~\ref{thm:scattering}a and~\ref{thm:nonlinear}a):} At $\tau=20$, $N_{\mathrm{cr}}=2.0$, $\varepsilon_w=1$, $\omega_0=0.98$, $\alpha=0$, $T_C/T_H=0.01$, mesh and angular refinement ($N_z=80\to 160\to 320$, $N_\mu=16\to 32$, conservation residual $\le 5.4\times 10^{-14}$) converges from $0.999348$ to $Q_{\mathrm{NL}}/Q_{\mathrm{pure\_scat}} = 0.999347 < 1$ (where in isotropic gray radiative equilibrium, eliminating the material emission variable $T^4$ is algebraically identical to conservative isotropic scattering $\omega_0=1$ at fixed $\beta$, so $Q_{\mathrm{pure\_scat}} = Q_{\mathrm{cond}} + Q_{\mathrm{rad,eq}}^{\mathrm{NL}}$; this $0.065\%$ dip while $Q_{\mathrm{NL}}/Q_{\mathrm{LB,5a}} = 1.439 > 1$ provides converged numerical evidence against a unit-prefactor $1.0\times$ nonlinear super-additivity bound at constant $k_c$ and large $T_H/T_C$, motivating the rigorous weighted prefactor $16/25$ in~\eqref{eq:thm5a}).
+  \item \textbf{Rosseland-derived $T^{3/2}$ graded-extinction benchmarks in finite-$\tau$ transport:} Comparing uniform, hot-side $\beta_{\mathrm{opt}}\propto T^{3/2}$ (computed from the 1D Rosseland diffusion profile of Theorem~\ref{thm:scattering}b), and cold-side-inverted profiles in exact AP $S_{16}$ nonlinear RTE solves (conservation residual $\le 3.5\times 10^{-13}$): at $\tau_0=20$, $T_C/T_H=0.10$, and conduction-to-radiation balance $r := Q_{\mathrm{cond}}/Q_{\mathrm{rad,Ross}} = 0.675$, hot-side $\beta_{\mathrm{opt}}\propto T^{3/2}$ beats uniform extinction by $7.66\%$ and cold-side-inverted grading by $19.41\%$; at matched load $r = 1.00$, $\tau_0=50$, $T_C/T_H=0.05$, hot-side grading beats uniform extinction by $8.80\%$ and cold-side-inverted grading by $24.46\%$ (Figure~\ref{fig:bridge_nl}).
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_all_regime_bridge_and_nonlinear.pdf}
+\caption{(a)~Closed-form Theorem~\ref{thm:bridge}b two-sided enclosures for normalized slab conductance $k_{\mathrm{eff}}/(k_c+k_R)$ across optical depth $\tau$ (shaded bands between $\cK(\gamma_{\mathrm{BL}},h_w)$ and the dual lower bound), contrasting black walls ($\varepsilon_w=1$) and mirror walls ($\varepsilon_w=0$) and illustrating the $\kappa=0$ ($\omega_0=1$) pure-scattering collapse $k_{\mathrm{eff}}\equiv k_c$ (the green dotted curve rises toward $0.86$ at $\tau=200$ solely because $k_R(\tau)\propto\tau^{-1}\to 0$ in the denominator at fixed $k_c/(4n^2\sigma T_0^3 L)=0.04$). (b)~Exact Theorem~\ref{thm:scattering}b flux reduction achieved by hot-side $T^{3/2}$ grading below a uniform medium in the 1D gray constant-$k_c$ Rosseland--Fourier model (peaking at $10.0\%$ at $T_C=0$), together with the two AP $S_{16}$ nonlinear RTE benchmarks ($7.66\%$ at $\tau_0=20, T_C/T_H=0.10, r := Q_{\mathrm{cond}}/Q_{\mathrm{rad,Ross}} = 0.675$ and $8.80\%$ at $\tau_0=50, T_C/T_H=0.05, r=1.00$) and a summary of the 3,948 numerical solutions on graded meshes ($0$ above the Rosseland heat flow; $0/864$ Theorem~\ref{thm:nonlinear}a lower-bound violations; $288/288$ $\alpha=3$ cases strictly inside Theorem~\ref{thm:bridge}b).}
+\label{fig:bridge_nl}
+\end{figure}
+
+\subsection{Three-Dimensional Coupled PDE Benchmarks}
+\label{sec:gpu}
+To test the gray continuum and discrete laws in spatially resolved three-dimensional geometries---distinct from the 1D experimental context in Section~\ref{sec:nasa}---we solved four 3D coupled discrete-ordinates (tensor-product $S_8$ with 80 directions and $S_{12}$ with 168 directions, integrating the axial half-range moment exactly while $S_8$ transverse half-range factors equal $0.9689$ and $1.0188$, a discretization error distinct from algebraic flux-conservation residuals) and finite-volume Fourier benchmark suites in double precision (Figure~\ref{fig:gpu3d} and Table~\ref{tab:void3d}):
+\begin{enumerate}
+  \item \textbf{3D heterogeneous cube ($32^3$ and $48^3$, $S_8$/$S_{12}$, periodic transverse lateral walls; Theorems~\ref{thm:bridge}a and~\ref{thm:scattering}a, plus 3D analogue of~\ref{thm:bridge}b):} On a smoothly heterogeneous 3D cube ($5.7\times$ continuum / $5.5\times$ on $32^3$ $k_c$ contrast; $30.0\times$ continuum / $29.2\times$ on $32^3$ $\beta$ contrast; $G_{\mathrm{cond}}=0.149374$, $G_{\mathrm{Rosseland}}^{\mathrm{3D}}=0.640907$; albedo/convergence conservation residuals $\le 1.3\times 10^{-15}$, mirror-wall sweep $\le 4.0\times 10^{-15}$), holding $\beta(\bx)$ fixed and increasing single-scattering albedo $\omega_0$ from $0$ to $1$ decreases $G_{\mathrm{coupled}}$ strictly monotonically from $0.446065$ ($1.0265\times$ super-additive) to $G_{\mathrm{cond}}+G_{\mathrm{rad,eq}}=0.434560$ ($1.0000\times$) for black walls ($\varepsilon_w=1$), and from $0.319244$ ($1.6304\times$) to $0.195802$ ($1.0000\times$, a $38.7\%$ reduction) for reflective walls ($\varepsilon_w=0.10$). Grid and angular refinement at $\varepsilon_w=0.10,\omega_0=0$ confirm convergence: $0.319244$ ($32^3, S_8$), $0.319282$ ($32^3, S_{12}$, $0.012\%$ angular shift), and $0.318282$ ($48^3, S_8$, $0.30\%$ spatial shift). Sweeping $\varepsilon_w$ down to exact mirror walls ($\varepsilon_w=0$, $k_0=0.04, \beta_0=6.0$, $G_{\mathrm{cond}}=0.03983$, $G_{\mathrm{Rosseland}}^{\mathrm{3D}}=0.28174$; where pure-scattering $G_{\mathrm{rad,eq}}=0$ holds analytically) drives the absorbing-medium synergy ratio $G_{\mathrm{coupled}}/(G_{\mathrm{cond}}+G_{\mathrm{rad,eq}})$ monotonically from $1.027\times$ ($\varepsilon_w=1$) through $1.522\times$ ($0.2$), $2.533\times$ ($0.05$), $3.468\times$ ($0.01$), and $3.827\times$ ($0.001$) to $3.873\times$ at $\varepsilon_w=0$ on $32^3, S_8$ ($G_{\mathrm{coupled}}=0.15428$ vs.\ pure-scattering collapse $G_{\mathrm{coupled}}=G_{\mathrm{cond}}=0.03983$; mesh/angular refinement was performed at $\varepsilon_w=0.10,\omega_0=0$ above, whereas the $\varepsilon_w=0$ sweep is a $32^3, S_8$ illustration of the 3D heterogeneous analogue of Theorem~\ref{thm:bridge}b's $\kappa=0$ versus $\kappa>0$ mirror-wall behavior).
+
+  \item \textbf{3D porous solid with true transparent vacuum voids ($\beta=0$, black pore walls, $36^3, S_8$; Theorem~\ref{thm:composite}b):} Eight voxelized spherical transparent cavities ($\beta\equiv 0$, voxel centers inside nominal spheres of radius $r_{\mathrm{void}}$) on a $2\times 2\times 2$ lattice inside an opaque conducting transversely periodic axial prism ($k_s=1$, mutually disjoint security spheres $R_{\mathrm{sec}}=0.25$ covered by Theorem~\ref{thm:composite}b's periodic-prism extension) were solved with coupled 3D solid conduction, upwind vacuum-pore $S_8$ streaming, and consistent half-cell pore-wall Robin elimination over $N_{\mathrm{rad}}:=4\sigma T_0^3 L/k_s \in [10^{-2}, 10^3]$ (comparing discrete finite-volume conductances and the finite-conductivity superconducting-reference approximation $G_\infty^{\mathrm{void}}$ at $k_{\mathrm{void}}=10^8 k_s$ against the continuum Theorem~\ref{thm:composite}b bounds; all discrete flux-conservation residuals $\le 5.0\times 10^{-14}$; Table~\ref{tab:void3d}). Because accepted voxel corners extend slightly beyond $r_{\mathrm{void}}$ to exact enclosing radii bounded above (rounded upward) by $r_{\mathrm{enc}}=(0.144338, 0.186339, 0.218723) < R_{\mathrm{sec}}$, Table~\ref{tab:void3d} reports both the nominal-sphere geometric reference and the strictly applicable voxel-enclosing Theorem~\ref{thm:composite}b continuum bound~\eqref{eq:security_sphere} evaluated at the exact unrounded $r_{\mathrm{enc}}$ and independently rounded upward ($1.3744, 2.1102, 4.1845$). Across all three porosities, $k_{\mathrm{eff}}(N_{\mathrm{rad}})$ increases monotonically and saturates strictly from below within $0.5\%\text{--}1.5\%$ of $G_\infty^{\mathrm{void}}$ and strictly below both bounds. At the largest radius ($r_{\mathrm{void}}=0.200$, positive inter-sphere clearance $0.10$, $\phi_{\mathrm{vox}}=0.2689$), both $k_{\mathrm{eff}}(10^3)=2.1344$ and $G_\infty^{\mathrm{void}}=2.1651$ exceed the classical Hashin--Shtrikman coated-sphere lower reference evaluated at $\phi_{\mathrm{vox}}$ ($k_s\frac{1+2\phi_{\mathrm{vox}}}{1-\phi_{\mathrm{vox}}}=2.1032$, or $2.0988$ at $\phi_{\mathrm{ball}}$) due to inter-pore solid-bridge amplification, illustrating that the coated-sphere lower reference alone does not bound non-space-filling lattices from above whereas including an explicit inter-sphere clearance factor (as in~\eqref{eq:security_sphere}) yields a valid upper bound.
+
+  \item \textbf{3D nonlinear $T^4$ cube and 3D $T^{3/2}$ graded-extinction illustration ($28^3, S_8$, periodic transverse lateral walls; Theorems~\ref{thm:scattering}b and~\ref{thm:nonlinear}a):} Solved via coupled SPD quasi-Newton PCG in $\widehat\Psi=T^4$ (code units $n^2\sigma=1$; heterogeneous-cube discrete flux-conservation residuals $\le 1.9\times 10^{-8}$; 3D graded-extinction residuals $\le 1.1\times 10^{-7}$), a 3D heterogeneous cube across $T_H/T_C\in\{2,5,10\}$ satisfies Theorem~\ref{thm:nonlinear}a everywhere: $Q_{\mathrm{NL}}/Q_{\mathrm{LB,5a}} = 1.0682, 1.1205, 1.1462$ ($\alpha=0$) and $1.0555, 1.0728, 1.0774$ ($\alpha=1$). At $\alpha=3$, the dimensionless ratio $Q_{\mathrm{NL}}/Q_{\mathrm{LB,5a}} = 1.0423$ is invariant across all $T_H/T_C\in\{2,5,10\}$, while the nonlinear heat flow $Q_{\mathrm{NL}}$ agrees with the linearized Lemma~\ref{lem:master} duality prediction $\widehat{G}_{\mathrm{lin}}(\widehat\bk_c)\Delta\widehat\Psi = G_{\mathrm{lin}}(\tilde\bk_c)\Delta\Psi$ (in computational units $\widehat\bk_c = \bk_0/4$, $\Delta\widehat\Psi = T_H^4-T_C^4$, $\widehat{G}_{\mathrm{lin}} = \pi^{-1}G_{\mathrm{lin}}$ with radiative weight $1/\pi$, matching Theorem~\ref{thm:nonlinear}a's $\Psi$-unit convention $G_{\mathrm{lin}}(\tilde\bk_c)\Delta\Psi$ with $\tilde\bk_c=\frac{\pi}{4}\bk_0$ and $\Delta\Psi = \pi^{-1}\Delta\widehat\Psi$) to algebraic relative error $2.16\times 10^{-10}\text{--}4.61\times 10^{-10}$ ($\le 4.7\times 10^{-10}$). To illustrate how the 1D Rosseland $T^{3/2}$ profile performs in 3D finite-$\tau$ transport (without claiming proof of 3D RTE optimality), a transversely modulated 3D cube at $\tau_0=12$, $k_c=0.05$, $T_H/T_C=10$ gives $Q_{\mathrm{NL}}^{\mathrm{3D}}=0.140122$ for hot-side $\beta_{\mathrm{opt}}\propto T^{3/2}$ (conservation residual $9.4\times 10^{-9}$), beating an axially uniform comparator carrying the identical transverse modulation ($0.150469$) by $6.88\%$ and cold-side-inverted grading ($0.165178$) by $15.17\%$ at identical optical mass; due to finite-$\tau$ wall temperature slip and 3D transverse modulation, this finite-$\tau_0=12$ 3D RTE flux lies $4.07\%$ below the 1D Rosseland--Fourier diffusion optimum~\eqref{eq:qmin} evaluated at the same optical-depth budget $\tau_0=12$ ($0.146060$).
+
+  \item \textbf{3D 10-shield MLI stack with localized conducting penetration ($32\times 32$ lateral foil, $293\to 78\,\mathrm{K}$, shield and terminal emissivity $\varepsilon_s=\varepsilon_w=0.04$; illustrating Theorem~\ref{thm:mli}a--b):} Using the ideal 10-layer $\varepsilon_s=0.04$ gray vacuum baseline ($Q_{\mathrm{MLI,vac}}=0.77145\,\mathrm{W/m}^2$) paired with Cryostat-100 \texttt{A192}'s predicted pin conduction load ($Q_{\mathrm{pin,cond}}=0.13600\,\mathrm{W/m}^2$, all conservation residuals $\le 2.6\times 10^{-9}$), a uniform-pin control confirms Theorem~\ref{thm:mli}b's telescoping identity to within $2.0\times 10^{-10}$ ($Q_{\mathrm{coupled}}/(Q_{\mathrm{MLI,vac}}+Q_{\mathrm{pin,cond}})=1.000000$ across $G_{\mathrm{lat}}\in\{0,10^{-3},10^{-1}\}\,\mathrm{W/K}$). Extending beyond Theorem~\ref{thm:mli}'s isothermal-shield network to laterally conducting $32\times 32$ foils, clamping the outer five layers ($50\times$ tighter outer gap contact at identical total $Q_{\mathrm{pin,cond}}$) drives super-additive excess via 3D lateral foil spreading as $G_{\mathrm{lat}}$ increases from $0$ to $0.1\,\mathrm{W/K}$: total load ratio grows from $1.007\times$ to $1.296\times$ and pin-excess amplification $(Q_{\mathrm{coupled}}-Q_{\mathrm{MLI,vac}})/Q_{\mathrm{pin,cond}}$ rises from $1.047\times$ to $2.974\times$ ($1.024\times\to 1.445\times$ at $10\times$ outer clamping), illustrating the lateral-spreading coupling mechanism in order of magnitude.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Benchmark 2: 3D coupled $S_8$ vacuum-pore saturation ($36^3$, 8 voxelized spherical $\beta=0$ voids on a $2\times 2\times 2$ lattice, periodic transverse walls, $R_{\mathrm{sec}}=0.25$, $k_s=1$, discrete finite-conductivity superconducting reference $G_\infty^{\mathrm{void}}$ evaluated at $k_{\mathrm{void}}=10^8 k_s$, discrete conservation residuals $\le 5.0\times 10^{-14}$). Enclosing radii $r_{\mathrm{enc}}$ (enclosing every accepted voxel corner), the nominal-sphere geometric reference, and the strictly applicable voxel-enclosing continuum Theorem~\ref{thm:composite}b security-sphere bound are evaluated from exact unrounded geometry and independently rounded strictly upward (hence substituting rounded $0.2188$ into~\eqref{eq:security_sphere} yields $4.1947$ rather than $4.1845$); HS coated-sphere reference uses $\phi_{\mathrm{vox}}$.}
+\label{tab:void3d}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$r_{\mathrm{void}}$ & $r_{\mathrm{enc}}$ & $\phi_{\mathrm{vox}}$ & $G_{\mathrm{cond}}$ & $k_{\mathrm{eff}}(10^3)$ & $G_\infty^{\mathrm{void}}$ & Nom.\ ref. & Encl.\ Thm.~\ref{thm:composite}b & HS ref. \\
+\midrule
+$0.125$ & $0.1444$ & $0.0617$ & $0.8982$ & $1.1959$ & $1.2021$ & $1.2244$ & $1.3744$ & $1.1974$ \\
+$0.165$ & $0.1864$ & $0.1564$ & $0.7628$ & $1.5565$ & $1.5712$ & $1.6339$ & $2.1102$ & $1.5561$ \\
+$0.200$ & $0.2188$ & $0.2689$ & $0.6171$ & $2.1344$ & $2.1651$ & $2.6481$ & $4.1845$ & $2.1032$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{fig2_3d_gpu_benchmarks.pdf}
+\caption{Three-dimensional coupled discrete-ordinates and Fourier PDE benchmarks testing gray regimes of Theorems~\ref{thm:bridge}--\ref{thm:nonlinear}. (a)~Benchmark~1 ($32^3, S_8$ heterogeneous cube): strict monotone decrease of $G_{\mathrm{coupled}}$ with albedo $\omega_0$ to $G_{\mathrm{cond}}+G_{\mathrm{rad,eq}}$ at $\omega_0=1$ (Theorem~\ref{thm:scattering}a) beneath the 3D Rosseland ceiling; the inset shows the ratio of $G_{\mathrm{coupled}}$ at $\omega_0=0$ to $G_{\mathrm{cond}}+G_{\mathrm{rad,eq}}$, which climbs to $3.87\times$ as $\varepsilon_w\to 0$. (b)~Benchmark~2 ($36^3, S_8$ transparent $\beta=0$ voxelized spheres, periodic transverse walls): monotone high-$T$ saturation strictly below discrete $G_\infty^{\mathrm{void}}$ and the applicable voxel-enclosing Theorem~\ref{thm:composite}b security-sphere continuum bounds across three porosities (with nominal-sphere geometric references shown separately). (c)~Benchmark~3 ($28^3, S_8$ nonlinear $T^4$ cube): Theorem~\ref{thm:nonlinear}a weighted lower bound across $\alpha\in\{0,1,3\}$ (exact $\alpha=3$ duality algebraic error $\le 4.7\times 10^{-10}$); inset shows 3D hot-side $T^{3/2}$ grading cutting flux by $6.88\%$ vs.\ an axially uniform comparator with identical transverse modulation and $15.17\%$ vs.\ cold-inverted. (d)~Benchmark~4 ($32^2$ 10-shield MLI stack): Theorem~\ref{thm:mli}b uniform-pin telescoping ($1.000\times$) versus clamped outer-layer lateral foil spreading amplifying pin excess up to $2.97\times$ (plotted alongside NASA Cryostat-100's measured $3.56\times$~\cite{johnson2017}, which NASA's analysis attributes primarily to perforation-enhanced effective-area radiation and pin conduction~\cite{johnson2017,johnson2017paper}).}
+\label{fig:gpu3d}
+\end{figure}
+
+\FloatBarrier
+\subsection{Experimental Context: NASA Measurements on Ceramic Tiles and Cryogenic Multilayer Insulation}
+\label{sec:nasa}
+Because published engineering calorimetry on real aerospace hardware does not independently isolate the decoupled theoretical quantities ($G_{\mathrm{cond}}, G_{\mathrm{rad,eq}}, \kappa_\nu(\bx)$) entering Theorems~\ref{thm:bridge}--\ref{thm:nonlinear}, we use 328 measured data points from three NASA test programs as \emph{empirical physical context and consistency checks} (Table~\ref{tab:nasa} and Figure~\ref{fig:nasa}):
+\begin{enumerate}
+  \item \textbf{NASA TP-3276 Shuttle ceramic TPS insulations~\cite{williams1993} (313 experimental points out of 395 table cells; 70 unmeasured blank cells and 12 zero-placeholders excluded):} Spanning six rigid fibrous ceramics (\texttt{LI-900}, \texttt{FRCI-12}, \texttt{HTP-6/9/12}, \texttt{LI-2200}) across $93.5\text{--}1922.4\,\mathrm{K}$, $10^{-4}\text{--}1.0\,\mathrm{atm}$, and anisotropic axes (Weak vs.\ Strong). In vacuum ($10^{-4}\,\mathrm{atm}$, Weak axis), over its full tested span ($117\text{--}1922\,\mathrm{K}$) unopacified silica \texttt{LI-900} ($0\%$ SiC, $144.2\,\mathrm{kg/m}^3$) surges $38.0\times$ ($0.00865\to 0.3286\,\mathrm{W/(m\cdot K)}$). Restricting to the comparable temperature range $\le 1260\,\mathrm{K}$ (each material's nearest reported endpoints), \texttt{LI-900} ($117\text{--}1228\,\mathrm{K}$) surges $11.3\times$ (reaching $0.0981\,\mathrm{W/(m\cdot K)}$), SiC-opacified \texttt{FRCI-12} ($3\%$ SiC, $161\text{--}1200\,\mathrm{K}$) surges $7.5\times$ (reaching $0.1081\,\mathrm{W/(m\cdot K)} > \texttt{LI-900}$), and \texttt{LI-2200} ($2\%$ SiC, $117\text{--}1228\,\mathrm{K}$) surges $5.5\times$, whereas lower-density \texttt{HTP-6} ($2\%$ SiC, $96\,\mathrm{kg/m}^3$, $93\text{--}1252\,\mathrm{K}$) surges $18.6\times$. Because bulk density, fiber composition, solid conductivity, and pore geometry co-vary across these materials and individual optical/conductive properties are not isolated, TP-3276 illustrates real-material radiative--conductive behavior rather than an isolated controlled test of Theorem~\ref{thm:composite}c or individual material mechanisms. Across all 69 of 79 material--direction--temperature groups with multiple pressures, $k_{\mathrm{eff}}$ increases strictly with gas pressure; across all 63 matched $1.0$ vs.\ $10^{-4}\,\mathrm{atm}$ pairs (7 material--axis series, 4 materials, $93.5\text{--}1922.4\,\mathrm{K}$), the air increment $\Delta k = k(1\,\mathrm{atm}) - k(10^{-4}\,\mathrm{atm})$ exceeds free-air conductivity $k_{\mathrm{air}}(T)$ throughout, spanning $[1.1565, 3.0744]$ (rounded outward to $1.15\times\text{--}3.08\times$) under the U.S.\ Standard Atmosphere~1976 modified Sutherland formula~\cite{ussa1976} (slight extrapolation below $100\,\mathrm{K}$ at $93.48\,\mathrm{K}$, where \texttt{HTP-6} gives the upper extremum) and $[1.1661, 3.0562]$ under the NIST dilute-air formulation of Lemmon and Jacobsen~\cite{lemmon2004} (the two air baselines differ by up to $7.2\%$ at $1922\,\mathrm{K}$ and $0.6\%$ at $93.5\,\mathrm{K}$, leaving the qualitative finding $\Delta k/k_{\mathrm{air}} > 1$ across all 63 pairs insensitive to the air baseline), reflecting coupled gas--solid--radiation transport in porous ceramics beyond naive additive mixing.
+  \item \textbf{NASA Cryostat-100 penetration calorimetry~\cite{johnson2017,johnson2017paper} (5 observations across 3 test configurations of a reused 10-layer MLI blanket, 0 excluded):} For a reused 10-layer MLI blanket ($293\to 78\,\mathrm{K}$, high vacuum; prior baseline \texttt{A164}, retest zero-pin baseline \texttt{A191} at $20$ and $50\,\mathrm{h}$, and 56-nylon-pin configuration \texttt{A192} at $20$ and $50\,\mathrm{h}$~\cite{johnson2017,johnson2017paper}), steady 50-hour boiloff rises from $0.35$ to $0.51\,\mathrm{W}$ ($q: 1.04\to 1.51\,\mathrm{W/m}^2$), yielding a measured excess of $0.16 \pm 0.025\,\mathrm{W}$. Relative to the 2017 NASA presentation's reference uncoupled pin-conduction prediction ($0.045\,\mathrm{W}$, Slide~7 of~\cite{johnson2017}), this corresponds to a $3.56\times$ pin-excess ratio ($3.00\times\text{--}4.12\times$ outward-rounded from $\pm 0.025\,\mathrm{W}$) and $1.291\times$ total load ratio $Q_{\mathrm{meas}}/(Q_{\mathrm{clean}}+Q_{\mathrm{pin,cond}})$; the shorter 20-hour pair (\texttt{A191}/\texttt{A192} 20~hrs: $0.37\to 0.47\,\mathrm{W}$) yields $2.22\times$ pin excess ($1.133\times$ total). The amplification ratio is materially sensitive to the contact-resistance model used for the uncoupled pin baseline: the companion published experimental paper~\cite{johnson2017paper} distinguishes $\approx 46\,\mathrm{mW}$ under perfect contact ($3.48\times$) from $\approx 29\,\mathrm{mW}$ under revised contact resistance ($5.52\times$), versus the presentation's $45\,\mathrm{mW}$ reference. Importantly, while direct line-of-sight radiation through the perforation is negligible ($\approx 8\,\mu\mathrm{W}$ per tag, $\approx 0.45\,\mathrm{mW}$ total; Slide~4 of~\cite{johnson2017}), NASA's analysis~\cite{johnson2017,johnson2017paper} attributes the measured excess primarily to \emph{perforation-enhanced (effective-area) radiation through the holes} (modeled via an enlarged effective area at a $10^\circ$ angle; Slide~8 of~\cite{johnson2017}) combined with conduction down the pins, and~\cite{johnson2017paper} notes that pin spacing was chosen specifically to minimize lateral heat transfer (neither source attributes lateral coupling as a contributor). Accordingly, Benchmark~4 models lateral foil spreading (Theorem~\ref{thm:mli}a--b) as a distinct theoretical coupling mechanism, and Cryostat-100 provides engineering motivation and order-of-magnitude context rather than a single-mechanism attribution.
+  \item \textbf{NASA MHTB 45-layer variable-density MLI on a $34.75\,\mathrm{m}^2$ $\mathrm{LH_2}$ tank~\cite{martin2001} (10 tests, 0 excluded):} Hot-side-concentrated variable-density MLI tested from $T_C=20.3\,\mathrm{K}$ to $T_H\in\{164,235,305\}\,\mathrm{K}$ ($T_H/T_C$ up to $15.02$, where Theorem~\ref{thm:nonlinear}a's $\alpha=0$ conductive weight normalized by $G_{\mathrm{cond}}\Delta T$ equals $0.6841$). In test \texttt{P9601} (guards off, first $305\,\mathrm{K}$ run vs.\ $164\,\mathrm{K}$), raising $T_H$ from $164$ to $305\,\mathrm{K}$ multiplies Table~7's insulation load by $2.91\times$ ($8.66/2.98 = 2.906$, versus $11.97\times$ for pure $T^4$ radiation). Reporting all three heat-guard comparisons in Table~7 of~\cite{martin2001}, we distinguish \emph{directly measured total boiloff} ($Q_{\mathrm{boiloff}}$) from \emph{model-subtracted insulation estimates} ($Q_{\mathrm{insul}} = Q_{\mathrm{boiloff}} - Q_{\mathrm{pen}}$, quoting NASA's printed Table~7 values directly; for \texttt{P9602A} unguarded $305\,\mathrm{K}$, the printed penetration components sum to $2.44\,\mathrm{W}$, giving $12.87-2.44=10.43\,\mathrm{W}$ vs.\ NASA's printed $10.47\,\mathrm{W}$, an unresolved $0.04\,\mathrm{W}$ source-table discrepancy): activating guards lowers directly measured boiloff across all three pairs---\texttt{P9601} ($305\,\mathrm{K}$, all guards): $11.07\to 7.89\,\mathrm{W}$ ($-28.7\%$); \texttt{P9602A} ($235\,\mathrm{K}$, legs-only): $8.41\to 7.28\,\mathrm{W}$ ($-13.4\%$); and \texttt{P9602A} ($305\,\mathrm{K}$, legs-only): $12.87\to 12.11\,\mathrm{W}$ ($-5.9\%$). Using Table~7's calculated penetration subtraction, the corresponding $Q_{\mathrm{insul}}$ values shift by $-11.8\%$ ($8.66\to 7.64\,\mathrm{W}$), $-4.4\%$ ($6.82\to 6.52\,\mathrm{W}$), and $+4.4\%$ ($10.47\to 10.93\,\mathrm{W}$). Crucially, \cite{martin2001} explicitly documents two qualifications affecting these subtracted insulation loads: (i) series \texttt{P9602A} sustained pre-test insulation blanket damage (Table~7 footnote~$f$, Sec.~4.4.1), and (ii) Table~7's calculated unguarded penetration load ($\approx 2.4\,\mathrm{W}$) underestimated the experimentally inferred $3.3\text{--}3.4\,\mathrm{W}$ ($3.35\,\mathrm{W}$ adopted in~\cite{martin2001}'s subsequent discussion), so while the measured boiloff reductions are robust, the inferred insulation-only changes depend materially on the penetration-subtraction model (Figure~\ref{fig:nasa}).
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_nasa_experimental_validation.pdf}
+\caption{NASA measurements as context (328 points). (a)~NASA TP-3276 vacuum conductivities~\cite{williams1993} showing \texttt{LI-900} Weak ($38.0\times$ over $117\text{--}1922\,\mathrm{K}$; $11.3\times$ over $117\text{--}1228\,\mathrm{K}$) and Strong, \texttt{FRCI-12} ($7.5\times$), \texttt{LI-2200} ($5.5\times$), and \texttt{HTP-6} ($18.6\times$); inset shows the air-coupled ratio $\Delta k_{1\,\mathrm{atm}}/k_{\mathrm{air}}(T) > 1$ across all 63 matched pairs (all 7 material--axis series). (b)~NASA Cryostat-100 50-hour penetration calorimetry on a reused 10-layer blanket~\cite{johnson2017,johnson2017paper} showing the measured excess ($0.16\pm 0.025\,\mathrm{W}$, attributed in~\cite{johnson2017,johnson2017paper} primarily to perforation-enhanced effective-area hole radiation plus pin conduction, vs.\ the presentation's $0.045\,\mathrm{W}$ uncoupled pin-conduction reference; $3.56\times$ pin excess, $1.29\times$ total load; model sensitivity $3.48\times$ at $46\,\mathrm{mW}$ to $5.52\times$ at $29\,\mathrm{mW}$~\cite{johnson2017paper}) alongside all three NASA MHTB 45-layer VD-MLI guard pairs~\cite{martin2001}, distinguishing directly measured boiloff reductions ($Q_{\mathrm{boiloff}}$) from Table~7 model-subtracted insulation loads ($Q_{\mathrm{insul}}$, noting pre-test blanket damage in \texttt{P9602A} and~\cite{martin2001}'s penetration-subtraction caveat).}
+\label{fig:nasa}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of the NASA data used as empirical context. The first four rows are from TP-3276 and show how many of its $313$ points belong to each material (ratio intervals rounded outward; displayed TP-3276 $\Delta k/k_{\mathrm{air}}$ intervals use the U.S.\ Standard Atmosphere~1976 baseline~\cite{ussa1976}, with NIST Lemmon--Jacobsen~2004~\cite{lemmon2004} sensitivity reported in Section~\ref{sec:nasa}).}
+\label{tab:nasa}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Data set (source) & Points & $T$ range & Main measured ratio & Section \\
+\midrule
+\texttt{LI-900} Weak (0\% SiC)~\cite{williams1993} & 70 & $117\text{--}1922\,\mathrm{K}$ & $38.0\times$ ($11.3\times\le 1228\,\mathrm{K}$); $\Delta k/k_{\mathrm{air}}\in[1.22,2.95]$ & \ref{sec:thm1}--\ref{sec:thm2} \\
+\texttt{HTP-6} Weak (2\% SiC)~\cite{williams1993} & 16 & $93\text{--}1252\,\mathrm{K}$ & $18.6\times$ vac.; $\Delta k/k_{\mathrm{air}}\in[1.39,3.08]$ & \ref{sec:thm2} \\
+\texttt{FRCI-12} Weak (3\% SiC)~\cite{williams1993} & 30 & $161\text{--}1200\,\mathrm{K}$ & $7.5\times$ vac.; $\Delta k/k_{\mathrm{air}}\in[1.38,1.57]$ & \ref{sec:thm2} \\
+\texttt{LI-2200} Weak (2\% SiC)~\cite{williams1993} & 45 & $117\text{--}1228\,\mathrm{K}$ & $5.5\times$ vac.; $\Delta k/k_{\mathrm{air}}\in[1.45,1.81]$ & \ref{sec:thm2} \\
+Cryostat-100 (56 pins)$^\ddagger$~\cite{johnson2017,johnson2017paper} & 5 & $78\text{--}293\,\mathrm{K}$ & $3.56\times$ (50h; $3.00\text{--}4.12\times$), $2.22\times$ (20h) & \ref{sec:thm4} \\
+MHTB VD-MLI ($\mathrm{LH_2}$)~\cite{martin2001} & 10 & $20.3\text{--}305\,\mathrm{K}$ & $Q_{\mathrm{boil}}$: $-28.7/{-}13.4^*/{-}5.9^*\%$; $Q_{\mathrm{ins}}^\dagger$: $-11.8/{-}4.4^*/{+}4.4^*\%$ & \ref{sec:thm4}--\ref{sec:thm5} \\
+\bottomrule
+\multicolumn{5}{@{}p{0.96\textwidth}@{}}{\scriptsize $^*$Series \texttt{P9602A} sustained pre-test blanket damage~\cite{martin2001} (Table~7 footnote~$f$, Sec.~4.4.1). $^\dagger$Table~7 $Q_{\mathrm{insul}}$ is penetration-model-subtracted (\cite{martin2001} notes $\approx 2.4$ vs.\ $3.35\,\mathrm{W}$ experimentally inferred). $^\ddagger$5 observations across 3 test configurations of a reused blanket; ratio uses the presentation's $45\,\mathrm{mW}$ reference ($3.48\times$ at $46\,\mathrm{mW}$, $5.52\times$ at $29\,\mathrm{mW}$~\cite{johnson2017paper}).}
+\end{tabular}
+\end{table}
+
+\section{Discussion and Open Questions}
+\label{sec:discussion}
+
+Master Lemma~\ref{lem:master} shows that two-sided variational bounds for linearized coupled radiative--conductive heat transfer emerge once even--odd parity symmetry is exploited prior to eliminating the radiative flux. Keeping the void-safe square-root streaming variable $\tilde v_\nu$ and separating wall reflection into Lambertian mean and zero-mean fluctuations produces convex primal and dual functionals that never divide by $\beta_\nu$ or $\kappa_\nu$, while evaluating the dual wall weight $(2-\varepsilon_{w,\nu})/\varepsilon_{w,\nu}$ strictly on $\{\varepsilon_{w,\nu}>0\}$ (where $\overline{\tilde u_\nu^-}_\Gamma=0$ eliminates mirror boundaries without singular division). Beyond unifying classical limits, these exact laws yield concrete design guidance: maximizing single-scattering albedo at fixed extinction under Legendre sign condition~\eqref{eq:legendre_sign} closes the reflective-wall bypass (Theorem~\ref{thm:scattering}a), grading opacifier mass toward the hot face as $T^{3/2}$ saves up to $10\%$ total heat flux at zero extra mass in 1D gray constant-$k_c$ Rosseland slabs (Theorem~\ref{thm:scattering}b), and thermally isolating MLI penetrations from intermediate shields eliminates the Anderson--Duffin parallel-sum coupling penalty (Theorem~\ref{thm:mli}a).
+
+Four sharp analytical questions remain open for future work:
+\begin{itemize}
+  \item \textbf{Open Question 9.1 (Universal nonlinear Rosseland ceiling in curved or heterogeneous 3D domains for $\alpha\neq 3$).} Theorem~\ref{thm:nonlinear}a proves $Q_{\mathrm{NL}}\le Q_{\mathrm{Ross,NL}}^{\mathrm{3D}}$ in arbitrary 3D domains when $\alpha=3$, and Theorem~\ref{thm:nonlinear}b proves it for general $\alpha$ in 3D prisms with spatially uniform $\beta_{\mathrm{tr},\nu}$ per frequency and transverse-heterogeneous $k_c(\bx_\perp,T)$; our 3,084 numerical tests with media that vary along the axis found zero overshoots ($\max = 0.999164$). Does $Q_{\mathrm{NL}} \le Q_{\mathrm{Ross,NL}}^{\mathrm{3D}}$ hold universally for curved domains or spatially heterogeneous $\beta_{\mathrm{tr},\nu}(\bx)$ at $\alpha\neq 3$, or can extreme anisotropic Eddington shear or $\nabla_\perp(\beta_{\mathrm{tr},\nu}^{-1})$ terms generate a genuine finite-$\Delta T$ overshoot?
+  \item \textbf{Open Question 9.2 (Sharp optimal prefactor for nonlinear $\alpha=0$ lower bound).} Our converged $0.065\%$ numerical dip at $\alpha=0$, $T_C/T_H=0.01$ provides strong numerical evidence against a $1.0\times$ nonlinear super-additivity bound, while Theorem~\ref{thm:nonlinear}a proves the universal lower constant $16/25 = 0.64$. What is the exact infimum of $(Q_{\mathrm{NL}} - Q_{\mathrm{rad,eq}}^{\mathrm{NL}})/(G_{\mathrm{cond}}\Delta T)$ over all 3D geometries and optical depths?
+  \item \textbf{Open Question 9.3 (Spatially varying refractive index $n_\nu(\bx)$ with Fresnel interfaces).} Can Master Lemma~\ref{lem:master} be extended to piecewise-constant refractive indices with internal Fresnel reflection and total internal reflection (where Snell's law scales equilibrium intensity as $n_\nu^2 B_\nu$ and breaks simple even--odd reflection symmetry across curved interfaces)?
+  \item \textbf{Open Question 9.4 (Exact 3D non-gray $T^{3/2}$ graded-extinction generalization).} Does an analogous closed-form Cauchy--Schwarz optimal spatial--spectral grading law exist when non-gray opacifier absorption $\beta_\nu(\bx)$ varies simultaneously in space and frequency?
+\end{itemize}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\FloatBarrier
+\begin{thebibliography}{47}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Allaire and Ganaoui(2009)]{allaire2009}
+G.~Allaire and K.~El Ganaoui.
+\newblock Homogenization of a conductive and radiative heat transfer problem.
+\newblock \emph{Multiscale Modeling \& Simulation}, 7\penalty0 (3):\penalty0
+  1148--1170, 2009.
+\newblock \doi{10.1137/080714737}.
+
+\bibitem[Allaire and Habibi(2013)]{allaire2013}
+G.~Allaire and Z.~Habibi.
+\newblock Homogenization of a conductive, convective, and radiative heat
+  transfer problem in a heterogeneous domain.
+\newblock \emph{SIAM Journal on Mathematical Analysis}, 45\penalty0
+  (3):\penalty0 1136--1178, 2013.
+\newblock \doi{10.1137/110849821}.
+
+\bibitem[Amosov(2017)]{amosov2017}
+A.~A. Amosov.
+\newblock Unique solvability of stationary radiative--conductive heat transfer
+  problem in a system of semitransparent bodies.
+\newblock \emph{Journal of Mathematical Sciences}, 224\penalty0 (5):\penalty0
+  618--646, 2017.
+\newblock \doi{10.1007/s10958-017-3440-2}.
+
+\bibitem[Amosov(2021)]{amosov2021}
+A.~A. Amosov.
+\newblock Nonstationary radiative--conductive heat transfer problem in a
+  semitransparent body with absolutely black inclusions.
+\newblock \emph{Mathematics}, 9\penalty0 (13):\penalty0 1471, 2021.
+\newblock \doi{10.3390/math9131471}.
+
+\bibitem[Anderson and Duffin(1969)]{anderson1969}
+W.~N. Anderson and R.~J. Duffin.
+\newblock Series and parallel addition of matrices.
+\newblock \emph{Journal of Mathematical Analysis and Applications}, 26\penalty0
+  (3):\penalty0 576--594, 1969.
+\newblock \doi{10.1016/0022-247X(69)90200-5}.
+
+\bibitem[Arthurs(1970)]{arthurs1970}
+A.~M. Arthurs.
+\newblock \emph{Complementary Variational Principles}.
+\newblock Clarendon Press, Oxford, 1970.
+
+\bibitem[Bardos et~al.(1988)Bardos, Golse, Perthame, and Sentis]{bardos1988}
+C.~Bardos, F.~Golse, B.~Perthame, and R.~Sentis.
+\newblock The nonaccretive radiative transfer equations: Existence of solutions
+  and {R}osseland approximation.
+\newblock \emph{Journal of Functional Analysis}, 77\penalty0 (2):\penalty0
+  434--460, 1988.
+\newblock \doi{10.1016/0022-1236(88)90096-1}.
+
+\bibitem[Bernstein and Dyson(2003)]{bernstein2003}
+J.~Bernstein and F.~Dyson.
+\newblock Opacity bounds.
+\newblock \emph{Publications of the Astronomical Society of the Pacific},
+  115\penalty0 (814):\penalty0 1383--1387, 2003.
+\newblock \doi{10.1086/380420}.
+
+\bibitem[Cessenat(1984)]{cessenat1984}
+M.~Cessenat.
+\newblock Th{\'e}or{\`e}mes de trace {$L^p$} pour des espaces de fonctions de
+  la neutronique.
+\newblock \emph{Comptes Rendus de l'Acad{\'e}mie des Sciences, S{\'e}rie I:
+  Math{\'e}matique}, 299\penalty0 (16):\penalty0 831--834, 1984.
+
+\bibitem[Daryabeigi(2002)]{daryabeigi2002}
+K.~Daryabeigi.
+\newblock Heat transfer in high-temperature fibrous insulation.
+\newblock In \emph{8th AIAA/ASME Joint Thermophysics and Heat Transfer
+  Conference (NASA NTRS 20040085779)}, 2002.
+\newblock URL \url{https://ntrs.nasa.gov/citations/20040085779}.
+
+\bibitem[Daryabeigi et~al.(2006)Daryabeigi, Miller, and
+  Cunnington]{daryabeigi2006}
+K.~Daryabeigi, S.~D. Miller, and G.~R. Cunnington.
+\newblock Heat transfer in high-temperature multilayer insulation.
+\newblock In \emph{5th European Workshop on Thermal Protection Systems and Hot
+  Structures (ESA SP-631), NASA NTRS 20060019134}, 2006.
+\newblock URL \url{https://ntrs.nasa.gov/citations/20060019134}.
+
+\bibitem[Davis(1966)]{davis1966}
+J.~A. Davis.
+\newblock Variational vacuum boundary conditions for a {$P_N$} approximation.
+\newblock \emph{Nuclear Science and Engineering}, 25\penalty0 (2):\penalty0
+  189--197, 1966.
+\newblock \doi{10.13182/nse66-a17736}.
+
+\bibitem[Dematt{\`e} and Vel{\'a}zquez(2026)]{dematte2026}
+E.~Dematt{\`e} and J.~J.~L. Vel{\'a}zquez.
+\newblock On the diffusion approximation of the stationary radiative transfer
+  equation with absorption and emission.
+\newblock \emph{Annales Henri Poincar{\'e}}, 27:\penalty0 1075--1163, 2026.
+\newblock \doi{10.1007/s00023-025-01556-0}.
+
+\bibitem[Egger and Schlottbom(2012)]{egger2012}
+H.~Egger and M.~Schlottbom.
+\newblock A mixed variational framework for the radiative transfer equation.
+\newblock \emph{Mathematical Models and Methods in Applied Sciences},
+  22\penalty0 (3):\penalty0 1150014, 2012.
+\newblock \doi{10.1142/S021820251150014X}.
+
+\bibitem[Evans(2010)]{evans2010}
+L.~C. Evans.
+\newblock \emph{Partial Differential Equations}.
+\newblock American Mathematical Society, Providence, RI, 2nd edition, 2010.
+
+\bibitem[Fricke et~al.(1992)Fricke, Lu, Wang, B{\"u}ttner, and
+  Heinemann]{fricke1992}
+J.~Fricke, X.~Lu, P.~Wang, D.~B{\"u}ttner, and U.~Heinemann.
+\newblock Optimization of monolithic silica aerogel insulants.
+\newblock \emph{International Journal of Heat and Mass Transfer}, 35\penalty0
+  (9):\penalty0 2305--2309, 1992.
+\newblock \doi{10.1016/0017-9310(92)90073-2}.
+
+\bibitem[Gaspard and Gilbert(2026)]{gaspard2026}
+P.~Gaspard and T.~Gilbert.
+\newblock Complementary variational principles for the thermal conductivity of
+  stochastic energy exchange processes, 2026.
+\newblock arXiv:2612.22591 [cond-mat.stat-mech].
+
+\bibitem[Ghattassi et~al.(2022)Ghattassi, Huo, and Masmoudi]{ghattassi2022}
+M.~Ghattassi, X.~Huo, and N.~Masmoudi.
+\newblock On the diffusive limits of radiative heat transfer system {I}:
+  Well-prepared initial and boundary conditions.
+\newblock \emph{SIAM Journal on Mathematical Analysis}, 54\penalty0
+  (5):\penalty0 5335--5387, 2022.
+\newblock \doi{10.1137/21M1455267}.
+
+\bibitem[Ghattassi et~al.(2023)Ghattassi, Huo, and Masmoudi]{ghattassi2023}
+M.~Ghattassi, X.~Huo, and N.~Masmoudi.
+\newblock Diffusive limits of the steady state radiative heat transfer system:
+  Boundary layers.
+\newblock \emph{Journal de Math{\'e}matiques Pures et Appliqu{\'e}es},
+  175:\penalty0 181--215, 2023.
+\newblock \doi{10.1016/j.matpur.2023.05.006}.
+
+\bibitem[Hashin and Shtrikman(1962)]{hashin1962}
+Z.~Hashin and S.~Shtrikman.
+\newblock A variational approach to the theory of the effective magnetic
+  permeability of multiphase materials.
+\newblock \emph{Journal of Applied Physics}, 33\penalty0 (10):\penalty0
+  3125--3131, 1962.
+\newblock \doi{10.1063/1.1728579}.
+
+\bibitem[Howell et~al.(2020)Howell, Meng{\"u}{\c{c}}, Daun, and
+  Siegel]{howell2020}
+J.~R. Howell, M.~P. Meng{\"u}{\c{c}}, K.~Daun, and R.~Siegel.
+\newblock \emph{Thermal Radiation Heat Transfer}.
+\newblock CRC Press, 7th edition, 2020.
+
+\bibitem[Jang and Vel{\'a}zquez(2024)]{jang2024}
+J.~W. Jang and J.~J.~L. Vel{\'a}zquez.
+\newblock On the temperature distribution of a body heated by radiation.
+\newblock \emph{SIAM Journal on Mathematical Analysis}, 56\penalty0
+  (3):\penalty0 3478--3508, 2024.
+\newblock \doi{10.1137/23M1580917}.
+
+\bibitem[Jiang et~al.(2026)Jiang, Ju, and Ouyang]{jiang2026}
+S.~Jiang, Q.~Ju, and J.~Ouyang.
+\newblock Diffusive and vanishing-scattering limits for a radiative heat
+  transfer system with boundary layers, 2026.
+\newblock arXiv:2611.40328 [math.AP].
+
+\bibitem[Jikov et~al.(1994)Jikov, Kozlov, and Oleinik]{jikov1994}
+V.~V. Jikov, S.~M. Kozlov, and O.~A. Oleinik.
+\newblock \emph{Homogenization of Differential Operators and Integral
+  Functionals}.
+\newblock Springer-Verlag, Berlin, 1994.
+
+\bibitem[Johnson et~al.(2017{\natexlab{a}})Johnson, Heckle, and
+  Fesmire]{johnson2017}
+W.~L. Johnson, K.~W. Heckle, and J.~E. Fesmire.
+\newblock Heat loads due to small penetrations in multilayer insulation
+  blankets.
+\newblock In \emph{Cryogenic Engineering Conference (CEC), Presentation Slides,
+  NASA NTRS 20170008740}, 2017{\natexlab{a}}.
+\newblock URL \url{https://ntrs.nasa.gov/citations/20170008740}.
+
+\bibitem[Johnson et~al.(2017{\natexlab{b}})Johnson, Heckle, and
+  Fesmire]{johnson2017paper}
+W.~L. Johnson, K.~W. Heckle, and J.~E. Fesmire.
+\newblock Heat loads due to small penetrations in multilayer insulation
+  blankets.
+\newblock \emph{IOP Conference Series: Materials Science and Engineering},
+  278:\penalty0 012197, 2017{\natexlab{b}}.
+\newblock \doi{10.1088/1757-899X/278/1/012197}.
+\newblock NASA NTRS 20180002103.
+
+\bibitem[Kiradjiev et~al.(2019)Kiradjiev, Halvorsen, Gorder, and
+  Howison]{kiradjiev2019}
+K.~B. Kiradjiev, S.~A. Halvorsen, R.~A.~Van Gorder, and S.~D. Howison.
+\newblock {M}axwell-type models for the effective thermal conductivity of a
+  porous material with radiative transfer in the voids.
+\newblock \emph{International Journal of Thermal Sciences}, 145:\penalty0
+  106009, 2019.
+\newblock \doi{10.1016/j.ijthermalsci.2019.106009}.
+
+\bibitem[Kr{\"o}ll(1967)]{kroll1967}
+W.~Kr{\"o}ll.
+\newblock Properties of the entropy production due to radiative transfer.
+\newblock \emph{Journal of Quantitative Spectroscopy and Radiative Transfer},
+  7\penalty0 (5):\penalty0 715--723, 1967.
+\newblock \doi{10.1016/0022-4073(67)90029-5}.
+
+\bibitem[Larsen et~al.(2002)Larsen, Th{\"o}mmes, Klar, Sea{\"i}d, and
+  G{\"o}tz]{larsen2002}
+E.~W. Larsen, G.~Th{\"o}mmes, A.~Klar, M.~Sea{\"i}d, and T.~G{\"o}tz.
+\newblock Simplified {$P_N$} approximations to the equations of radiative heat
+  transfer and applications.
+\newblock \emph{Journal of Computational Physics}, 183\penalty0 (2):\penalty0
+  652--675, 2002.
+\newblock \doi{10.1006/jcph.2002.7210}.
+
+\bibitem[Lemmon and Jacobsen(2004)]{lemmon2004}
+E.~W. Lemmon and R.~T. Jacobsen.
+\newblock Viscosity and thermal conductivity equations for nitrogen, oxygen,
+  argon, and air.
+\newblock \emph{International Journal of Thermophysics}, 25\penalty0
+  (1):\penalty0 21--69, 2004.
+\newblock \doi{10.1023/B:IJOT.0000022327.04529.f3}.
+
+\bibitem[Li(2025)]{li2025}
+L.~Li.
+\newblock {H}ilbert expansion of a coupled model for radiative transfer in a
+  unit disk: General initial and boundary data.
+\newblock \emph{Kinetic and Related Models}, 18\penalty0 (5):\penalty0
+  664--691, 2025.
+\newblock \doi{10.3934/krm.2024030}.
+
+\bibitem[Lipton(1999)]{lipton1999}
+R.~Lipton.
+\newblock Variational methods, bounds and size effects for two-phase composites
+  with coupled heat and mass transport processes at the two-phase interface.
+\newblock \emph{Journal of the Mechanics and Physics of Solids}, 47\penalty0
+  (8):\penalty0 1699--1736, 1999.
+\newblock \doi{10.1016/S0022-5096(98)00118-5}.
+
+\bibitem[Mariji and Maslovski(2024)]{mariji2024}
+H.~Mariji and S.~I. Maslovski.
+\newblock Radiative-conductive heat transfer dynamics in dissipative dispersive
+  anisotropic media.
+\newblock \emph{Journal of Physics A: Mathematical and Theoretical},
+  57\penalty0 (44):\penalty0 445203, 2024.
+\newblock \doi{10.1088/1751-8121/ad8119}.
+
+\bibitem[Martin and Hastings(2001)]{martin2001}
+J.~J. Martin and L.~Hastings.
+\newblock Large-scale liquid hydrogen testing of variable density multilayer
+  insulation with a foam substrate.
+\newblock NASA Technical Memorandum TM-2001-211089 (NTRS 20010063699), NASA
+  Marshall Space Flight Center, 2001.
+\newblock URL \url{https://ntrs.nasa.gov/citations/20010063699}.
+
+\bibitem[Milton(2002)]{milton2002}
+G.~W. Milton.
+\newblock \emph{The Theory of Composites}.
+\newblock Cambridge University Press, Cambridge, 2002.
+
+\bibitem[Modest and Mazumder(2021)]{modest2021}
+M.~F. Modest and S.~Mazumder.
+\newblock \emph{Radiative Heat Transfer}.
+\newblock Academic Press, 4th edition, 2021.
+
+\bibitem[M{\"u}ller(1966)]{muller1966}
+C.~M{\"u}ller.
+\newblock \emph{Spherical Harmonics}, volume~17 of \emph{Lecture Notes in
+  Mathematics}.
+\newblock Springer-Verlag, Berlin, 1966.
+
+\bibitem[{NOAA, NASA, and U.S. Air Force}(1976)]{ussa1976}
+{NOAA, NASA, and U.S. Air Force}.
+\newblock {U.S. Standard Atmosphere, 1976}.
+\newblock Technical Report NOAA-S/T 76-1562, U.S. Government Printing Office,
+  Washington, DC, 1976.
+
+\bibitem[Planck(1914)]{planck1914}
+M.~Planck.
+\newblock \emph{The Theory of Heat Radiation}.
+\newblock P. Blakiston's Son \& Co., Philadelphia, 1914.
+
+\bibitem[Pomraning(1973)]{pomraning1973}
+G.~C. Pomraning.
+\newblock \emph{The Equations of Radiation Hydrodynamics}.
+\newblock Pergamon Press, Oxford, 1973.
+
+\bibitem[Reichenauer et~al.(2007)Reichenauer, Heinemann, and
+  Ebert]{reichenauer2007}
+G.~Reichenauer, U.~Heinemann, and H.-P. Ebert.
+\newblock Relationship between pore size and the gas pressure dependence of the
+  gaseous thermal conductivity.
+\newblock \emph{Colloids and Surfaces A: Physicochemical and Engineering
+  Aspects}, 300\penalty0 (1--2):\penalty0 204--210, 2007.
+\newblock \doi{10.1016/j.colsurfa.2007.01.020}.
+
+\bibitem[Torquato and Rubinstein(1991)]{torquato1991}
+S.~Torquato and J.~Rubinstein.
+\newblock Improved bounds on the effective conductivity of high-contrast
+  suspensions.
+\newblock \emph{Journal of Applied Physics}, 69\penalty0 (10):\penalty0
+  7118--7125, 1991.
+\newblock \doi{10.1063/1.347600}.
+
+\bibitem[Viskanta(1966)]{viskanta1966}
+R.~Viskanta.
+\newblock Radiation transfer and interaction of convection with radiation heat
+  transfer.
+\newblock In \emph{Advances in Heat Transfer}, volume~3, pages 175--251.
+  Academic Press, 1966.
+\newblock \doi{10.1016/S0065-2717(08)70052-2}.
+
+\bibitem[Viskanta and Grosh(1962)]{viskanta1962}
+R.~Viskanta and R.~J. Grosh.
+\newblock Heat transfer by simultaneous conduction and radiation in an
+  absorbing medium.
+\newblock \emph{Journal of Heat Transfer}, 84\penalty0 (1):\penalty0 63--72,
+  1962.
+\newblock \doi{10.1115/1.3684294}.
+
+\bibitem[Vladimirov(1961)]{vladimirov1961}
+V.~S. Vladimirov.
+\newblock \emph{Mathematical Problems in the One-Velocity Theory of Particle
+  Transport}, volume~61 of \emph{Trudy Matematicheskogo Instituta imeni V. A.
+  Steklova}.
+\newblock Akademiya Nauk SSSR (English transl. Atomic Energy of Canada Ltd.,
+  AECL-1661, 1963), 1961.
+
+\bibitem[Williams and Curry(1993)]{williams1993}
+S.~D. Williams and D.~M. Curry.
+\newblock Prediction of rigid silica-based insulation conductivity.
+\newblock NASA Technical Paper TP-3276 (NTRS 19930008736), NASA Johnson Space
+  Center, 1993.
+\newblock URL \url{https://ntrs.nasa.gov/citations/19930008736}.
+
+\bibitem[Wolf et~al.(1990)Wolf, Tseng, and Strieder]{wolf1990}
+J.~R. Wolf, J.~W.~C. Tseng, and W.~Strieder.
+\newblock Radiation conductivity for a random void-solid medium with diffusely
+  reflecting surfaces.
+\newblock \emph{International Journal of Heat and Mass Transfer}, 33\penalty0
+  (4):\penalty0 725--734, 1990.
+\newblock \doi{10.1016/0017-9310(90)90170-Y}.
+
+\end{thebibliography}
+
+\end{document}
